@@ -1,7 +1,11 @@
 # CLAUDE.md · PROPESA — Procesos y Operaciones
 
 Instrucciones para cualquier asistente de IA (Claude Code, Claude, Codex, Cursor…) que trabaje en este repositorio.
-Léelo completo antes de tocar código. Versión actual de la app: **1.58.0** (19 de noviembre de 2026).
+Léelo completo antes de tocar código. Versión actual de la app: **1.59.0** (27 de noviembre de 2026). La versión también va en el distintivo de arriba del `README.md` (`pruebas/readme_version_t.py` revisa que coincida con el `CHANGELOG.md`).
+
+**Peso por hielera llena (v1.59.0, pedido del usuario):** la línea de la orden puede llevar `bw` (kg de la hielera ya llena: hielera + gel + producto, ej. 19.5 si se pesaron). Si está, reemplaza esos tres renglones del peso bruto (`lnC`); tarimas y cartón se suman igual y los kg netos no cambian. Vacío = la fórmula de siempre. Se edita en la orden y desde «Cambiar peso ›» de la hoja de empaque.
+
+**PDF y colores (v1.59.0, pedido del usuario):** en una tabla, **siempre que salga un color sale también su rango de peso** (`rcNR(k)` = «Rojo 611-850», `zhN(i)` = «Mediana 611-850»). Las columnas de talla van pálidas (fondo `pdfTint`, letra oscura, franja del color abajo) para no robar la atención a los recuadros de arriba. En el packing list, números generales y tallas van en un solo renglón (`R.tallasN`).
 
 ## Qué es
 

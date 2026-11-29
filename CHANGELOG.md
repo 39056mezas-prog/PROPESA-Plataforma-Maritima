@@ -1,5 +1,47 @@
 # Cambios
 
+## 1.59.0 · 27 de noviembre de 2026 · Peso por hielera editable y arreglos de la prueba con el packing list del 26/11
+
+Prueba con el Formato 06 del 26/11/26 (Abel, 28 hieleras): las piezas cuadraban (19 / 493 · 6 / 126 · 3 / 50 · 669), pero el peso bruto no (app 529.2 kg, papel 546 kg). El usuario: «we did 19.5 kg on that run… there should be a way to edit that on my platform».
+
+- **Peso por hielera llena (nuevo):** en la orden, junto a «Kg de producto por hielera», la casilla **«Peso por hielera llena (kg)»**. Vacía = se calcula como siempre (hielera + gel + producto, ej. 18.9). Si se escribe (ej. **19.5**), el peso bruto usa ese número por hielera; tarimas y cajas de cartón se suman igual. Los kg netos (producto) no cambian. Con 19.5 × 28 da **546.0 kg**, igual al papel.
+  - En la hoja de empaque (Formato 06), junto al peso bruto dice «(19.5 kg por hielera)» y hay **«Cambiar peso ›»**, que abre la orden en esa casilla.
+  - Sale en el embarque, el packing list, la orden, los PDF y el correo.
+- **Empaque terminado (vista completa):** con todas las hieleras listas, la tarima va **debajo** de la lista. Antes la tarima quedaba arriba a la derecha y las hieleras se iban hasta abajo, con un hueco blanco.
+- **PDF:** los encabezados de las tablas ya no se parten a media palabra («Pedida/s», «Blanc/o», «Amaril/lo»); la letra se achica lo necesario. Las etiquetas de los recuadros de arriba («Hieleras empacadas», «Langostas vivas») ya no se cortan ni se enciman.
+- **Recepción → Tinas:** al tocar un tanque (ej. T5) antes de pesar, la primera tina ya es de ese tanque. Antes los kg caían en una tina de T1.
+- **PDF, colores más suaves** (usuario: «lighten the colors below the main squares… so they don't grab the eye attention from the main data»): debajo de los recuadros de arriba, las columnas de talla de las tablas (Formato 06, Empaque) y la categoría de cada hielera y de cada tina llevan un fondo pálido con letra oscura; el encabezado conserva solo una franja delgada del color. Los recuadros de tallas y de números de arriba no cambian.
+- **PDF del packing list, un solo renglón arriba** (usuario: «junta estos datos para no quitar mucho espacio»): hieleras empacadas, langostas vivas y peso bruto, y junto a ellos una ficha por talla con su color, nombre, rango, **piezas** y hieleras (ej. Chica · 491-610 g · 493 · 19 hieleras). Antes eran dos renglones: la leyenda de tallas y los números por color.
+- **El rango de peso junto a cada color en las tablas de los PDF** (usuario: «cada vez que en una tabla muestres el color, también debes mostrar el rango de peso»): «Rojo 611-850», «Blanco 491-610» en el detalle por hielera, la tabla de empaque y el informe de embarque; y «Chica 491-610» en los encabezados de color de los reportes (envíos, kg por talla, por tanque, embarque). La despatada no tiene rango: solo «Gris».
+  - En el detalle por hielera y en las tinas de origen, el rango va **en cursiva y en gris más claro** («Rojo *611-850*»), para distinguirlo del nombre (usuario: «pon en italics los números… aclarar la letra de los números»). El PDF ya tiene letra cursiva (Helvetica-Oblique, `T(…, 'i')`).
+  - Esas dos tablas llevan **línea de borde en cada celda** (`R.table(…, {grid:1})`), para leerlas como cuadrícula (pedido del usuario).
+- **README:** la versión se ve arriba, en un distintivo, en la página principal de GitHub.
+- Prueba nueva: `pruebas/v159_t.py` (las 28 hieleras del 26/11 con 19.5 kg = 546 kg, el aviso de la hoja, la tarima abajo, la tina en T5 y los encabezados del PDF) y `pruebas/readme_version_t.py`.
+
+## 1.58.3 · 21 de noviembre de 2026 · Volver a enviar un correo
+
+Pedido del usuario: «no hay botón para reenviar ni nada de eso».
+
+- En «Correos enviados» (lote y orden) cada renglón ahora se puede volver a mandar:
+  - **✔ Enviado** (o «se mandó desde el correo de quien lo envió») → **«Volver a enviar ›»**. Abre el borrador otra vez con los mismos PDF (hechos de nuevo con los datos de hoy), las mismas personas y el mismo asunto. Deja el renglón de antes como estaba y anota uno nuevo, para que se vea el historial.
+  - **No se envió · ya no hacía falta** → **«Mandarlo ahora»**. Antes ese renglón se quedaba sin salida. Reusa su mismo renglón.
+  - **⚠ No se envió** sigue igual: «Reintentar» y «Ya no hace falta».
+- Solo lo ven el Administrador y el Encargado de piso, como el resto de los correos.
+- Prueba nueva: `pruebas/reenviar_t.py`.
+
+## 1.58.2 · 21 de noviembre de 2026 · «Lo que no entra a tinas» más visual
+
+Pedido del usuario: la sección parecía texto suelto, sin flecha para abrirla.
+- Encabezado con ícono de báscula, título, subtítulo (muerta, débil, rechazo, despatada), flecha ⌄/⌃ y una pastilla con los kg aparte («Nada aparte» o «21.45 kg aparte», en rojo), que se actualiza al escribir.
+
+## 1.58.1 · 21 de noviembre de 2026 · Teclado físico en Recepción → Tinas con el teclado de pantalla abierto
+
+Pedido del usuario: «no puedo usar el teclado numérico físico con el teclado de pantalla abierto».
+
+- Causa: con el teclado de pantalla abierto en tablet o pantalla táctil, la tina es `readonly` (para que no salga el teclado del iPad) y no aceptaba teclas. Además, con Bloq Num apagado el numérico mandaba flechas.
+- Ahora los números, punto, borrar, Enter y la letra de talla (B/R/V/A) del teclado físico o del numérico van a la tina activa, aunque el foco esté en el panel o en ningún lado. El numérico funciona con Bloq Num encendido o apagado.
+- Prueba nueva: `pruebas/teclado_fisico_tinas_t.py`.
+
 ## 1.58.0 · 19 de noviembre de 2026 · Arreglos de la auditoría UI/UX y nuevo encabezado de Modo piso
 
 Pedido del usuario: «fix everything, approved» (todos los pendientes de `claude/AUDITORIA_UIUX_v1.56.0.md`), y durante la ronda el diseño de Modo piso con imagen.
