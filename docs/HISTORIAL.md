@@ -1134,3 +1134,10 @@ El usuario pidió quitar las tarjetas por talla (`.zrows`, `zCells`) y dejar la 
 - L7: `@container pklay (min-width:36.3rem){.pkx.pkws.kpo>.pkbot{margin-right:…}}`.
 - Modo piso: `pisoShell` nuevo (`.phx`, `.phr`, `.phtt`, `.phmq`, `.phs`, `.pst`, `.psx`, `.p3d`); `ptile` con `.ptl`, `.ptx` y la flecha `.ptc`.
 **Probado:** revisión completa con axe-core: 0 errores, sin botones <44 px (fuera de los interruptores, con área de 44), sin desbordes, sin errores de JS. Simulador de iPad viejo: el CSS se lee completo (176 KB). Todas las pruebas del zip en TODO BIEN.
+
+## Ronda 27/nov/2026 · v1.59.0 · Peso por hielera editable y prueba con el packing list del 26/11
+
+**Pedido:** probar la app contra el último empaque (Formato 06 del 26/11/26, Abel, 28 hieleras) y que dé lo mismo. Piezas iguales; peso bruto no (529.2 contra 546). El usuario: se usaron 19.5 kg por hielera y debe poder editarse; arreglar lo demás; que el README enseñe la versión.
+**Hecho:** ver CHANGELOG 1.59.0. Detalles técnicos: `l.bw` en la línea (lnBw/lnHw, lnC, lnX, lnDraft, lnRead, OD/LED, `data-edf` en `data-edl`); `tTop` en `pkGrid`; `allFree` empieza por `RT.tk`; PdfRep `stats` (etiqueta en 1–2 renglones) y `table` (letra del encabezado por columna, `hf`/`hls`).
+**Ojo:** la prueba se hace en Empaque, no en Recepción (el usuario lo aclaró: lo que manda es una lista de empaque).
+
