@@ -15,6 +15,7 @@ Prueba con el Formato 06 del 26/11/26 (Abel, 28 hieleras): las piezas cuadraban 
 - **El rango de peso junto a cada color en las tablas de los PDF** (usuario: «cada vez que en una tabla muestres el color, también debes mostrar el rango de peso»): «Rojo 611-850», «Blanco 491-610» en el detalle por hielera, la tabla de empaque y el informe de embarque; y «Chica 491-610» en los encabezados de color de los reportes (envíos, kg por talla, por tanque, embarque). La despatada no tiene rango: solo «Gris».
   - En el detalle por hielera y en las tinas de origen, el rango va **en cursiva y en gris más claro** («Rojo *611-850*»), para distinguirlo del nombre (usuario: «pon en italics los números… aclarar la letra de los números»). El PDF ya tiene letra cursiva (Helvetica-Oblique, `T(…, 'i')`).
   - Esas dos tablas llevan **línea de borde en cada celda** (`R.table(…, {grid:1})`), para leerlas como cuadrícula (pedido del usuario).
+- **Pruebas en dos carpetas** (usuario: la carpeta `pruebas` no se podía subir a GitHub: tenía 110 archivos y GitHub acepta 100 por subida): las 27 pruebas de cada versión (`v112_t` … `v159_t`) pasan a `pruebas_versiones/` (27 archivos); `pruebas/` queda con 82. `correr_todo.sh` corre las dos; si un nombre está en ambas, usa la de `pruebas_versiones/`.
 - **README:** la versión se ve arriba, en un distintivo, en la página principal de GitHub.
 - Prueba nueva: `pruebas/v159_t.py` (las 28 hieleras del 26/11 con 19.5 kg = 546 kg, el aviso de la hoja, la tarima abajo, la tina en T5 y los encabezados del PDF) y `pruebas/readme_version_t.py`.
 

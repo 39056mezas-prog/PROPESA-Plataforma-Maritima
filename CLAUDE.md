@@ -133,6 +133,8 @@ Revisar la sintaxis del JavaScript sin navegador:
 node -e "const s=require('fs').readFileSync('index.html','utf8');const re=/<script>([\s\S]*?)<\/script>/g;let m;while(m=re.exec(s))new Function(m[1]);console.log('ok')"
 ```
 
+**Carpetas de pruebas (v1.59.0, pedido del usuario):** la página de GitHub no deja subir más de 100 archivos a la vez, así que ninguna carpeta debe pasar de ~90. Las pruebas generales y las herramientas van en `pruebas/`; las de cada versión (`vNNN_t.py`) en `pruebas_versiones/` (para llegar a `pruebas/datos` y `recep.py` usan `os.path.join(raíz, 'pruebas')`). `correr_todo.sh` corre las dos carpetas. **Entrega siempre el zip completo** (el usuario no quiere zips por partes).
+
 Las pruebas usan Python 3 + Playwright con Chromium. Si `correr_todo.sh` ya levantó un servidor en el 8765, no lo mates con `pkill -f "http.server 8765"` desde la misma línea de comando: el patrón coincide con tu propia shell.
 
 ## Antes de dar algo por terminado
