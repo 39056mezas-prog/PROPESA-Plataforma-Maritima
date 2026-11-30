@@ -1,5 +1,16 @@
 # Cambios
 
+## 1.60.1 · 29 de noviembre de 2026 · «Producto y empaque» en un plegable y Empaque en columnas, con todas las hieleras
+
+Pedidos del usuario (con fotos): «all this info consolidated into one dropdown tab… type in how much we are working with and leave examples» · «wide screen looks bad, it should use the space to show more panels» · «hieleras should list in columns not rows» · piso iba en la hielera 9 y el empacador ya le dictaba la 15, que no salía (eligió «ver todas en columnas»).
+
+- **Producto y empaque, un solo plegable:** en la línea de la orden, kg de producto, peso por hielera llena, tarimas y cajas de cartón van juntos en un plegable. Cerrado dice el resumen («16 kg por hielera · 18.9 kg llena · sin tarimas · sin cajas») y cambia mientras se escribe. Si algo está mal, se abre solo y lleva a la casilla.
+- **Se escribe, sin lista:** «Kg de producto por hielera» ya no es lista: se escribe (acepta 15.5 o 15,5). Las cuatro casillas llevan ejemplo («Ej. 16», «Ej. 19.5», «Ej. 2», «Ej. 28») y abajo qué pasa si se dejan vacías (16 kg · lo calculado · 0 · 0). Lo guardado no cambia.
+- **Empaque, todas las hieleras otra vez** (vista completa): salen todas las hieleras pedidas, en **columnas de 10 de arriba abajo** (1–10, 11–20, 21–28) en todas las pantallas, también tablet. Las columnas ya no se estiran a todo lo ancho. Así, si el empacador va adelante, piso toca la 15 y la llena. (Modo piso no cambia.)
+- **Se guardan en orden:** si la 15 se llena antes que la 9–14, se queda escrita en su lugar («Hielera 15 lista · se guarda al llenar de la 9 a la 14») y se guarda sola en cuanto se guarda la 14. Antes se habría guardado como «hielera 9». Lo mismo con «Guardar hieleras»: guarda las completas hasta el primer hueco, y el botón solo cuenta esas.
+- **Teclado:** «Sin guardar» ya no queda tapado por la ✕.
+- Pruebas: nueva `v1601_t` (45 verificaciones); `v152_t` revisa columnas de 10 de 390 a 1920 px; `v160_t`, `estados_caja_t` y `categoria_completada_t` ajustadas a «todas a la vista, en orden»; las pruebas que escriben tarimas, cartón o kg abren el plegable primero (ordenes_t, editar_orden_t, tallas_t, disponible_t, hoja_t, envios_t, piso_pasos_t, pdf_tallas_t, consignatarios_t, e2e, v112_t, v159_t).
+
 ## 1.60.0 · 29 de noviembre de 2026 · Tinas sin número, solo lo que usas, listones en el 3D y rangos del letrero
 
 Pedidos del usuario: «límite de 47 tinas por tanque, pero queda el mínimo de 30» · «cuando trato de guardar sin terminar todas las tinas no me deja» · «que solo veas las tinas con las que estás trabajando» · «en el 3D cada tina tenga 2 marcadores: su proveedor y su talla» (letrero de la planta y foto del tanque 4).

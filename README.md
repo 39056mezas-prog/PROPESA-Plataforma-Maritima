@@ -1,12 +1,12 @@
 # PROPESA — Procesos y Operaciones
 
 <p>
-  <a href="CHANGELOG.md"><img alt="Versión 1.60.0" src="https://img.shields.io/badge/versi%C3%B3n-1.60.0-0B1D59?style=for-the-badge"></a>
+  <a href="CHANGELOG.md"><img alt="Versión 1.60.1" src="https://img.shields.io/badge/versi%C3%B3n-1.60.1-0B1D59?style=for-the-badge"></a>
   <a href="CHANGELOG.md"><img alt="27 de noviembre de 2026" src="https://img.shields.io/badge/27_nov_2026-16A6D1?style=for-the-badge"></a>
   <a href="https://app.propesa.org"><img alt="En línea: app.propesa.org" src="https://img.shields.io/badge/en_l%C3%ADnea-app.propesa.org-15803D?style=for-the-badge"></a>
 </p>
 
-> **Versión actual: 1.60.0** · 29 de noviembre de 2026 · Tinas sin número, solo lo que usas y listones en el 3D · [Ver todos los cambios](CHANGELOG.md)
+> **Versión actual: 1.60.1** · 29 de noviembre de 2026 · «Producto y empaque» en un plegable y Empaque en columnas, con todas las hieleras · [Ver todos los cambios](CHANGELOG.md)
 
 Sitio estático de una sola página (HTML + CSS + JavaScript, sin dependencias ni paso de compilación).
 Incluye recepción de lotes, captura de hieleras, hoja de empaque (Formato 06), embarques, cierre y mortalidad, temperatura, y fotos y notas por sección.
