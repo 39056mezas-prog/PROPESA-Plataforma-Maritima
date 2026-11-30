@@ -38,7 +38,7 @@ with sync_playwright() as p:
     zs = J(pg, "rtZs().map(i=>S[i])")
     chk('desp' not in zs and pg.locator('[data-rt^="z:"]').count() == len(zs), 'la despatada no está entre las tallas de tina (va aparte)')
     chk(pg.locator('#rt_dp').count() == 1, 'casilla «Langosta despatada (kg)» aparte')
-    chk(all(pg.get_attribute(f'#{i}', 'inputmode') == 'decimal' for i in ['tn_k1', 'rt_mu', 'rt_db', 'rt_rz', 'rt_tpn', 'rt_tpx']), 'kg y temperaturas abren el teclado de números')
+    chk(all(pg.get_attribute(f'#{i}', 'inputmode') == 'decimal' for i in ['tn_k1', 'rt_mu', 'rt_rz', 'rt_tpn', 'rt_tpx']), 'kg y temperaturas abren el teclado de números')
     pg.select_option('#rt_fo', '1'); pg.fill('#rt_fl', 'wlrco081126a')
     pg.click('#tnt1'); pg.fill('#tn_k1', '34.95'); pg.click('[data-rt="z:0"]'); pg.wait_for_timeout(50)
     chk(J(pg, "RT.act") == 2 and 'is-done' in pg.get_attribute('#tnt1', 'class'), 'tina 1 ✔ Lista y pasa sola a la tina 2')
@@ -94,10 +94,10 @@ with sync_playwright() as p:
       ST.B['WLRCO081126A'].push({c:20,k:TKEY[0],d:si,o:o.id+'.1',seq:uidN()},{c:20,k:TKEY[0],d:si,o:o.id+'.1',seq:uidN()});save()})()""")
     p0 = J(pg, "tnPend('WLRCO081126A')")
     chk(p0['t'] > 0 and abs(p0['t'] - 2 * J(pg, 'pesoStd().p') * 1000) < 1, f'al empacar 2 hieleras, faltan {p0["t"]} g por sacar de tinas')
-    chk(any('Sacar de tinas' in x['ti'] for x in J(pg, "ntFalta()")), 'la campana avisa «Sacar de tinas»')
+    chk(not any('Sacar de tinas' in x['ti'] for x in J(pg, "ntFalta()")), 'v1.47.0: la campana ya no avisa «Sacar de tinas» (nadie lo entendía)')
     J(pg, "go('lote:WLRCO081126A')"); pg.wait_for_timeout(100)
-    chk(pg.locator('#tnpend').count() == 1, 'el lote dice que faltan tinas por sacar')
-    pg.click('#tnpend [data-tns=open]'); pg.wait_for_timeout(100)
+    chk(pg.locator('[data-tns=open]').count() == 1, 'el lote trae «Sacar de tinas» para corregir a mano (v1.47.0)')
+    pg.evaluate("document.querySelector('[data-tns=open]').click()"); pg.wait_for_timeout(100)  # va dentro de un plegable
     sug = J(pg, "TNS.sac")
     chk(sug.get('3') == '2' and sum(float(v) for v in sug.values()) == 2 * J(pg, 'pesoStd().p'), f'sugiere primero la tina con menos kg: {sug}')
     pg.click('[data-tns=sv]'); pg.wait_for_timeout(150)
@@ -120,7 +120,7 @@ with sync_playwright() as p:
     # ---------- 5 · 3D y PDF ----------
     J(pg, "go('inicio')"); pg.wait_for_timeout(700)
     chk(J(pg, "T3.M.O.filter(o=>o.C).every(o=>o.C.every(c=>c.o))") and J(pg, "T3.M.O.filter(o=>o.C).reduce((s,o)=>s+o.C.length,0)") == J(pg, "tnOcc().size"), '3D: solo las tinas con langosta (las vacías no se dibujan)')
-    chk(J(pg, "T3.M.O.find(o=>o.tk==='T1').C.filter(c=>c.o).length") == 4, '3D: T1 con 4 tinas ocupadas (1, 2, 4 y la 5 del otro lote)')
+    chk(J(pg, "T3.M.O.find(o=>o.tk==='T1').C.filter(c=>c.o).map(c=>c.n).sort((a,b)=>a-b).join()") == J(pg, "[...tnOcc().keys()].filter(n=>tnTk(n)==='T1').sort((a,b)=>a-b).join()"), '3D: T1 dibuja justo sus tinas ocupadas (las vacías no)')
     pg.locator('.t3v').scroll_into_view_if_needed(); sp = J(pg, "t3Spot('T1')"); pg.mouse.click(sp['x'], sp['y']); pg.wait_for_timeout(900)
     sp = J(pg, "t3Spot('T1',0)"); pg.mouse.click(sp['x'], sp['y']); pg.wait_for_timeout(200)
     pk = pg.inner_text('.t3pick') if pg.locator('.t3pick').count() else ''

@@ -25,12 +25,13 @@ def ok(c, t):
 
 SEED = r"""
 ST.U=[{id:1,name:'Admin',email:'admin@propesa.org',role:'admin',notify:true}];me=ST.U[0];
-const l='LTEST1';ST.R.push({id:'R-'+uidS(),lot:l,origin:'Proveedor X',tank:'T1',rdate:dLoc(),time:'08:00',date:fd(dLoc()),tn:[[1,S[1],30000],[2,S[1],28000]],final:null,closed:false});
+const l='LTEST1';ST.R.push({id:'R-'+uidS(),lot:l,origin:'Proveedor X',tank:'T1',rdate:dLoc(),time:'08:00',date:fd(dLoc()),tn:[[1,S[1],30000],[2,S[1],28000]],final:null,closed:false,hf:'09:30',tts:{T1:58},tpn:57,tpx:59});/* v1.61.0: recepción terminada (si no, el correo no sale) */
 ST.B[l]=[];post('RECEPCION',l,S[1],58);
 const o={id:uidN(),etd:dLoc(),lines:[{id:1,city:'PVG',cons:0,boxes:2,kp:16}],sh:{}};ST.OR.push(o);
 const i=shipFor(o,'PVG',0);ST.B[l].push({c:10,k:'R',d:i,o:o.id+'.1',seq:uidN()},{c:11,k:'R',d:i,o:o.id+'.1',seq:uidN()});
-syncShipIdx(i);save();window.__o=o.id;window.__i=i;window.__u=ST.P[i].u;
-window.__sent=[];window.__fail=null;
+o.f={hi:'08:00',hf:'09:10',re:'Admin',ev:'S',pl:'ZRY68F3',ch:'Juan Pérez',tel:'646-294-1282',tp:'48 - 49 °F',to:'T1',tq:'T1 - 50 °F'};/* v1.61.0: hoja completa */
+syncShipIdx(i);ST.P[i].closed=true;save();window.__o=o.id;window.__i=i;window.__u=ST.P[i].u;
+window.__sent=[];MLLOC=1;window.__fail=null;
 window.mlSendNow=async(D,to,cc,s,b)=>{if(window.__fail)throw new Error(window.__fail);window.__sent.push({n:D.att.map(a=>a.n),k:D.att.map(a=>a.k),to,cc,s,refs:mlRefs(D),ar:mlArchTo(),size:mlSize(D)});return{ok:true}};
 go('lote:'+l);"""
 

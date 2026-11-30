@@ -60,9 +60,9 @@ with sync_playwright() as p:
         # tallas empacadas contra las pedidas
         o2 = pg.evaluate(f"(()=>{{const o={{id:uidN(),etd:'2026-10-21',lines:[{{id:1,city:'HKG',cons:0,boxes:2,z:[0,1,1,0],kp:16,tar:0,cc:0}}],sh:{{}}}};ST.OR.push(o);syncShip(o,'HKG',0);save();return o.id}})()")
         pg.evaluate(f"go('empacar:{o2}.1')"); pg.evaluate("PKD.lot=openLots()[0]")
-        chk('Hieleras por talla' in pg.inner_text('#app') and pg.locator('.zt').count() == 1, f'{vw} al empacar se ven las hieleras pedidas por talla')
+        chk(pg.locator('ul.zpleg[aria-label="Hieleras por talla"]').count() >= 1, f'{vw} al empacar se ven las hieleras pedidas por talla')
         for r in range(2): pg.fill('#pk_c0', '25'); pg.click('#pkr0 [data-pk="k:0:R"]'); pg.wait_for_timeout(100)  # v1.12.0: se completan solas
-        chk('De más' in pg.inner_text('.zt'), f'{vw} empacar 2 medianas cuando piden 1 avisa «De más»')
+        chk('De más' in pg.locator('ul.zpleg').first.inner_text(), f'{vw} empacar 2 medianas cuando piden 1 avisa «De más»')
         s2 = pg.evaluate(f"ST.OR.find(o=>o.id=={o2}).sh['HKG|0']"); iss = pg.evaluate(f"shipIssues({s2}).map(x=>x.t+'|'+(x.go||''))")
         chk(any('tallas no cuadran' in x and f'empacar:{o2}.1' in x for x in iss), f'{vw} el embarque avisa en rojo y lleva a la línea: {iss}')
         tx = pdf_text(pg, 'ord', oid)

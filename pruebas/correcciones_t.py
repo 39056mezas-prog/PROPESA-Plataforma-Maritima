@@ -36,7 +36,7 @@ with sync_playwright() as p:
     recibir(pg, 'NUEVO', pv='1', kz=['5'], tt='58')
     ids=pg.evaluate("ST.R.map(r=>r.id)");chk(len(ids)==len(set(ids)),'#6 unique lot ids '+str(ids))
     # 5 closed shipment
-    pg.evaluate("ST.P[0].z=[2,2,2,1];save();closeP(0);go('orden:1')")
+    pg.evaluate("ST.OR.forEach(o=>{o.f={hi:'08:00',hf:'09:00',re:'Ana',ev:'S',pl:'X',ch:'X',tel:'0',tp:'48',to:'T1',tq:'T1',...(o.f||{})}});ST.P[0].z=[2,2,2,1];save();closeP(0);go('orden:1')")  # v1.61.0: cerrar pide la hoja
     n0=pg.evaluate("ST.OR[0].lines.length");(pg.locator('[data-oa=add]').count() and pg.click('[data-oa=add]'));pg.select_option('#ol_city','PVG');pg.fill('#ol_n','3');pg.fill('#ol_z0','3');pg.click('[data-oa=ln]')
     chk(pg.evaluate("ST.OR[0].lines.length")==n0 and 'cerrado' in pg.inner_text('#toast'),'#5 line into closed shipment blocked')
     # 4 XSS via restore
@@ -59,7 +59,7 @@ with sync_playwright() as p:
     pg.screenshot(path=T+'f_full.png')
     with pg.expect_download() as d: pg.click(".alb.tb [data-bk=dl]")
     dp=T+'rescue.json';d.value.save_as(dp);chk('PRUEBA' in open(dp).read(),'#1 backup download rescues unsaved data')
-    pg.evaluate("for(let i=0;i<200;i++)localStorage.removeItem('pad'+i)");pg.click('[data-retry]');pg.wait_for_timeout(100)
+    pg.evaluate("for(let i=0;i<200;i++)localStorage.removeItem('pad'+i)");pg.evaluate("document.querySelector('[data-retry]').click()");pg.wait_for_timeout(100)
     chk('NO SE PUDO GUARDAR' not in pg.inner_text('#app') and pg.evaluate("localStorage.getItem('propesa-v4').includes('PRUEBA')"),'#1 retry saves and clears banner')
     # auditoría #9: «Anular reversa» no puede dejar la existencia en negativo, y el mensaje usa el número corto del movimiento
     l='WLRCO061026B'; q=pg.evaluate(f"bal('{l}',S[0])/1000")

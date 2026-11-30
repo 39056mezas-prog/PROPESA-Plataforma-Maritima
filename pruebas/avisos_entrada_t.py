@@ -95,7 +95,7 @@ with sync_playwright() as p:
     # ---------- 3. Salida incompleta ----------
     lot(pg, 'WLRCO101026', '2026-10-10', '10:00', k0=20)   # 20 kg de la primera talla; se empacan 2 hieleras de 16 = 32 kg
     pg.evaluate("ST.R.push({id:newLotId(),lot:'WLRXX101026',origin:'SCPP Ensenada SCL',tank:'T2',rdate:'',time:'',date:'',tempT:null,tempP:'',kgbox:null,desp:null,final:null,closed:false,pv:1,ne:true});ST.B['WLRXX101026']=[];save()")
-    oid = pg.evaluate("""(()=>{const o={id:uidN(),etd:'2026-10-11',lines:[{id:1,city:'PVG',cons:0,boxes:3,kp:16}],sh:{}};ST.OR.push(o);syncShip(o,'PVG',0);const d=o.sh['PVG|0'],k=TKEY[0];
+    oid = pg.evaluate("""(()=>{const o={id:uidN(),etd:'2026-10-11',lines:[{id:1,city:'PVG',cons:0,boxes:3,kp:16}],sh:{},f:{hi:'08:00',hf:'09:00',re:'Ana',ev:'S',pl:'X',ch:'X',tel:'0',tp:'48',to:'T1',tq:'T1'}};/* v1.61.0: cerrar pide la hoja completa */ST.OR.push(o);syncShip(o,'PVG',0);const d=o.sh['PVG|0'],k=TKEY[0];
       ['WLRCO101026','WLRCO101026','WLRXX101026'].forEach((l,i)=>ST.B[l].push({c:20,k,d,o:o.id+'.1',seq:uidN(),ps:i+1}));save();return o.id})()""")
     i = pg.evaluate(f"ST.OR.find(o=>o.id=={oid}).sh['PVG|0']")
     pg.evaluate(f"go('emb:{i}')"); pg.wait_for_timeout(100); pg.evaluate(f"closeP({i})"); pg.wait_for_timeout(150)

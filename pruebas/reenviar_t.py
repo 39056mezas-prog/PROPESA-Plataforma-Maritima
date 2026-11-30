@@ -4,7 +4,7 @@
 import os, sys, subprocess, time, socket
 from playwright.sync_api import sync_playwright
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-PORT = int(os.environ.get('PORT_REENVIAR', '8795'))
+PORT = int(os.environ.get('PORT_REENVIAR', '8797'))
 def libre(p):
     with socket.socket() as s: return s.connect_ex(('127.0.0.1',p))!=0
 srv=None
@@ -16,12 +16,12 @@ def ok(c,t):
     if not c: MAL.append(t)
 SEED=r"""
 ST.U=[{id:1,name:'Admin',email:'admin@propesa.org',role:'admin',notify:true}];me=ST.U[0];
-const l='LTEST1';ST.R.push({id:'R-'+uidS(),lot:l,origin:'Proveedor X',tank:'T1',rdate:dLoc(),time:'08:00',date:fd(dLoc()),tn:[[1,S[1],30000]],final:null,closed:false});
+const l='LTEST1';ST.R.push({id:'R-'+uidS(),lot:l,origin:'Proveedor X',tank:'T1',rdate:dLoc(),time:'08:00',date:fd(dLoc()),tn:[[1,S[1],30000]],final:null,closed:false,hf:'09:30',tts:{T1:58},tpn:57,tpx:59});/* v1.61.0: recepción terminada */
 ST.B[l]=[];post('RECEPCION',l,S[1],58);save();
 ST.O.unshift({u:'E1',ev:'rec',t:'21/11/26, 3:33 p.m.',by:'Admin',subject:'[PROPESA] Lote LTEST1 · Recepción terminada',to:['a@x.com','b@x.com'],cc:[],body:'',ar:'',fs:['Formato 02 · lote LTEST1'],pk:['rec|LTEST1'],rf:['l:LTEST1'],ok:0,x:1,er:'Falta la llave RESEND_API_KEY'});
 ST.O.unshift({u:'E2',ev:'rec',t:'21/11/26, 4:00 p.m.',by:'Admin',subject:'[PROPESA] Lote LTEST1 · Recepción terminada',to:['a@x.com'],cc:[],body:'',ar:'conectandoensenada@gmail.com',fs:['Formato 02 · lote LTEST1'],pk:['rec|LTEST1'],rf:['l:LTEST1'],ok:1});
 ST.O.unshift({u:'E3',ev:'rec',t:'21/11/26, 5:00 p.m.',by:'Admin',subject:'[PROPESA] Lote LTEST1 · Recepción terminada',to:['a@x.com'],cc:[],body:'',ar:'',fs:['Formato 02 · lote LTEST1'],pk:['rec|LTEST1'],rf:['l:LTEST1'],ok:0,er:'No hay conexión'});
-save();window.__sent=[];window.mlSendNow=async(D,to,cc,s,b)=>{window.__sent.push({to,s});return{ok:true}};
+save();window.__sent=[];MLLOC=1;window.mlSendNow=async(D,to,cc,s,b)=>{window.__sent.push({to,s});return{ok:true}};
 go('lote:'+l);"""
 with sync_playwright() as p:
     b=p.chromium.launch(); pg=b.new_page(viewport={'width':1280,'height':900})

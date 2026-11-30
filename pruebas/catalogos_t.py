@@ -32,7 +32,7 @@ with sync_playwright() as p:
         # ---------- 0. Sin pestaña Maquilas ----------
         pg.evaluate("go('admin')"); pg.wait_for_timeout(80)
         tabs = [t.inner_text() for t in pg.locator('[role=tab]').all()]
-        chk(tabs == ['Usuarios', 'Catálogos', 'Informes y respaldo'], f'{vw} Administración: Usuarios · Catálogos · Informes y respaldo ({tabs})')
+        chk(tabs == ['Usuarios', 'Catálogos', 'Correos', 'Historial y respaldo'], f'{vw} Administración: Usuarios · Catálogos · Correos · Historial y respaldo ({tabs})')
         chk(pg.locator('[data-mqa]').count() == 0 and '+ Nueva maquila' not in pg.inner_text('#app'), f'{vw} ya no se agregan ni se ocultan maquilas')
         chk(pg.locator('[data-mq]').count() >= 1, f'{vw} se sigue cambiando de maquila con su botón')
         pg.evaluate("go('admin:mq')"); pg.wait_for_timeout(80)

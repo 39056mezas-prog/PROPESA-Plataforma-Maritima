@@ -2,7 +2,7 @@ import sys
 """v1.21.0 · Lotes por envío y paso a paso en Modo piso (respuestas del usuario, 26/oct/2026).
 - Pregunta 6: cada envío dice cuánto lleva de cada lote (hieleras, langostas, kg de producto, tallas), en la pantalla, en el PDF y en el informe por correo.
 - Pregunta 15: en Modo piso, «Cerrar embarque» (3 pasos: hieleras, pendientes, cerrar) y «Conteo final» (2 pasos: kg, confirmar) van paso a paso.
-  El piso revisa pero no cierra (solo el Administrador). La hoja de empaque incompleta solo pregunta (pregunta 9). El conteo no acepta más de lo esperado.
+  El piso revisa pero no cierra (solo el Administrador). Desde la v1.61.0 la hoja de empaque incompleta no deja cerrar (antes solo preguntaba, pregunta 9). El conteo no acepta más de lo esperado.
 Uso: python3 -m http.server 8765 (en la carpeta) y luego python3 -I pruebas/piso_pasos_t.py"""
 import os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -71,10 +71,12 @@ with sync_playwright() as p:
     if pg.locator('.pt[data-go=pcer]').count() == 0: pg.click('[data-mode=piso]'); pg.wait_for_timeout(900)
     pg.click('.pt[data-go=pcer]'); pg.wait_for_timeout(80); pg.click('.pt[data-go^="pcer:"]'); pg.wait_for_timeout(80)
     pg.click('[data-pce="2"]'); pg.click('[data-pce="3"]'); pg.wait_for_timeout(80)
-    chk(pg.locator('[data-pce=cerrar]').count() == 1, 'paso 3 con el Administrador: botón «Cerrar embarque»')
+    chk(pg.locator('[data-pce=cerrar]').count() == 0 and 'Falta la hoja de empaque' in pg.inner_text('main'), 'v1.61.0: con la hoja incompleta el paso 3 no ofrece cerrar y dice que falta la hoja')
+    pg.evaluate("ST.OR.forEach(o=>{o.f={hi:'08:00',hf:'09:00',re:'Ana',ev:'S',pl:'X',ch:'X',tel:'0',tp:'48',to:'T1',tq:'T1',...(o.f||{})}});save();render()"); pg.wait_for_timeout(80)
+    chk(pg.locator('[data-pce=cerrar]').count() == 1, 'paso 3 con el Administrador y la hoja completa: botón «Cerrar embarque»')
     dlg.clear(); pg.click('[data-pce=cerrar]'); pg.wait_for_timeout(200)
     chk(pg.evaluate("ST.P[0].closed") and 'Embarque cerrado' in pg.inner_text('main'), 'se cierra y queda la pantalla «✔ Embarque cerrado»')
-    chk(any('hoja de empaque' in d for d in dlg), 'la hoja de empaque incompleta solo pregunta (pregunta 9)')
+    chk(not any('hoja de empaque' in d for d in dlg), 'v1.61.0: con la hoja completa se cierra sin preguntar (antes de completarla, no dejaba cerrar)')
     body = pg.evaluate("ST.O[0].body"); chk(f'{A}: 2 hieleras · 56 langostas' in body and f'{B_}: 1 hielera · 30 langostas' in body, 'el informe por correo trae cuánto va de cada lote')
     chk(pg.evaluate("ST.L.filter(m=>m.type=='SALIDA_EMBARQUE').length") == 2, 'al cerrar salieron del tanque los dos lotes')
     pg.click('[data-go=piso]'); pg.wait_for_timeout(80); pg.click('.pt[data-go=pcer]'); pg.wait_for_timeout(80)

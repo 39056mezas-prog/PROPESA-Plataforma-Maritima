@@ -52,7 +52,7 @@ with sync_playwright() as p:
     # tinte de columna: el motor pinta la columna de Mediana con su color claro
     t = pg.evaluate("pdfTint('#E5484D',.22)"); s = pdf(pg, 'ent', None)
     chk(rg(t) in s, f'Entrada: la columna de Mediana va teñida de rojo claro ({t})')
-    t2 = pg.evaluate("pdfTint('#E5484D',.45)"); chk(rg(t2) in s, 'Entrada: el total de Mediana va en un rojo un poco más fuerte')
+    t2 = pg.evaluate("pdfTint('#E5484D',.2)"); chk(rg(t2) in s, 'Entrada: el total de Mediana va en un rojo un poco más fuerte (v1.59.0: columnas pálidas)')
     s = pdf(pg, 'emb', 0); chk(pg.evaluate("RC.R[1]") == '#E5484D' and rg('#E5484D') in s, 'Embarque: la categoría Rojo va de su color en el detalle por hielera')
     # --- Abel con tallas propias ---
     pg.evaluate("mqSet(2);go('admin:cat')"); pg.wait_for_timeout(150)

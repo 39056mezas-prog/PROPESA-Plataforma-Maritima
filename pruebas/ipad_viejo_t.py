@@ -151,9 +151,11 @@ with sync_playwright() as p:
     LITE = 'document.addEventListener("DOMContentLoaded",function(){setTimeout(function(){document.documentElement.classList.add("lite")},0)});'
     pg = ctx(b, 768, 1024, True, LITE, UA12); entrar(pg); pg.evaluate("localStorage.removeItem('propesa-3d')"); pg.reload(); pg.wait_for_timeout(400)
     pg.evaluate("go('general')"); pg.wait_for_timeout(300)
-    chk(pg.evaluate("document.documentElement.classList.contains('lite')") and pg.locator('[data-t3a=on]').count() >= 1 and pg.locator('.t3v').count() == 0, 'iPad viejo: la planta 3D empieza apagada, con el botón «Ver tanques en 3D»')
-    pg.click('[data-t3a=on] >> nth=0'); pg.wait_for_timeout(400)
-    chk(pg.locator('.t3v').count() >= 1 and pg.evaluate("localStorage.getItem('propesa-3d')") == '1', 'iPad viejo: «Ver tanques en 3D» la prende y se recuerda')
+    # v1.61.0: desde la v1.53.0 la planta va en su plegable y empieza prendida en todos los equipos; en el viejo dibuja con menos resolución (dpr 1.5)
+    a0 = pg.evaluate("(document.querySelector('.t3tg')||{getAttribute:()=>null}).getAttribute('aria-pressed')")
+    chk(pg.evaluate("document.documentElement.classList.contains('lite')") and pg.locator('.t3tg').count() >= 1, 'iPad viejo: la planta 3D tiene su botón para prenderla y apagarla')
+    pg.click('.t3tg >> nth=0'); pg.wait_for_timeout(300)
+    chk(pg.evaluate("document.querySelector('.t3tg').getAttribute('aria-pressed')") != a0, 'iPad viejo: el botón 3D prende y apaga la planta')
     pg.context.close()
 
     # ---------- 7. Lo que tarda la capa de compatibilidad (CPU 4× más lento) ----------

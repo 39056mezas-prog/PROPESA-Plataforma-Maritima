@@ -109,7 +109,7 @@ try:
         # Modo piso cambia de maquila (Encargado de piso no tiene Panel general)
         pg.evaluate("me=null;render()"); pg.wait_for_timeout(100); login(pg, 'piso@propesa.mx')
         chk(pg.evaluate("PISO") and pg.evaluate("V.v") == 'piso', 'el Encargado de piso entra a Modo piso')
-        pg.locator('.phd [data-mq]').click(); pg.wait_for_timeout(80)
+        pg.locator('.phd [data-mq]:visible').click(); pg.wait_for_timeout(80)
         chk('Panel general' not in pg.inner_text('#mqmenu'), 'Modo piso: el menú no ofrece el Panel general')
         chk(pg.locator('.phd .mqlt b').inner_text() == 'Abel', 'Modo piso: en Abel el encabezado lleva su logotipo en lugar del logo')
         pg.locator('#mqmenu [data-mqgo="1"]').click(); pg.wait_for_timeout(120)

@@ -97,7 +97,7 @@ try:
         new_order(A, '2026-10-15', 'HXH', 3)
         chk(until(B, "ST.OR.length==1&&ST.P.length==1&&ST.P[0].h==3"), 'orden de A aparece en B con su embarque (3 hieleras)')
         B.evaluate("go('empaque')"); B.locator('[data-go^="empacar:"]').first.click(); B.click('[data-pk="lot:WLRCO141026A"]')
-        B.fill('#pk_c0', '30'); B.click('#pkr0 [data-pk^="k:"] >> nth=0'); B.fill('#pk_c1', '25'); B.click('#pkr1 [data-pk^="k:"] >> nth=1')
+        B.fill('#pk_c0', '30'); B.click('#pkr0 [data-pk^="k:"] >> nth=0'); B.wait_for_timeout(150); B.fill('#pk_c0', '25'); B.click('#pkr0 [data-pk^="k:"] >> nth=1')  # v1.60.1: se guardan en orden (la fila 0 es la que sigue)
         B.click('[data-pk=addall]'); B.wait_for_timeout(200)
         chk(B.evaluate("Object.values(ST.B).flat().length") == 2, 'B guardó 2 hieleras: %s' % B.evaluate("JSON.stringify(ST.B)+' '+document.getElementById('toast').textContent"))
         chk(until(A, "Object.values(ST.B).flat().length==2"), 'hieleras empacadas en B aparecen en A')

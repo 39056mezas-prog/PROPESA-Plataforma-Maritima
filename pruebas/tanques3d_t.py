@@ -119,11 +119,12 @@ with sync_playwright() as p:
     chk(pg.evaluate("V.v=='lote'&&MQ===2"), '«Abrir lote» entra a la maquila del lote')
     pg.evaluate("mqSet(1);FOLD['ent-tq']=true;go('recepcion')"); pg.wait_for_timeout(200)
     # ---------- Ocultar 3D (se recuerda)
+    # v1.46.1: ocultar no se guarda; al volver a abrir la app, la planta sale otra vez
     pg.click('[data-t3a=off]'); pg.wait_for_timeout(150)
-    chk(pg.locator('.t3v').count() == 0 and pg.evaluate("localStorage.getItem('propesa-3d')") == '0', '«Ocultar 3D» lo quita y se recuerda en el equipo')
-    pg.reload(); pg.wait_for_timeout(300); pg.evaluate("FOLD['ent-tq']=true;go('recepcion')"); pg.wait_for_timeout(150)
-    chk(pg.locator('.t3v').count() == 0 and pg.locator('[data-t3a=on]').count() == 1, 'después de recargar sigue oculto, con «Ver tanques en 3D»')
-    pg.click('[data-t3a=on]'); pg.wait_for_timeout(200); chk(pg.locator('.t3v').count() == 1, '«Ver tanques en 3D» lo regresa')
+    chk(pg.locator('.t3v').count() == 0 and pg.locator('[data-t3a=on]').count() == 1, '«Ocultar 3D» la quita y deja el botón para verla')
+    pg.click('[data-t3a=on]'); pg.wait_for_timeout(200); chk(pg.locator('.t3v').count() == 1, 'el botón la regresa')
+    pg.click('[data-t3a=off]'); pg.reload(); pg.wait_for_timeout(300); pg.evaluate("FOLD['ent-tq']=true;go('recepcion')"); pg.wait_for_timeout(200)
+    chk(pg.locator('.t3v').count() == 1, 'al volver a abrir la app sale prendida otra vez (v1.46.1)')
     pg.close()
     # ---------- tamaños y temas
     for vw, sch in [(1440, 'dark'), (820, 'light'), (820, 'dark'), (390, 'light'), (390, 'dark')]:

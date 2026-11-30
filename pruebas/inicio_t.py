@@ -38,7 +38,7 @@ with sync_playwright() as p:
     chk('54.3 °F' in pg.inner_text('#app'),'la lectura aparece en la tabla')
     pg.click('[data-tqdel]');chk(pg.evaluate("ST.T.length")==0,'el Administrador puede eliminar una lectura')
     # informe de cierre: sin "simulado"
-    pg.evaluate("go('admin:dat')");chk('Informes de cierre' in pg.inner_text('#app'),'Administración muestra Informes de cierre')
+    pg.evaluate("go('admin:dat')");chk('Informes de cierre' not in pg.inner_text('#app') and 'respaldo' in pg.inner_text('#app').lower(),'Administración → Historial y respaldo (los informes de cierre viven en Gmail desde la v1.50.0)')
     # v1.10.1: «Borrar todos los datos» regresa, escondido: solo en Administración, dentro de «Configuración avanzada» cerrada
     chk(pg.locator('details#adv:not([open])').count()==1 and not pg.locator('[data-a=rst]').is_visible(),'«Borrar todos los datos» está escondido en «Configuración avanzada» (cerrada)')
     pg.click('#adv summary');chk(pg.locator('[data-a=rst]').is_disabled(),'sin respaldo reciente no se puede borrar')

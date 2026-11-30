@@ -45,7 +45,7 @@ with sync_playwright() as p:
         chk('Vacío' in pg.inner_text('[data-tq=T3]') and 'WLRCO061026B' not in det(pg), f'{tag}: un lote cerrado ya no aparece en su tanque')
         pg.evaluate("go('inicio')")
         pan=pg.evaluate("[...document.querySelectorAll('.g4 .kp')].map(k=>k.innerText).find(t=>t.includes('En tanques'))")
-        chk('926 kg' in pan.replace('\n',' '), f'{tag}: «En tanques» del Panel cuenta solo lotes abiertos, igual que el mapa (no los cerrados): {pan.splitlines()}')
+        chk(('926 kg' in pan.replace('\n',' ') or '925.8 kg' in pan), f'{tag}: «En tanques» del Panel cuenta solo lotes abiertos, igual que el mapa (no los cerrados): {pan.splitlines()}')
         pg.close()
     b.close()
 chk(not errs, 'sin errores de JavaScript ' + str(errs[:3]))

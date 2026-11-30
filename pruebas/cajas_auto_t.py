@@ -26,11 +26,11 @@ with sync_playwright() as p:
         pg.fill('#le','piso@propesa.mx');pg.fill('#lp','piso123');pg.click('[data-a=lg]');pg.wait_for_timeout(700)
         pg.evaluate("syncShip(ST.OR[2],'HKG',0);save();go('pemp:3.1')")
         if pg.locator('[data-pe^="lot:"]').count():pg.click('[data-pe^="lot:"] >> nth=0')
-        chk(pg.locator('.pbx').count()==2,'2 cards a la vista de 5 (v1.60.0: la que se llena y la siguiente)')
+        chk(pg.locator('.pbx').count()==5,'las 5 hieleras a la vista (v1.61.0: Modo piso en columnas, todas)')
         # card 1: pieces then category -> autosave
         tap(pg,1);kp(pg,20);pg.click('#kpad [data-kp="k:R"]')
         chk(boxes(pg)==[(1,20,'R')],'card1 autosaved '+str(boxes(pg)))
-        chk(pg.locator('#pps1.sv').count()==1 and pg.locator('.pbx').count()==3,'card1 stays on screen faded (y salen las 2 que siguen)')
+        chk(pg.locator('#pps1.sv').count()==1 and pg.locator('.pbx').count()==5,'card1 stays on screen faded (y siguen las 5)')
         # card 3 first: category then pieces + Enter
         tap(pg,3);pg.click('#kpad [data-kp="k:V"]');chk(len(boxes(pg))==1,'solo categoría no guarda')
         kp(pg,33);pg.click('#kpad [data-kp=next]')

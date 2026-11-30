@@ -108,7 +108,8 @@ with sync_playwright() as p:
         pg.evaluate(f"go('emb:{s2}')"); iss = pg.evaluate(f"shipIssues({s2}).map(x=>x.t+'|'+(x.go||''))")
         chk(any('Hoja de empaque' in x and f'orden:{o2}' in x for x in iss), f'{vw} el embarque avisa en rojo la hoja incompleta y lleva a la orden: {iss}')
         pg.evaluate(f"ST.P[{s2}].z=[1,0,0,0];save();render()"); pg.click('[data-a=cp]'); pg.wait_for_timeout(150)
-        chk(dialogs and 'hoja de empaque' in dialogs[-1] and not pg.evaluate(f"ST.P[{s2}].closed"), f'{vw} cerrar con la hoja incompleta pregunta, y si dices que no, no se cierra')
+        chk(not pg.evaluate(f"ST.P[{s2}].closed") and pg.evaluate("V.v")=='orden' and 'hoja de empaque' in pg.inner_text('#toast').lower(), f'{vw} v1.61.0: con la hoja incompleta no se cierra; avisa y lleva a la hoja')
+        pg.evaluate(f"go('emb:{s2}')")
         tx = pdf_text(pg, 'emb', s2); chk('FALTAN DATOS DE LA HOJA' in tx, f'{vw} el PDF marca la hoja incompleta')
         pg.close()
     # Datos: se comparten (WN) y sobreviven a un respaldo (cleanST); valores raros se descartan

@@ -54,7 +54,7 @@ with sync_playwright() as p:
         bx=boxes(pg);chk(len(bx)==1 and bx[0][1:3]==(20,'R'),tag+' doble toque guarda 1 sola hielera '+str(bx))
         chk(pg.locator('.pkdn.is-done').count()==1 and 'Completada' in pg.inner_text('.pkdn.is-done'),tag+' hielera guardada → ✔ Completada')
         chk(pg.locator('.pkrow').count()==3 and '3 pendientes' in pg.inner_text('#pksum'),tag+' quedan 3 pendientes, las 3 a la vista (v1.60.1)')
-        lab=pg.evaluate("[...document.querySelectorAll('.pkt tbody tr:not(.pkear)')].map(r=>[r.querySelector('.pkno').innerText.split('\\n')[0].trim(),r.querySelector('.pkpz').innerText.replace(/\\s+/g,' ').trim()])")
+        lab=pg.evaluate("[...document.querySelectorAll('.pkt tbody tr:not(.pkear):not(.pkcolh)')].map(r=>[r.querySelector('.pkno').innerText.split('\\n')[0].trim(),r.querySelector('.pkpz').innerText.replace(/\\s+/g,' ').trim()])")
         chk(all(x[0].startswith('Hielera ') for x in lab) and all('piezas' in x[1] for x in lab),tag+' cada fila dice «Hielera N» y las piezas llevan «piezas» '+str(lab[:2]))
         tb=pg.evaluate("(()=>{const t=document.querySelector('#toast').getBoundingClientRect(),b=document.querySelector('#pkb').getBoundingClientRect();return t.bottom<=b.top||getComputedStyle(document.querySelector('#toast')).display=='none'})()");chk(tb,tag+' el aviso sale arriba, no sobre la barra')
         chk('1 completada' in pg.inner_text('#pksum') and '3 pendientes' in pg.inner_text('#pksum') and '25% completado' in pg.inner_text('#pksum'),tag+' resumen 25 %: '+pg.inner_text('#pksum').replace('\n',' '))

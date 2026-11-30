@@ -134,7 +134,7 @@ try:
         new_lot(A, 'WLRCO221026', (100, 200, 300, 400))
         chk(until(A, "!outN()") and mock('/__estado')['recs'].get('D/disp', {}).get('v', {}).get('z') == [100000, 200000, 300000, 400000, 0], 'la base recibe la hoja D/disp con los kg por talla')
         dv = json.dumps(mock('/__estado')['recs']['D/disp']['v'])
-        chk(all(x not in dv for x in ('WLR', 'SCPP', 'T1', 'origin', 'lot')), 'la hoja no lleva proveedor, lote ni tanque')
+        chk(all(x not in dv for x in ('WLR', 'SCPP', 'origin', 'lot')), 'la hoja no lleva proveedor ni lote (los kg por tanque sí van, v1.45.2)')
         chk(until(B, "ST.R.length==1"), 'B recibe la entrada de A')
         new_lot(B, 'WLREM221026', (10, 10, 10, 10)); new_order(A, '2026-10-22', 2)
         chk(until(A, "!outN()&&ST.R.length==2") and until(B, "!outN()&&ST.OR.length==1"), 'A y B capturan casi a la vez y se ponen al día')

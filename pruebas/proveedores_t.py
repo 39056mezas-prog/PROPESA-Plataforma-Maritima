@@ -123,7 +123,7 @@ with sync_playwright() as p:
         r = pg.evaluate("R_('WLRCO300926')")
         chk(r and r.get('ne') and r['tank'] == 'T3' and r.get('pv') == 1 and pg.evaluate("rcv('WLRCO300926')") == 0, f'{vw} se crea el lote sin entrada, sin kilos: {r and (r.get("ne"), r["tank"], r.get("pv"))}')
         chk(pg.evaluate("PKD.lot") == 'WLRCO300926' and 'Sin recepción' in pg.inner_text('[data-pk="lot:WLRCO300926"]'), f'{vw} queda elegido para empacar y su botón dice «Sin entrada»')
-        for r_ in range(2): pg.fill(f'#pk_c{r_}', str(29 + r_)); pg.click(f'#pkr{r_} [data-pk="k:{r_}:B"]')
+        for r_ in range(2): pg.fill('#pk_c0', str(29 + r_)); pg.click('#pkr0 [data-pk="k:0:B"]'); pg.wait_for_timeout(120)  # v1.60.1: se guardan en orden
         pg.click('[data-pk=addall]'); pg.wait_for_timeout(120)
         chk(len(pg.evaluate("ST.B['WLRCO300926']")) == 2, f'{vw} se empacan hieleras de ese lote')
         chk(sin_desborde(pg), f'{vw} Empaque sin desborde horizontal')

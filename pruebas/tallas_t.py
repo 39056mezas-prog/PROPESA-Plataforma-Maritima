@@ -83,7 +83,7 @@ with sync_playwright() as p:
     chk(pg.evaluate("getComputedStyle(document.querySelector('[data-rt=\"z:5\"] .dot')).backgroundColor") == 'rgb(124, 58, 237)', 'la talla Débil lleva su color')
     pg.select_option('#rt_fo', '1'); pg.fill('#rt_fl', 'WLRCO261026'); tn = pg.evaluate('RT.act'); pg.fill(f'#tn_k{tn}', '12')
     pg.fill('#rt_tpn', '57'); pg.fill('#rt_tpx', '60'); pg.click('[data-rt=sv]'); pg.wait_for_timeout(100)
-    chk(pg.evaluate("ST.R.length") == 0 and pg.evaluate("document.activeElement.id") == f'tn_k{tn}' and 'toca la talla' in pg.inner_text('#app'), 'una tina sin talla no se guarda y lleva a su casilla')
+    chk(pg.evaluate("ST.R.length") == 0 and pg.locator('#nzt').count() == 1 and pg.evaluate("!!document.activeElement.closest('#nzt')"), 'una tina sin talla no se guarda y sale su aviso para elegir la talla (v1.46.6)')
     pg.click('[data-rt="z:5"]'); pg.fill('#rt_tt' + pg.evaluate(f"tnTk({tn})"), '58'); pg.click('[data-rt=sv]'); pg.wait_for_timeout(100)
     chk(pg.evaluate(f"bal('WLRCO261026','{k}')") == 12000, 'Abel guarda 12 kg de Débil')
     # Modo piso: la recepción por tinas (v1.43.0)
