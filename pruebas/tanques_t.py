@@ -27,8 +27,8 @@ with sync_playwright() as p:
         chk(pg.locator('.tqmap .tqm').count() == 6, f'{tag}: el mapa tiene los 6 tanques')
         P = pg.evaluate(POS)
         right = all(P[t][0] > P['T6'][2] - 1 for t in ('T1', 'T2', 'T3', 'T4')) and P['T5'][0] < P['T1'][0]
-        chk(right and P['T1'][1] < P['T2'][1] < P['T3'][1] < P['T4'][1], f'{tag}: T1–T4 a la derecha, de arriba abajo; T5 y T6 a la izquierda')
-        chk(abs(P['T6'][1] - P['T3'][1]) < 4 and abs(P['T5'][1] - P['T4'][1]) < 4, f'{tag}: T6 a la altura de T3 y T5 a la altura de T4 (como el piso)')
+        chk(right and P['T4'][1] < P['T3'][1] < P['T2'][1] < P['T1'][1], f'{tag}: T1–T4 a la derecha, T4 arriba y T1 abajo como el 3D (v1.60.0); T5 y T6 a la izquierda')
+        chk(abs(P['T6'][1] - P['T2'][1]) < 4 and abs(P['T5'][1] - P['T1'][1]) < 4, f'{tag}: T6 a la altura de T2 y T5 a la altura de T1 (como el 3D)')
         exp = pg.evaluate("f(ST.R.filter(r=>r.tank=='T1'&&!r.closed).reduce((a,r)=>a+bal(r.lot),0),1)")
         chk(pg.get_attribute('[data-tq=T1]', 'aria-pressed') == 'true' and 'Tanque 1' in det(pg) and exp + ' kg' in det(pg), f'{tag}: abre con el primer tanque con producto (T1, {exp} kg)')
         chk(exp + ' kg' in pg.inner_text('[data-tq=T1]') and 'Flotante 60.1°' in pg.inner_text('[data-tq=T1]'), f'{tag}: en el mapa T1 dice sus kg y el agua más reciente')

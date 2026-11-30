@@ -30,7 +30,7 @@ with sync_playwright() as p:
         login(pg,'admin@propesa.mx','admin123');pg.evaluate("go('empacar:3.1')")
         pg.click('[data-pk^="lot:"] >> nth=0')
         # 0 %: todas pendientes, botón al mínimo
-        chk(pg.locator('.pkrow').count()==4 and pg.locator('.pkdn').count()==0,tag+' 4 filas pendientes')
+        chk(pg.locator('.pkrow').count()==2 and pg.locator('.pkdn').count()==0,tag+' 2 filas a la vista de 4 pendientes (v1.60.0)')
         chk('0% completado' in pg.inner_text('#pksum') and '4 pendientes' in pg.inner_text('#pksum'),tag+' resumen 0 % / 4 pendientes')
         f0=fill(pg);b0=btnw(pg)
         chk(f0<0.01,tag+f' barra de avance vacía al 0 % ({f0:.2f})')
@@ -53,7 +53,7 @@ with sync_playwright() as p:
         pg.dblclick('[data-pk=addall]');pg.wait_for_timeout(700)
         bx=boxes(pg);chk(len(bx)==1 and bx[0][1:3]==(20,'R'),tag+' doble toque guarda 1 sola hielera '+str(bx))
         chk(pg.locator('.pkdn.is-done').count()==1 and 'Completada' in pg.inner_text('.pkdn.is-done'),tag+' hielera guardada → ✔ Completada')
-        chk(pg.locator('.pkrow').count()==3,tag+' quedan 3 filas pendientes')
+        chk(pg.locator('.pkrow').count()==2 and '3 pendientes' in pg.inner_text('#pksum'),tag+' quedan 3 pendientes (2 a la vista)')
         lab=pg.evaluate("[...document.querySelectorAll('.pkt tbody tr:not(.pkear)')].map(r=>[r.querySelector('.pkno').innerText.split('\\n')[0].trim(),r.querySelector('.pkpz').innerText.replace(/\\s+/g,' ').trim()])")
         chk(all(x[0].startswith('Hielera ') for x in lab) and all('piezas' in x[1] for x in lab),tag+' cada fila dice «Hielera N» y las piezas llevan «piezas» '+str(lab[:2]))
         tb=pg.evaluate("(()=>{const t=document.querySelector('#toast').getBoundingClientRect(),b=document.querySelector('#pkb').getBoundingClientRect();return t.bottom<=b.top||getComputedStyle(document.querySelector('#toast')).display=='none'})()");chk(tb,tag+' el aviso sale arriba, no sobre la barra')

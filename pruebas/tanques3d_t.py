@@ -76,7 +76,7 @@ with sync_playwright() as p:
     chk(pg.locator('.t3lab .t3tag:not(.t3hid)').count() == 0, 'de cerca no salen los letreros de los tanques')
     tap(pg, 'T3', 0); pg.wait_for_timeout(300)
     pk = pg.inner_text('.t3pick') if pg.locator('.t3pick').count() else ''
-    chk('Tina 61' in pk and 'T3' in pk and '34 kg' in pk and 'Chica' in pk and 'WLRCO211026' in pk and '12 días en tanque' in pk and 'aguanta 10' in pk, f'tocar una tina: número, tanque, kg, talla, lote y días ({pk!r})')
+    chk('T3 · tina 1' in pk and '34 kg' in pk and 'Chica' in pk and 'WLRCO211026' in pk and '12 días en tanque' in pk and 'aguanta 10' in pk, f'tocar una tina: número, tanque, kg, talla, lote y días ({pk!r})')
     chk(cr(pg, 'T3', 'hl') == 13, 'se marcan las 13 tinas de ese lote')
     pg.click('.t3pick [data-t3a=unpick]'); pg.wait_for_timeout(150)
     chk(pg.locator('.t3pick').count() == 0 and cr(pg, 'T3', 'hl') == 0 and cr(pg, 'T3') == 13, 'cerrar la tarjeta quita la marca')
@@ -113,7 +113,7 @@ with sync_playwright() as p:
     tap(pg, 'T3'); pg.wait_for_timeout(900)
     tap(pg, 'T3', 14); pg.wait_for_timeout(200)
     pk = pg.inner_text('.t3pick') if pg.locator('.t3pick').count() else ''
-    chk('Tina 75' in pk and 'Abel' in pk and 'WLRCO011126' in pk, f'en Panel general la tina dice su maquila ({pk!r})')
+    chk('T3 · tina 15' in pk and 'Abel' in pk and 'WLRCO011126' in pk, f'en Panel general la tina dice su maquila ({pk!r})')
     chk(cr(pg, 'T3', 'hl') == 2, 'con el lote de Abel elegido se marcan sus 2 tinas')
     pg.click('.t3pick [data-go]'); pg.wait_for_timeout(200)
     chk(pg.evaluate("V.v=='lote'&&MQ===2"), '«Abrir lote» entra a la maquila del lote')

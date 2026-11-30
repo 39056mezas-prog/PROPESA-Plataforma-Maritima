@@ -63,7 +63,8 @@ with sync_playwright() as p:
     st=json.loads(pg.evaluate("localStorage.getItem('propesa-v4')"))
     bx=[b for l in st['B'].values() for b in l]
     chk(len(bx)==2 and all(b['d']==0 for b in bx),'2 hieleras guardadas a la vez, d=0: %s'%bx)
-    chk(pg.locator('.pkrow').count()==n-2,'filas restantes %d'%pg.locator('.pkrow').count())
+    room=pg.evaluate("(()=>{const[o,l]=String(V.id).split('.').map(Number),O=ST.OR.find(x=>x.id===o),L=O.lines.find(x=>x.id===l);return L.boxes-ordPk(O,L).length})()")
+    chk(pg.locator('.pkrow').count()==min(2,room),'filas restantes %d (v1.60.0: a la vista la que se llena y la siguiente)'%pg.locator('.pkrow').count())
     # notes
     pg.evaluate(ABRIR);pg.fill('#ntx','nota prueba');pg.click('[data-ev^=save]');chk('nota prueba' in pg.inner_text('#app'),'nota guardada en empaque')
     # embarque page

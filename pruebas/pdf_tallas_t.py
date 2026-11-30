@@ -47,7 +47,7 @@ with sync_playwright() as p:
         chk(ok, f'PROPESA: PDF {k} se genera ({s[:60] if not ok else len(s)})')
         if not ok: continue
         open(os.path.join(OUT, f'tallas_{k}.pdf'), 'wb').write(s.encode('latin-1'))
-        chk('(TALLAS' in s and '(Chica)' in s and '(491-610 g)' in s and '(Mediana)' in s and '(611-850 g)' in s and '(Despatada)' in s and '(Sin gramaje)' in s, f'PROPESA {k}: leyenda con nombre y gramaje de cada talla')
+        chk('(TALLAS' in s and '(Chica)' in s and '(0-650 g)' in s and '(Mediana)' in s and '(651-850 g)' in s and '(Despatada)' in s and '(Sin gramaje)' in s, f'PROPESA {k}: leyenda con nombre y gramaje de cada talla')
         chk(red in s, f'PROPESA {k}: lleva el rojo de Mediana')
     # tinte de columna: el motor pinta la columna de Mediana con su color claro
     t = pg.evaluate("pdfTint('#E5484D',.22)"); s = pdf(pg, 'ent', None)
@@ -65,10 +65,10 @@ with sync_playwright() as p:
         s = pdf(pg, k, a)
         if s.startswith('ERR'): chk(False, f'Abel: PDF {k} ({s[:80]})'); continue
         open(os.path.join(OUT, f'tallas_abel_{k}.pdf'), 'wb').write(s.encode('latin-1'))
-        chk('MAQUILA ABEL' in s and '(26-32 piezas)' in s and '(600-900 g)' in s and '(Caf' in s and brown in s and '(491-610 g)' not in s, f'Abel {k}: leyenda y colores de Abel (café, 26-32 piezas, 600-900 g)')
+        chk('MAQUILA ABEL' in s and '(26-32 piezas)' in s and '(600-900 g)' in s and '(Caf' in s and brown in s and '(0-650 g)' not in s, f'Abel {k}: leyenda y colores de Abel (café, 26-32 piezas, 600-900 g)')
     s = pdf(pg, 'emb', 0); chk('(MAQUILA)' in s and '(ABEL)' in s and '(MAQUILA ABEL)' in s, 'v1.23.0: el nombre de la maquila va en grande arriba (ABEL) y en el encabezado de las demás páginas (MAQUILA ABEL)')
     pg.evaluate("mqSet(1);render()"); s = pdf(pg, 'ent', None)
-    chk('(491-610 g)' in s and brown not in s, 'PROPESA sigue con sus tallas y colores')
+    chk('(0-650 g)' in s and brown not in s, 'PROPESA sigue con sus tallas y colores')
     chk('(MAQUILA)' in s and '(PROPESA)' in s, 'v1.23.0: en PROPESA también dice la maquila en grande')
     # una maquila sin rango en una talla: «Sin gramaje»; un rango de piezas no lleva «g»
     chk(pg.evaluate("szGr('26-32 piezas')") == '26-32 piezas' and pg.evaluate("szGr('1221-up')") == '1221-UP g' and pg.evaluate("szGr('491-610')") == '491-610 g', 'gramaje: solo los rangos de números llevan «g»')

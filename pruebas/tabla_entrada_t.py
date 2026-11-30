@@ -7,7 +7,7 @@ from playwright.sync_api import sync_playwright
 BASE=os.environ.get('BASE','http://localhost:8765/index.html?modo=local')  # modo local: nunca toca la base real
 SEED=open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'datos','seed.json'),encoding='utf-8').read()
 def chk(c,m):print(('PASS ' if c else 'FAIL ')+m)
-PRI=['Chica','Mediana','Grande','Jumbo'];SEC=['491-610','611-850','851-1220','1221-UP']
+PRI=['Chica','Mediana','Grande','Jumbo'];SEC=['0-650','651-850','851-1250','1251-UP']  # v1.60.0: rangos del letrero
 MEDIR="""()=>{const t=document.querySelector('table.ent'),w=t.closest('.tbl'),lh=e=>parseFloat(getComputedStyle(e).lineHeight);
  const lines=e=>{const r=document.createRange();r.selectNodeContents(e);const ys=new Set([...r.getClientRects()].map(x=>Math.round(x.top)));return ys.size};
  const sz=[...t.querySelectorAll('th.szh')].filter(th=>th.querySelector('.szh2')).map(th=>{const a=th.querySelector('.szh1'),b=th.querySelector('.szh2'),d=th.querySelector('.szd');

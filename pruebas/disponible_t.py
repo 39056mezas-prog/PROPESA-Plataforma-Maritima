@@ -36,8 +36,9 @@ def new_order(pg, etd, n):  # n hieleras, todas chicas (491-610)
     pg.select_option('#ol_city', 'PVG'); pg.fill('#ol_n', str(n)); pg.fill('#ol_z0', str(n)); pg.fill('#ol_tar', '0'); pg.click('[data-oa=ln]'); pg.wait_for_timeout(150)
 def pack_all(pg):  # todas las hieleras de la primera línea, categoría Blanco (= talla chica)
     pg.evaluate("go('empaque')"); pg.locator('[data-go^="empacar:"]').first.click()
-    for r in range(pg.locator('.pkrow').count()):
-        pg.fill('#pk_c0', str(20 + r)); pg.click('#pkr0 [data-pk="k:0:B"]'); pg.wait_for_timeout(80)
+    r = 0  # v1.60.0: solo salen la hielera que se llena y la siguiente; al completar una aparece la otra
+    while pg.locator('#pk_c0').count() and r < 200:
+        pg.fill('#pk_c0', str(20 + r % 15)); pg.click('#pkr0 [data-pk="k:0:B"]'); pg.wait_for_timeout(80); r += 1
 def close_ship(pg):
     pg.evaluate("ST.OR.forEach(o=>{o.f={...(o.f||{}),hf:'08:00',re:'Ana Torres',ev:'S',pl:'ZRY68F3',ch:'Chofer',tel:'646-000-0000',tp:'48 °F',to:'T1',tq:'T1 - 50 °F'}});save();go('emb:0')")
     pg.click('[data-a=cp]'); pg.wait_for_timeout(200)

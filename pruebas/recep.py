@@ -7,7 +7,7 @@ Uso:
     recibir(pg, 'WLRCO051026A', pv='1', kz=[40, 30], tank='T1', fecha='05/10/2026')
 
 kz = kg por talla en el orden de las tallas de la maquila (Chica, Mediana, Grande, Jumbo…); cada talla se reparte en tinas de
-hasta 35 kg (más si no caben en las tinas libres), en las tinas libres del tanque elegido (y si se llena, sigue en el siguiente). dp = kg de despatada (aparte).
+hasta 35 kg (más si no caben en las tinas libres), en las tinas libres del tanque elegido (y si sus 30 se llenan, toca «Seguir en T…»). dp = kg de despatada (aparte).
 Regresa la lista de tinas usadas [(tina, índice de talla, kg)]."""
 
 
@@ -54,6 +54,8 @@ def recibir(pg, lot, pv='1', kz=(), tank='T1', fecha=None, hora='09:00', hf='', 
     for zi, kg in _tinas(kz, por):
         for intento in range(4):  # si otro equipo ocupó la tina mientras se capturaba, la app pasa a la siguiente libre
             n = pg.evaluate("RT.act")
+            if n is None and pg.locator('.tnadd [data-rt^="tk:"]').count():  # v1.60.0: con las 30 de base ocupadas no brinca sola: «Seguir en T…»
+                pg.click('.tnadd [data-rt^="tk:"]'); pg.wait_for_timeout(60); n = pg.evaluate("RT.act")
             if n is None:
                 raise RuntimeError('no hay tinas libres')
             try:

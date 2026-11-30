@@ -29,8 +29,9 @@ with sync_playwright() as p:
         if btns.count()==0:break
         btns.first.click()
         pg.click('[data-pk^="lot:"] >> nth=0')
-        for r in range(pg.locator('.pkrow').count()):
-            pg.fill(f'#pk_c{r}',str(18+r*3));pg.click(f'#pkr{r} [data-pk^="k:"] >> nth={r%3}')
+        r=0  # v1.60.0: solo salen la hielera que se llena y la siguiente; cada una se guarda sola al completarla
+        while pg.locator('#pk_c0').count() and r<200:
+            pg.fill('#pk_c0',str(18+(r%6)*3));pg.click(f'#pkr0 [data-pk^="k:"] >> nth={r%3}');pg.wait_for_timeout(60);r+=1
         pg.click('[data-pk=addall]');pg.wait_for_timeout(80)
         pg.fill('#ntx','Hielera con 2 piezas débiles, revisar al llegar.');pg.click('[data-ev^=save]')
         pg.click('.sb [data-go=empaque]')

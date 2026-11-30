@@ -41,7 +41,7 @@ with sync_playwright() as p:
         chk(pg.evaluate('KPT.t')=='slot:2' and pg.locator('#pps2.kpon').count()==1 and disp(pg)=='—',f'{w} piso: pasa sola a la hielera 2')
         kp(pg,'11');cat(pg,'V');kp(pg,'8');cat(pg,'B')
         chk(boxes(pg)==[(1,9,'R'),(2,11,'V'),(3,8,'B')] and pg.evaluate('KPT.t')=='slot:4',f'{w} piso: tres hieleras seguidas sin tocar la pantalla de las hieleras')
-        chk(pg.locator('#kpad [data-kp="k:A"]').inner_text().strip()=='Amarillo',f'{w} piso: cuarta categoría Amarillo (1221-UP)')
+        chk(pg.locator('#kpad [data-kp="k:A"]').inner_text().strip()=='Amarillo',f'{w} piso: cuarta categoría Amarillo (1251-UP)')
         # corregir la hielera 2: tocarla, escribir (reemplaza) y categoría
         pg.click('#pps2 .pbn');chk('Corrigiendo' in pg.inner_text('#kps') and disp(pg)=='11',f'{w} piso: al tocar una hielera guardada el teclado la corrige')
         chk(pg.locator('#kpad [data-kp="k:V"][aria-pressed=true]').count()==1,f'{w} piso: marca la categoría que ya tenía')
