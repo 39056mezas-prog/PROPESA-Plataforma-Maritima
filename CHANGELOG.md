@@ -1,5 +1,29 @@
 # Cambios
 
+## 1.60.0 · 29 de noviembre de 2026 · Tinas sin número, solo lo que usas, listones en el 3D y rangos del letrero
+
+Pedidos del usuario: «límite de 47 tinas por tanque, pero queda el mínimo de 30» · «cuando trato de guardar sin terminar todas las tinas no me deja» · «que solo veas las tinas con las que estás trabajando» · «en el 3D cada tina tenga 2 marcadores: su proveedor y su talla» (letrero de la planta y foto del tanque 4).
+
+- **Tinas sin número:** las tinas de verdad no están numeradas (solo se marcan con peso, proveedor y talla). Ahora una tina se llama por su lugar en el tanque: «T2 · tina 3». Lo guardado no cambia.
+- **Hasta 47 tinas por tanque:** cada tanque tiene sus 30 de base. Con las 30 ocupadas sale el aviso «T1 ya tiene sus 30 tinas» con **«+ Agregar tina extra en T1»** (hasta 47) o **«Seguir en T2 ›»**. Ya no brinca sola a otro tanque.
+- **Recepción, solo lo que usas:** del tanque elegido salen solo las tinas de esta recepción y una vacía lista para pesar (más «+ Agregar tina»). Las de otros lotes ya no se dibujan: se cuentan arriba («T2 · 12 tinas de otros lotes · 18 libres de 30»).
+- **Empaque, solo lo que usas** (vista completa y Modo piso): salen las hieleras guardadas (en Modo piso, en chico), la que estás llenando y la siguiente. Al completar una aparece la que sigue. El avance de arriba no cambia.
+- **Guardar con algo a medias:** se guardan las tinas u hieleras completas; la que quedó a medias (kg sin talla, piezas sin categoría) se queda en pantalla en rojo con su aviso para terminarla o borrarla. Antes no se guardaba nada.
+- **Planta 3D con listones:** cada tina es la canasta gris y lleva **dos listones: el de su proveedor y el de su talla** (la Chica va sin listón de talla, como en el tanque). Debajo del 3D, una leyenda con los colores. La tarjeta de la tina dice el proveedor con su listón. Un tanque con más de 30 tinas se dibuja en 3 filas.
+- **Color del listón del proveedor:** Administración → Catálogos → Proveedores → «Color del listón». Empieza con los del letrero: Leyes naranja, Coop. Ensenada azul, Faro y Lobera verde, Emancipación rosa.
+- **Rangos de talla del letrero:** Chica 0-650, Mediana 651-850, Grande 851-1250, Jumbo 1251-UP, en pantallas y PDF. Las maquilas con los rangos de siempre se pasan solas; se pueden cambiar en Catálogos → Tallas.
+- **Tablero de tanques** (debajo del 3D): ahora coincide con la planta: T1 abajo, T4 arriba.
+- **Pasar a otra tina:** se elige el tanque (una tina nueva o una con la misma talla del lote), no un número.
+- **Seguridad (CSP):** las huellas de `vercel.json` están al día. La 1.59.1 las tenía viejas (en Vercel se habría quedado en blanco): no la uses.
+- Pruebas: nueva `pruebas_versiones/v160_t.py`; se ajustaron las que esperaban ver las 180 tinas, todas las hieleras, los números fijos de tina, los rangos viejos o el tablero al revés.
+
+## 1.59.1 · 29 de noviembre de 2026 · Números de los tanques en la planta 3D
+
+Pedido del usuario (dibujo con los números en verde): los cuatro tanques largos de la derecha estaban numerados al revés.
+
+- **Planta 3D:** ahora van **T1 al frente** (el más cercano a la orilla de abajo) → T2 → T3 → **T4 al fondo** (junto a la pared). Antes era T4 al frente y T1 al fondo. Cada tanque se lleva sus tinas, su letrero «TANQUE n» y su filtro. T5 y T6 no cambian.
+- La imagen de la planta en la pantalla de acceso (`acceso-planta.png`) se volvió a dibujar.
+
 ## 1.59.0 · 27 de noviembre de 2026 · Peso por hielera editable y arreglos de la prueba con el packing list del 26/11
 
 Prueba con el Formato 06 del 26/11/26 (Abel, 28 hieleras): las piezas cuadraban (19 / 493 · 6 / 126 · 3 / 50 · 669), pero el peso bruto no (app 529.2 kg, papel 546 kg). El usuario: «we did 19.5 kg on that run… there should be a way to edit that on my platform».

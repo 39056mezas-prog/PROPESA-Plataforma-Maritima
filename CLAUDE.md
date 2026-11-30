@@ -1,11 +1,13 @@
 # CLAUDE.md · PROPESA — Procesos y Operaciones
 
 Instrucciones para cualquier asistente de IA (Claude Code, Claude, Codex, Cursor…) que trabaje en este repositorio.
-Léelo completo antes de tocar código. Versión actual de la app: **1.59.0** (27 de noviembre de 2026). La versión también va en el distintivo de arriba del `README.md` (`pruebas/readme_version_t.py` revisa que coincida con el `CHANGELOG.md`).
+Léelo completo antes de tocar código. Versión actual de la app: **1.60.0** (29 de noviembre de 2026). La versión también va en el distintivo de arriba del `README.md` (`pruebas/readme_version_t.py` revisa que coincida con el `CHANGELOG.md`).
+
+**Tinas (v1.60.0, pedido del usuario):** las tinas de verdad **no tienen número**; en pantalla se llaman por su lugar en el tanque («T2 · tina 3», `tnNm`). Cada tanque: 30 de base y hasta 47 (`TNT`, `TNX`; las extra usan lugares internos después de 180). En Recepción y Empaque **solo se ve lo que se está usando** (lo de esta recepción + una vacía; las hieleras guardadas + la que se llena + la siguiente). **Guardar nunca se detiene por una tina u hielera a medias**: se guardan las completas y la de a medias queda en rojo. En el 3D cada tina lleva **dos listones: proveedor (`pvCol`, color en Catálogos → Proveedores) y talla** (la Chica, blanca, sin listón). No vuelvas a enseñar las 180 tinas ni todas las hieleras vacías desde el inicio.
 
 **Peso por hielera llena (v1.59.0, pedido del usuario):** la línea de la orden puede llevar `bw` (kg de la hielera ya llena: hielera + gel + producto, ej. 19.5 si se pesaron). Si está, reemplaza esos tres renglones del peso bruto (`lnC`); tarimas y cartón se suman igual y los kg netos no cambian. Vacío = la fórmula de siempre. Se edita en la orden y desde «Cambiar peso ›» de la hoja de empaque.
 
-**PDF y colores (v1.59.0, pedido del usuario):** en una tabla, **siempre que salga un color sale también su rango de peso** (`rcNR(k)` = «Rojo 611-850», `zhN(i)` = «Mediana 611-850»). Las columnas de talla van pálidas (fondo `pdfTint`, letra oscura, franja del color abajo) para no robar la atención a los recuadros de arriba. En el packing list, números generales y tallas van en un solo renglón (`R.tallasN`).
+**PDF y colores (v1.59.0, pedido del usuario):** en una tabla, **siempre que salga un color sale también su rango de peso** (`rcNR(k)` = «Rojo 651-850», `zhN(i)` = «Mediana 651-850»). Las columnas de talla van pálidas (fondo `pdfTint`, letra oscura, franja del color abajo) para no robar la atención a los recuadros de arriba. En el packing list, números generales y tallas van en un solo renglón (`R.tallasN`).
 
 ## Qué es
 
@@ -47,7 +49,7 @@ Lo que el usuario quiere evitar: pantallas llenas, no poder regresar, quedar blo
 
 **Detalles ordenados (v1.35.0, decidido por el usuario):** en Orden, Embarque y Lote primero va lo que se hace o se corrige; PDF/correo/eliminar en el encabezado; formularios largos que no siempre tocan (Hoja de empaque, indicaciones, pesos, temperatura del lote) plegados con su estado en el renglón, y los avisos rojos abren el plegable. Administración va en pestañas (`ADT`, `go('admin:cat')`).
 
-**Textos de formularios (v1.36.0, aprobado por el usuario):** el error de un campo va **junto al campo** con `fail(texto, idDelCampo)` (o `ferShow(id, texto)` sin redibujar); nunca en un aviso flotante que se va ni repetido en otro formulario. Una talla se llama «Chica · 491-610» en pantalla (`szNR(i)`, `szLb(i)`); los rangos del papel solo en el PDF. El tanque se llama «T1». Nada peligroso viene elegido (tipo de movimiento, rol, a. m./p. m.). Ejemplos con «Ej.».
+**Textos de formularios (v1.36.0, aprobado por el usuario):** el error de un campo va **junto al campo** con `fail(texto, idDelCampo)` (o `ferShow(id, texto)` sin redibujar); nunca en un aviso flotante que se va ni repetido en otro formulario. Una talla se llama «Chica · 0-650» en pantalla (`szNR(i)`, `szLb(i)`); los rangos del papel solo en el PDF. El tanque se llama «T1». Nada peligroso viene elegido (tipo de movimiento, rol, a. m./p. m.). Ejemplos con «Ej.».
 
 **iPad viejo (v1.37.0, pedido del usuario):** se usa sobre todo en un iPad mini viejo; tiene que correr desde **iOS 12 (Safari 12)**. En el JavaScript **no uses `??` ni `?.`** (deja la app en blanco en iOS 12–13; usa `(a!=null?a:b)`) ni `.at()`, `replaceAll`, `structuredClone`, `dateStyle`; las descargas van con `saveBlob()`. En el CSS, **cada `color-mix()` lleva antes un color fijo `var(--cm-…)`**, nada de `inset:` y `position:sticky` con `-webkit-sticky`. `@container`, `:has`, `:is`, `:focus-visible`, `clamp()` y `gap` sí se pueden usar: la capa `CPX` los resuelve en el iPad viejo (ver `docs/ARQUITECTURA.md` → «iPad viejo»). `pruebas/ipad_viejo_t.py` lo revisa.
 
