@@ -1,7 +1,9 @@
 # ROADMAP.md · Lo que sigue
 
-Estado: **v1.20.0** (26/oct/2026), con base compartida en Supabase desde la v1.4.0 (todos los equipos ven lo mismo) y rol Cliente desde la v1.13.0. Pregunta antes de implementar cualquier punto que dependa de una **pregunta abierta**.
+Estado: **v1.62.0** (30/nov/2026), con base compartida en Supabase desde la v1.4.0 (todos los equipos ven lo mismo) y rol Cliente desde la v1.13.0. Pregunta antes de implementar cualquier punto que dependa de una **pregunta abierta**.
 
+> **Revisado el 29/nov/2026 (v1.61.0):** correo real con PDF funcionando (Resend, `informes@propesa.org`, dominio verificado), un correo por paso y solo con la versión final; lo que sigue está en «Pendiente» al final.
+>
 > **Revisado el 22/oct/2026 contra el código.** Este archivo se había quedado en la v1.4.0 y todavía marcaba como pendientes cosas que ya funcionan (base compartida, ids estables, historial de cambios, editar/eliminar órdenes, salida de kilos al cerrar el embarque). Si algo de aquí contradice `index.html` o `SUPABASE.md`, gana el código.
 
 ## 1. Preguntas abiertas (contestarlas con el usuario)
@@ -16,14 +18,14 @@ Estado: **v1.20.0** (26/oct/2026), con base compartida en Supabase desde la v1.4
 | 6 | ~~Lotes mezclados en un envío~~ **Resuelto 26/oct (v1.21.0):** cada envío dice cuánto lleva de cada lote, en pantalla, PDF y correo | Embarque |
 | 7 | **Resuelto 17/oct: se dicen «hieleras»** en toda la app. | Embarque |
 | 8 | **Mortalidad:** ¿la definición actual es la que usan? El papel reporta % mortalidad y temperatura de arribo por envío | Mortalidad |
-| 9 | **Resuelto 17/oct (v1.9.0): hoja de empaque (Formato 06) en cada orden.** 26/oct: cerrar con la hoja incompleta **solo pregunta** (decisión del usuario) | Órdenes/Embarque, PDF |
+| 9 | **Resuelto 17/oct (v1.9.0): hoja de empaque (Formato 06) en cada orden.** 26/oct: cerrar con la hoja incompleta solo preguntaba; **29/nov (v1.61.0): cerrar pide la hoja completa** (decisión del usuario) | Órdenes/Embarque, PDF |
 | 10 | ~~Color de tape~~ **Resuelto 23/oct (v1.15.0):** color por consignatario (26/oct: sin tape por envío, decisión del usuario) | Embarque |
 | 11 | **Abierta (17/oct, v1.10.1; 26/oct: sigue sin rango por decisión del usuario).** Falta el rango normal en °F y si es el mismo para flotante, superficie y producto, para volver a marcar en rojo (`TRNG`). Referencia del papel: almacenaje 57.7–62.2 °F; transporte 48–49 °F | Temperatura |
 | 12 | ~~Órdenes de fechas distintas en un embarque~~ **Resuelto 26/oct:** se permiten, sin aviso. Falta solo cómo se factura, si llega a importar | Embarque |
 | 13 | ¿Versión en inglés o chino para los socios? **22/oct: la pantalla del comprador (rol Cliente) va en inglés.** Falta: acceso y ventana de instalar en inglés, y si se quiere chino | Todo |
 | 14 | **Logo oficial:** subir el archivo para reemplazar la recreación | Marca |
 | 15 | ~~Paso a paso en Modo piso~~ **Resuelto 26/oct (v1.21.0):** «Cerrar embarque» y «Conteo final» van paso a paso | Modo piso |
-| 16 | **Correo con PDF:** ¿desde qué dirección sale (p. ej. `informes@propesa.org`)? ¿Resend o el SMTP que ya tengan? Hace falta verificar el dominio `propesa.org` en el servicio de correo (registros DNS) | Base compartida |
+| 16 | ~~Correo con PDF~~ **Resuelto (v1.49.0–v1.61.0):** Resend gratis (100 correos al día; cada destinatario cuenta), remitente `PROPESA <informes@propesa.org>`, dominio verificado, copia al archivo de Gmail | Base compartida |
 | 17 | **Capacidad de cada tanque** (kg o hieleras, T1–T6): para mostrar en el tablero de Entrada qué tan lleno está cada uno | Entrada |
 | 19 | ~~Precios en la base~~ **Resuelto 26/oct:** solo el Administrador, también en la base (`20261026_precios.sql`) | Seguridad |
 | 20 | ~~PDF de otras maquilas~~ **Resuelto 26/oct:** conservan el logo de PROPESA | PDF |
@@ -47,7 +49,7 @@ Estado: **v1.20.0** (26/oct/2026), con base compartida en Supabase desde la v1.4
 - [x] **Historial de cambios en la base** (`app_records_hist`, v1.4.1): guarda quién cambió o borró cada registro y cómo estaba. Hoy se consulta con SQL (`SUPABASE.md` §7).
 - [x] **Pantalla del historial** (v1.16.0): Administración → «Historial de cambios», últimos 30 días (se borra solo).
 - [ ] Botón para regresar un registro a su versión anterior desde la pantalla (hoy: se ve el valor viejo y se vuelve a capturar, o SQL, `SUPABASE.md` §7).
-- [ ] Correo real con el PDF (Edge Function + Resend/SMTP) → **bloqueado por la pregunta 16** y por la cuenta del servicio de correo.
+- [x] Correo real con el PDF (Resend desde `api/send-email.js`, v1.49.0; varios PDF y archivo en Gmail, v1.50.0; solo versión final y con la marca, v1.61.0).
 - [ ] Importar datos históricos (PDF/Excel y respaldos de las tablets) → **falta que el usuario comparta los archivos**. Los respaldos `.json` de una tablet ya se pueden restaurar desde la app.
 
 ### P2 · Procesos que siguen en papel
@@ -78,3 +80,8 @@ Estado: **v1.20.0** (26/oct/2026), con base compartida en Supabase desde la v1.4
 - Contraseñas en Supabase Auth; sin usuarios en el código.
 - PDF de cada paso; respaldo y restauración validada.
 - Rendimiento con un año de datos; accesibilidad Lighthouse 100.
+
+## 4. Pendiente al 30/nov/2026 (v1.62.0)
+- ~~Débiles en tinas con seguimiento~~ **Hecho en la v1.62.0.**
+- Preguntas que dependen del usuario: rango normal de temperatura (11), capacidad de los tanques (17), logo oficial (14), otros idiomas (13), mortalidad del papel (8).
+- Packing list con más de 40 hieleras o varios consignatarios sigue en 2 hojas.

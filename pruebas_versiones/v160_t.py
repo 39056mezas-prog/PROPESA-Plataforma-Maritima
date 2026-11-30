@@ -105,11 +105,11 @@ with sync_playwright() as p:
         oid = J(pg, "(()=>{const o={id:uidN(),etd:dLoc(),lines:[{id:1,city:'PVG',cons:0,boxes:8,z:[4,4,0,0]}],sh:{}};ST.OR.push(o);shipFor(o,'PVG',0);save();return o.id})()")
         if piso == '1':
             J(pg, f"setPiso(true);go('pemp:{oid}.1')"); pg.wait_for_timeout(400)
-            chk(pg.locator('.pbx').count() == 2 and 'Faltan 8' in pg.inner_text('.pkmore'), f'{tag}: solo 2 hieleras (la que se llena y la siguiente), no las 8')
+            chk(pg.locator('.pbx').count() == 8 and pg.locator('#hlscr .pbxs.pbx10').count() == 1, f'{tag}: v1.61.0 (usuario: «Modo piso en columnas»): las 8 hieleras en columnas de 10')
             for n, k in ((20, 'R'), (21, 'B')):
                 for ch in str(n): pg.click(f'#kpad [data-kp="d:{ch}"]')
                 pg.click(f'#kpad [data-kp="k:{k}"]'); pg.wait_for_timeout(250)
-            chk(pg.locator('.pbx.sv').count() == 2 and pg.locator('.pbx:not(.sv)').count() == 2, f'{tag}: 2 guardadas (en chico) y las 2 que siguen')
+            chk(pg.locator('.pbx.sv').count() == 2 and pg.locator('.pbx:not(.sv)').count() == 6, f'{tag}: 2 guardadas y las 6 que faltan (v1.61.0: todas a la vista)')
         else:
             J(pg, f"go('empacar:{oid}.1')"); pg.wait_for_timeout(400)
             chk(pg.locator('.pkrow').count() == 8 and pg.locator('.pkmore').count() == 0, f'{tag}: v1.60.1 salen las 8 hieleras en columnas (el usuario lo pidió)')

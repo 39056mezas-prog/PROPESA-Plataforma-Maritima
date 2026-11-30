@@ -32,7 +32,7 @@ with sync_playwright() as p:
         abre = lambda no: pg.click(f'[data-kps="{no}"]') if piso == '1' else pg.locator(f'[data-pk="ed:{pg.evaluate(f"ordPk({O},{O}.lines[0])[{no - 1}].b.seq")}"]').first.click()
         # solo la letra + Enter (sin volver a escribir las piezas)
         abre(1); pg.wait_for_timeout(200); pg.keyboard.press('v'); pg.wait_for_timeout(60)
-        chk(pg.evaluate("kpCat()") == 'V', f'{tag}: la letra elige Verde en la hielera guardada')
+        chk(pg.evaluate(BX) == '[[25,"V"],[30,"R"]]', f'{tag}: la letra corrige a Verde la hielera guardada (como tocar la categoría)')
         pg.keyboard.press('Enter'); pg.wait_for_timeout(300)
         chk(pg.evaluate(BX) == '[[25,"V"],[30,"R"]]', f'{tag}: Enter guarda la hielera 1 como Verde: {pg.evaluate(BX)}')
         # piezas nuevas + letra + Enter

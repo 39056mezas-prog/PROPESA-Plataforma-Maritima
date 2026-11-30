@@ -37,7 +37,7 @@ with sync_playwright() as p:
         # ---------- 1. Mortalidad ----------
         pg.evaluate("setPiso(false);go('cierre')"); t = pg.inner_text('#app')
         chk('Revisión aparte' not in t and 'No es un paso' not in t and 'se calcula sola' not in t.lower(), f'{vw} Mortalidad sin «Revisión aparte / se calcula sola»')
-        menu = pg.evaluate("document.querySelector('.sb [data-go=cierre]')?.innerText||''")
+        menu = pg.evaluate("(document.querySelector('.sb [data-go=cierre]')||{}).textContent||''")  # en celular el menú está cerrado: textContent
         chk('calcula sola' not in menu.lower() and 'lotes cerrados' in menu, f'{vw} el menú dice solo los lotes cerrados: {menu!r}')
         chk('Revisión aparte' not in pdf_text(pg, 'mort', ''), f'{vw} el PDF tampoco')
         # ---------- 2. Fechas y horas escritas ----------

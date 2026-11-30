@@ -25,7 +25,7 @@ with sync_playwright() as p:
         # (1) orden de secciones y pestaña plegada
         orden = pg.evaluate("[...document.querySelectorAll('#app .rtw h2.h3, #app .rtw summary')].map(h=>h.textContent.trim())")
         i_t = orden.index('Temperaturas') if 'Temperaturas' in orden else -1
-        i_l = orden.index('Lo que no entra a tinas') if 'Lo que no entra a tinas' in orden else -1
+        i_l = next((i for i, x in enumerate(orden) if x.startswith('Lo que no entra a tinas')), -1)  # el plegable lleva su resumen pegado
         chk(i_t >= 0 and i_l > i_t, f'{w}px: «Lo que no entra a tinas» va después de Temperaturas')
         chk(pg.evaluate("document.querySelector('details.rtlno')?.open") is False, f'{w}px: la pestaña sale plegada si no hay kg')
         # (2) letras de color: escribir kg y pulsar la letra (B, R, V, A)

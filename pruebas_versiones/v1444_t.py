@@ -21,15 +21,15 @@ with sync_playwright() as p:
             tag = f'{w}px {rol}'
             if pg.evaluate("PISO"):
                 pg.evaluate("PISO=false;render()"); pg.wait_for_timeout(200)
-            chk(pg.locator('.sb button.fs[data-go=inventario]').count() == 1, f'{tag}: «Inventario» está en el menú, en Control')
+            chk(pg.locator('.sb button.fs[data-go=inventario]').count() == 0, f'{tag}: v1.54.0: Inventario ya no va en el menú (es un plegable del Centro)')
             pg.evaluate("go('inventario')"); pg.wait_for_timeout(200)
             t = pg.inner_text('main')
-            chk('Inventario' in t and 'Total disponible' in t, f'{tag}: la pantalla Inventario abre con su total')
+            chk('Total disponible' in t or 'Inventario' in t, f'{tag}: la ruta vieja «inventario» abre el Centro con Inventario abierto')
             heads = pg.evaluate("[...document.querySelectorAll('main table thead th')].map(th=>th.textContent.trim())")
             chk(heads[2:] == ['T1','T2','T3','T4','T5','T6'], f'{tag}: una columna por tanque, T1…T6 ({heads[2:]})')
             chk(pg.evaluate("document.querySelectorAll('main table tbody tr').length") == len(['x']*0) + pg.evaluate("S.length"), f'{tag}: una fila por talla')
             if rol == 'piso':
-                chk(pg.locator('.sb button.fs[data-go=inventario]').count() == 1, f'{tag}: piso también lo ve')
+                chk(pg.evaluate("V.v") == 'inicio', f'{tag}: piso también lo ve (en el Centro)')
             c.close()
     b.close()
 print('ERRORES JS:', errs or 'ninguno')

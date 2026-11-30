@@ -71,7 +71,7 @@ with sync_playwright() as p:
     # ---------- 2. Un nombre por talla y por tanque ----------
     ir(pg, 'recepcion'); pg.click('[data-a=nf]'); pg.wait_for_timeout(150)
     lab = pg.evaluate("[...document.querySelectorAll('[data-rt^=\"z:\"],#tnpad [data-tnk^=\"z:\"]')].map(b=>b.innerText.trim())")
-    chk(lab == ['Chica', 'Mediana', 'Grande', 'Jumbo'], f'Recepción: las tallas de tina dicen su nombre (la despatada va aparte): {lab}')
+    chk(lab == ['Chica', 'Mediana', 'Grande', 'Jumbo', 'Débil'], f'Recepción: las tallas de tina dicen su nombre (la despatada va aparte; v1.62.0: y Débil al final): {lab}')
     t = pg.inner_text('main')
     chk('0-650' not in t and '851-1250' not in t, 'Recepción: los rangos del papel ya no salen en la pantalla (siguen en el PDF)')
     ir(pg, 'recepcion')

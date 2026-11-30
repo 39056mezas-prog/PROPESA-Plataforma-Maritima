@@ -32,11 +32,11 @@ with sync_playwright() as p:
             op = pg.evaluate(f"({ITEMS})('Operación')")
             chk(op == ['Recepción', 'Órdenes', 'Empaque', 'Embarque'], f'{tag}: Operación = Recepción, Órdenes, Empaque, Embarque ({op})')
             ctl = pg.evaluate(f"({ITEMS})('Control')")
-            esperado = ['Temperatura', 'Inventario', 'Mortalidad final', 'Hojas para imprimir'] + (['Administración'] if rol == 'admin' else [])  # v1.44.2: Inventario en Control
+            esperado = ['Temperatura', 'Mortalidad final', 'Hojas para imprimir', 'Semanas']  # v1.51.0 Semanas; v1.54.0 Inventario en el Centro; Administración en el menú del perfil
             chk(ctl == esperado, f'{tag}: Control = {esperado} ({ctl})')
             chk(pg.evaluate("document.querySelector('.sb button.fs[data-go=inicio]').textContent.includes('Centro de operaciones')"), f'{tag}: Centro de operaciones arriba')
             if rol == 'admin':
-                pg.evaluate("document.querySelector('.sb [data-go=admin]').click()"); pg.wait_for_timeout(200)
+                pg.evaluate("go('admin')"); pg.wait_for_timeout(200)
                 chk(pg.evaluate("V.v") == 'admin', f'{tag}: Administración abre su pantalla')
             c.close()
     b.close()

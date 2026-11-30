@@ -103,11 +103,11 @@ with sync_playwright() as p:
         chk(cut==0,f'{vw[0]}: los nombres caben en sus botones')
         # ---------- 7 · encabezado de Modo piso en una línea
         h=pg.evaluate("Math.round(document.querySelector('.phd').getBoundingClientRect().height)")
-        chk(h<=112,f'{vw[0]}: el encabezado de Modo piso cabe en una línea ({h} px)')
+        chk(h<=150,f'{vw[0]}: el encabezado de Modo piso (barra + pestaña, v1.58.0) no crece de más ({h} px)')
         ctx.close()
     ctx,pg=start(b,'piso@propesa.mx','piso123','piso',vw=(360,800));pg.evaluate("go('pemp')");pg.wait_for_timeout(200)
     h=pg.evaluate("Math.round(document.querySelector('.phd').getBoundingClientRect().height)")
-    chk(h<=112,f'360: el encabezado de Modo piso cabe en una línea ({h} px)')
+    chk(h<=150,f'360: el encabezado de Modo piso (barra + pestaña, v1.58.0) no crece de más ({h} px)')
     chk(pg.get_attribute('.phd [data-back]','aria-label')=='Atrás','360: «‹ Atrás» tiene nombre para el lector de pantalla (v1.39.0: reemplaza a «Inicio»; el logo lleva al inicio)')
     ctx.close()
     # ---------- 5 · planta 3D: los botones no tapan etiquetas

@@ -83,7 +83,8 @@ Decisiones ya tomadas con el usuario. **No las deshagas sin preguntarle.** Agreg
 | 26 oct 2026 | **Balance de Luis Arce = fórmula de PROPESA** (cuenta despatada y congelados) | Usuario |
 | 26 oct 2026 | **Sin rango de temperatura** por ahora (se preguntó otra vez) | Usuario |
 | 26 oct 2026 | **Lotes por envío:** cada embarque dice cuánto lleva de cada lote (hieleras, langostas, kg de producto, tallas) en la pantalla, el PDF y el informe por correo | Usuario: «Sí, en el envío y en el PDF» (pregunta 6) |
-| 26 oct 2026 | **Cerrar con la hoja de empaque incompleta solo pregunta** (no bloquea); el PDF la marca como incompleta | Usuario: «Solo pregunta (como hoy)» (pregunta 9) |
+| 26 oct 2026 | ~~**Cerrar con la hoja de empaque incompleta solo pregunta** (no bloquea); el PDF la marca como incompleta~~ **Cambió el 29/nov (v1.61.0):** cerrar pide la hoja completa | Usuario: «Solo pregunta (como hoy)» (pregunta 9) |
+| 29 nov 2026 | **Cerrar el embarque pide la hoja de empaque completa** y **ningún correo sale con su PDF a medias** (Formato 02 espera hora final; packing list espera hieleras y hoja) | Usuario: «no quiero recibir correos con su PDF con valores incompletos»; eligió «Cerrar pide la hoja» y «esperar hora final» |
 | 26 oct 2026 | **Órdenes de fechas distintas en un embarque:** se permiten, sin aviso | Usuario (pregunta 12) |
 | 26 oct 2026 | **PDF: nombre de la maquila en grande** (banda debajo del logo y etiqueta en las demás páginas); el logo de PROPESA se queda | Usuario: «que sea claro distinguir» |
 | 26 oct 2026 | **PDF a color por talla:** leyenda con color y gramaje de las tallas de la maquila del PDF; columnas de talla con encabezado del color y teñidas | Usuario: «que toda la tabla sea de cada color respectivo para que sea más visual» |

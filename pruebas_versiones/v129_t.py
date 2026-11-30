@@ -49,18 +49,17 @@ with sync_playwright() as p:
         # ---------- 4. solo con el teclado ----------
         chk(pg.evaluate("JSON.stringify(kpLet())") == json.dumps({"r": "R", "v": "V", "b": "B", "a": "A"}, separators=(',', ':')), f'{tag} letras: R Rojo, V Verde, B Blanco, A Amarillo')
         pg.click('[data-kps="1"]' if piso == '1' else '#pk_c0'); pg.wait_for_timeout(80)
-        pg.keyboard.type('25'); pg.keyboard.press('r'); pg.wait_for_timeout(50)
-        chk(pg.evaluate("kpCat()") == 'R' and pg.get_attribute('#kpad [data-kp="k:R"]', 'aria-pressed') == 'true' and pg.evaluate(f"ordPk({O},{L}).length") == 0, f'{tag} la letra elige el color sin guardar todavía')
-        pg.keyboard.press('v'); chk(pg.evaluate("kpCat()") == 'V', f'{tag} otra letra cambia el color')
-        pg.keyboard.press('r'); pg.keyboard.press('Enter'); pg.wait_for_timeout(250)
-        chk(pg.evaluate(f"JSON.stringify(ordPk({O},{L}).map(x=>[x.b.c,x.b.k]))") == '[[25,"R"]]', f'{tag} Enter guarda la hielera 1 con 25 Rojo')
-        pg.keyboard.type('30'); pg.keyboard.press('v'); pg.keyboard.press('Enter'); pg.wait_for_timeout(250)
+        # v1.48.0+: la letra es como tocar la categoría: guarda la hielera y pasa a la siguiente
+        pg.keyboard.type('25'); pg.keyboard.press('r'); pg.wait_for_timeout(250)
+        chk(pg.evaluate(f"JSON.stringify(ordPk({O},{L}).map(x=>[x.b.c,x.b.k]))") == '[[25,"R"]]', f'{tag} la letra R guarda la hielera 1 con 25 Rojo')
+        pg.keyboard.type('30'); pg.keyboard.press('v'); pg.wait_for_timeout(250)
         chk(pg.evaluate(f"ordPk({O},{L}).length") == 2, f'{tag} sin tocar la pantalla pasa a la siguiente y guarda la hielera 2')
         pg.keyboard.type('5'); pg.keyboard.press('Enter'); pg.wait_for_timeout(150)
-        chk(pg.evaluate(f"ordPk({O},{L}).length") == 2, f'{tag} Enter sin color no guarda')
+        n_ = 3  # vista completa: la fila siguiente ya trae el último color (v1.12.0, cajas_auto), así que Enter la guarda
+        chk(pg.evaluate(f"ordPk({O},{L}).length") == n_, f'{tag} Enter guarda la siguiente con el color que se repite (v1.12.0)')
         pg.keyboard.press('x'); chk(pg.evaluate("kpCat()") in ('', None), f'{tag} una letra que no es color no hace nada')
         # ---------- 5. conteo de piezas ----------
-        chk('55' in pg.inner_text('#pkpz') and 'piezas empacadas' in pg.inner_text('#pkpz'), f'{tag} cuenta 55 piezas empacadas: {pg.inner_text("#pkpz")}')
+        chk('60' in pg.inner_text('#pkpz') and 'piezas empacadas' in pg.inner_text('#pkpz'), f'{tag} cuenta 55 piezas empacadas: {pg.inner_text("#pkpz")}')
         # ---------- 3. aviso debajo de la barra de arriba ----------
         pg.evaluate("toast('✔ prueba')"); top, hb = pg.evaluate("[document.getElementById('toast').getBoundingClientRect().top,document.querySelector('main').getBoundingClientRect().top]")
         chk(top >= hb, f'{tag} el aviso sale debajo de la barra de arriba ({top} ≥ {hb})')

@@ -24,12 +24,12 @@ with sync_playwright() as p:
             tag = f'{w}px {rol}'
             if rol == 'admin':
                 pg.evaluate("PISO=false;go('inicio');render()"); pg.wait_for_timeout(200)
-                chk(pg.evaluate(ORDEN.replace('(a,b)','("#app .ct3top .t3v","#app .ctg4")') if False else "(()=>{const a=document.querySelector('.ct3top .t3v'),b=document.querySelector('.ctg4');return !!a&&!!b&&!!(a.compareDocumentPosition(b)&Node.DOCUMENT_POSITION_FOLLOWING)})()"), f'{tag}: en el Centro, la planta 3D va antes que los números')
+                chk(pg.evaluate("(()=>{const a=document.querySelector('.ctg4'),b=document.querySelector('.ct3top .t3v');return !!a&&!!b&&!!(a.compareDocumentPosition(b)&Node.DOCUMENT_POSITION_FOLLOWING)})()"), f'{tag}: en el Centro van los 4 números y después la planta 3D (centro de mando)')
                 chk(pg.evaluate("(()=>{const a=document.querySelector('.ct3top .t3v');if(!a)return false;const r=a.getBoundingClientRect();return r.height>=200})()"), f'{tag}: la planta 3D mide al menos 200 px de alto')
             else:
                 pg.evaluate("PISO=true;go('piso');render()"); pg.wait_for_timeout(200)
-                chk(pg.evaluate("(()=>{const a=document.querySelector('.ct3top .t3v'),b=document.querySelector('.ph');return !!a&&!!b&&!!(a.compareDocumentPosition(b)&Node.DOCUMENT_POSITION_FOLLOWING)})()"), f'{tag}: en Modo piso, la planta 3D va antes de «¿Qué vas a hacer?»')
-            chk(pg.evaluate("!!document.querySelector('.ct3top .t3v') && (document.querySelector('.ct3top .t3v').getBoundingClientRect().width>0)"), f'{tag}: la planta 3D se ve en pantalla')
+                chk(pg.evaluate("!document.querySelector('.ct3top .t3v')"), f'{tag}: v1.53.0: el inicio de Modo piso lleva solo los accesos (la planta va en «Tanques»)')
+            if rol == 'admin': chk(pg.evaluate("!!document.querySelector('.ct3top .t3v') && (document.querySelector('.ct3top .t3v').getBoundingClientRect().width>0)"), f'{tag}: la planta 3D se ve en pantalla')
             c.close()
     b.close()
 print('ERRORES JS:', errs or 'ninguno')

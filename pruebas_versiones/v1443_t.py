@@ -27,7 +27,7 @@ with sync_playwright() as p:
         chk(pg.evaluate("tqAlHtml('T1',[],{p:60}) === ''"), f'{tag}: sin avisos no se dibuja el bloque')
         # campana: temperatura fuera de rango por tanque
         pg.evaluate("ST.T=[{id:'tq1',t:dLoc()+'T10:00',tank:'T2',a:99,s:null,p:null,by:''}]")
-        chk(pg.evaluate("ntFalta().some(x=>x.go==='temperatura:T2' && /Temperatura fuera de rango/.test(x.ti))"), f'{tag}: la campana avisa de temperatura fuera de rango en el tanque 2')
+        chk(pg.evaluate("ntFalta().some(x=>x.go==='temperatura:T2' && /muy caliente|fuera de rango/.test(x.ti))"), f'{tag}: la campana avisa de temperatura fuera de rango en el tanque 2')
         pg.evaluate("ST.T=[{id:'tq2',t:dLoc()+'T10:00',tank:'T2',a:58,s:null,p:null,by:''}]")
         chk(pg.evaluate("!ntFalta().some(x=>x.go==='temperatura:T2')"), f'{tag}: con temperatura normal, la campana no avisa')
         c.close()
