@@ -3819,6 +3819,10 @@ async function pdfHExi(){const R=PdfRep({title:'Existencia en tanques por tallas
   {foot:['Total, kg','','','',...zi.map(i=>kgs(sum(i))),kgs(T)],fs:8});
  R.table([{h:'',w:2.2},...zi.map(i=>({zc:ZBG[i],h:zhN(i),w:.9,al:'r'})),{h:'Total',w:.9,al:'r'}],[['Total, cajas (kg ÷ 16)',...zi.map(i=>r2(sum(i)/16000)),{t:r2(T/16000),b:1}],['Cajas de 15 kg (kg ÷ 15)',...zi.map(i=>r2(sum(i)/15000)),{t:r2(T/15000),b:1}]],{fs:8});
  const tk=[...new Set(ls.map(r=>r.tank))].sort();R.h2('Por tanque');R.table([{h:'Tanque',w:1},...zi.map(i=>({zc:ZBG[i],h:zhN(i),w:.9,al:'r'})),{h:'Total kg',w:1,al:'r'}],tk.map(t=>{const q=ls.filter(r=>r.tank===t);return[{t,b:1},...zi.map(i=>kgs(q.reduce((a,r)=>a+k(r,i),0))),{t:kgs(q.reduce((a,r)=>a+zi.reduce((b,i)=>b+k(r,i),0),0)),b:1}]}),{fs:8});
+ /* v1.62.0: la débil va aparte (no se empaca hasta que se recupera): un renglón por lote y tanque */
+ const db=[];ST.R.filter(r=>!r.ne&&!r.closed&&r.tn).forEach(r=>{const g={};debOf(r).forEach(x=>{const t=tnTk(x.n),k=t+(x.p?'p':'');if(!g[k])g[k]={t,p:!!x.p,c:0,g:0};g[k].c++;g[k].g+=x.g});Object.keys(g).sort().forEach(k=>db.push({r,...g[k]}))});
+ if(db.length){R.h2('Débil en tinas (aparte: no se empaca hasta que se recupera)');R.table([{h:'Tanque',w:.7,al:'c'},{h:'Lote',w:1.6},{h:'Proveedor',w:1.6},{h:'De quién',w:1.2},{h:'Tinas',w:.6,al:'r'},{h:'Kg',w:.9,al:'r'}],
+  db.map(x=>[String(x.t).replace(/^T/,''),{t:x.r.lot,b:1},x.r.origin||'',x.p?'PROPESA (doble morado)':'Proveedor',String(x.c),kgs(x.g)]),{foot:['Total, kg','','','',String(db.reduce((a,x)=>a+x.c,0)),kgs(db.reduce((a,x)=>a+x.g,0))],fs:8})}
  return{u8:R.build(),name:pdfName('Existencia'),title:'Existencia en tanques por tallas'}}
 async function pdfHCon(a){const q=hjP(a),xs=hjSal(q),R=PdfRep({title:'Langosta para congelar y no apta',sub:hjTxt(q),logo:await pdfLogo()}),c=(x,t)=>x.type===t?kgs(-x.m):'',s=t=>xs.filter(x=>x.type===t).reduce((a,x)=>a-x.m,0);
  R.tallas();R.stats(MVX.map(t=>[mvL(t)+' kg',n2(s(t)/1000)]));

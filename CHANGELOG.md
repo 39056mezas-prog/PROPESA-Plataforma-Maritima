@@ -10,9 +10,10 @@ Plan `claude/PLAN_DEBILES_v1.62.0.md`. Respuestas del usuario: la débil sí cue
 - **3D:** la tina de débil lleva listón morado; la de PROPESA, doble morado (y va en la leyenda).
 - **Precio de compra:** la débil se paga como se pesó en la recepción (mismo precio por kg); la recuperada no se cuenta dos veces.
 - **Mortalidad:** la débil del proveedor cuenta como recibida; la que muere o falta al volver a pesar va a la mortalidad del lote. La de PROPESA va aparte (se ve en el lote).
+- **Hoja de existencia:** la débil sale aparte (por lote y tanque, del proveedor o de PROPESA), sin sumarse a lo que se empaca.
 - **Campana:** «Lote …: débil sin revisar» a los 2 días o más. «Planta y tanques» dice los kg de débil aparte.
 - La débil no se empaca ni sale en la hoja de lo disponible hasta que se recupera.
-- Pruebas: nueva `v162_t` (29 verificaciones); corrida completa TODO BIEN (100 grupos).
+- Pruebas: nueva `v162_t` (30 verificaciones); corrida completa TODO BIEN (100 grupos).
 
 ## 1.61.0 · 29 de noviembre de 2026 · Correos solo con la versión final, correo con la marca, packing list en 1 hoja y Modo piso en columnas
 
