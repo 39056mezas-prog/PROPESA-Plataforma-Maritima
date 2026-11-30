@@ -48,7 +48,7 @@ html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}*{box-sizing:bo
 body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:1rem/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
 #app{height:100%}
 .hd{background:#fff;color:#0a2147;display:flex;align-items:center;gap:12px;padding:10px 16px;flex-wrap:wrap;border-bottom:3px solid #087DBA}.hd b{color:#0a2147}.hd .lnk.w{color:#0B1D59;border-color:#0B1D5955}.hd input{flex:1;min-width:150px;max-width:520px}
-.usr{display:flex;align-items:center;gap:10px;margin-left:auto}/* Dónde estás: en todos los tamaños, entre el buscador y Ajustes */.hdt{display:flex;order:1;align-items:center;gap:10px;min-width:0;flex:1 1 auto;color:var(--ink)}.hd .usr{order:2}.hdtt small{font-size:.8rem;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hdti{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:var(--brand-navy);color:#fff}.hdti svg{width:20px;height:20px}.hdtt{display:grid;min-width:0;line-height:1.2}.hdtt b{font-size:1.0667rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.usr .chip{background:var(--in);color:var(--ink)}
+.usr{display:flex;align-items:center;gap:10px;margin-left:auto}/* Dónde estás: en todos los tamaños, entre el buscador y Ajustes */.hdt{display:flex;order:1;align-items:center;gap:10px;min-width:0;flex:1 1 0;color:var(--ink)}/* v1.61.0: crece pero también se encoge (con un subtítulo largo, Ajustes ya no se iba a otro renglón en 820 px) */.hd .usr{order:2}.hdtt small{font-size:.8rem;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hdti{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:var(--brand-navy);color:#fff}.hdti svg{width:20px;height:20px}.hdtt{display:grid;min-width:0;line-height:1.2}.hdtt b{font-size:1.0667rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.usr .chip{background:var(--in);color:var(--ink)}
 .shell{display:flex;height:100%}.ct{flex:1;min-width:0;display:flex;flex-direction:column}
 .sb{width:248px;flex:none;background:linear-gradient(180deg,#0B1D59,#07123a);color:#fff;display:flex;flex-direction:column;overflow-y:auto;z-index:20}.sb>*{flex-shrink:0} /* v1.33.0: con texto grande el menú se desplaza en vez de encimar renglones */
 .sb .lt{margin:18px 16px 10px;padding-bottom:14px;border-bottom:1px solid #ffffff33}.lg{display:block;width:100%;height:auto}.lg.o path{fill:#fff!important}.lg.o .wm{stroke:#fff!important}
@@ -617,7 +617,7 @@ html{touch-action:manipulation}
 .pkx .kpdock .pkb{position:static;margin:0}
 @container kpw (min-width:34rem){.kpf .kpad{--kpk:max(48px,min(3.9rem,calc((100vh - 35rem) / 7)))}.kpf .kpd{min-height:4.4rem}.kpf .kpv{font-size:2.8rem}.pkx .kpdock .pkb{padding:8px 10px 8px 14px;gap:6px 12px}}
 /* Modo piso con teclado: tarjetas compactas */
-.kpp .pbxs{grid-template-columns:repeat(auto-fill,minmax(9.5rem,1fr));gap:10px}
+.kpp .pbxs{grid-template-columns:repeat(auto-fill,minmax(9.5rem,1fr));gap:10px}.pbxs.pbx10,.kpp .pbxs.pbx10,.kpw .kpmain .pbxs.pbx10{grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:minmax(9.5rem,12rem);justify-content:start}
 .kpp .pbx{display:flex;flex-direction:column;align-items:stretch;justify-content:space-between;gap:4px;min-height:8.2rem;padding:10px 12px;cursor:pointer;position:relative}
 .kpp .pbx .pbn{font-size:1rem;color:var(--mut);font-weight:700}
 /* v1.60.0 · las hieleras ya guardadas van en chico: lo grande es la que se está llenando */
@@ -1178,7 +1178,7 @@ tr.mlsel td{background:var(--hl)}
 .mlpk label{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:400;cursor:pointer}
 .mlpk input{width:22px;height:22px;min-height:0;margin:0;flex:none}
 .mlatts{margin:8px 0}
-.mlattl{list-style:none;margin:0;padding:0}
+.mlattl{list-style:none;margin:0;padding:0}.kcdeb{background:#7C3AED!important;color:#fff!important;border-color:#5B21B6!important}.debcard .dbt{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;padding:10px 0;border-top:1px solid var(--ln)}.debcard .dbt:first-of-type{border-top:0}.dbmk{display:inline-flex;gap:3px;vertical-align:middle;margin-right:6px}.dbmk i{width:6px;height:16px;border-radius:2px;background:#7C3AED}.dbold{color:var(--bad,#c0392b);font-weight:700}.mlnrl{list-style:none;margin:4px 0 0;padding:0}.mlnrl li{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;justify-content:space-between;padding:6px 0;border-top:1px solid var(--ln)}.mlnrl li:first-child{border-top:0}.mlnrl li span{flex:1 1 14rem;min-width:0}
 .mlatt .mlx,.mlatt .lnk{flex:none}
 .mladd{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}
 .mltot{margin:4px 0 0}
@@ -1596,7 +1596,7 @@ const E=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','
 const H15=15000,h15=g=>{g=Math.max(0,Math.round(g));const n=Math.floor(g/H15),r=g-n*H15;return{n,r}},h15t=g=>{const{n,r}=h15(g);return `${n} ${n==1?'hielera':'hieleras'}${r>0?' + '+(r/1000).toFixed(1)+' kg':''}`};
 const f=(m,d=2)=>(m/1000).toFixed(d),cj=m=>(m/16000).toFixed(1),now=()=>new Date().toLocaleString('es-MX',DTS);
 const DTS={day:'2-digit',month:'2-digit',year:'2-digit',hour:'numeric',minute:'2-digit'};/* = dateStyle/timeStyle short; Safari de iOS 12-14 no conoce dateStyle */
-const TK=['T1','T2','T3','T4','T5','T6'],APPV='1.60.1';/* versión de la app: menú del perfil y Administración */
+const TK=['T1','T2','T3','T4','T5','T6'],APPV='1.62.0';/* versión de la app: menú del perfil y Administración */
 const LGP=[['M37 232C300 440 650 510 1000 497C1150 490 1260 455 1342 424L1272 411C900 480 500 450 195 323C140 290 80 262 37 232ZM195 323C450 380 750 385 1100 357C750 405 450 400 195 323Z','#0a2373'],['M1272 411L1250 400C1215 385 1205 370 1212 335C1218 315 1245 308 1290 288C1360 268 1430 262 1470 265C1480 270 1478 295 1470 330C1462 400 1450 470 1420 495C1395 525 1355 545 1327 555C1365 520 1390 495 1405 435C1415 380 1420 340 1420 302C1360 310 1305 325 1268 347C1258 355 1262 380 1270 388C1290 400 1320 412 1342 424Z','#0a2373'],['M160 405C450 600 900 620 1235 523C1000 565 700 570 480 535C330 505 230 465 160 405Z','#0583c3'],['M758 634C950 640 1150 600 1282 561C1250 590 1200 600 1100 618C1000 640 900 650 758 634Z','#0583c3']],LGW='M240 700Q255 700 266 704Q277 707 283 714Q289 720 291 727Q294 733 294 740Q294 749 291 758Q289 767 283 777Q278 787 270 794Q262 802 249 807Q236 812 221 812H173L159 875H120L160 700ZM220 782Q230 782 237 779Q245 776 248 771Q252 765 253 760Q255 754 255 749Q255 740 249 735Q242 730 232 730H192L180 782ZM411 865Q411 857 416 840Q421 822 421 819Q421 806 399 806H355L339 875H300L340 700H438Q451 700 460 703Q469 707 474 713Q479 719 481 725Q483 730 483 736Q483 746 479 754Q476 763 471 768Q467 774 460 779Q453 784 449 786Q445 788 439 790Q460 797 460 810Q460 818 456 837Q452 856 452 860Q452 865 456 869L455 875H414Q411 869 411 865ZM444 747Q444 730 416 730H372L362 775H409Q419 775 426 772Q434 769 437 765Q441 760 443 755Q444 751 444 747ZM612 697Q648 697 667 715Q687 733 687 766Q687 781 683 796Q679 812 669 827Q660 842 647 854Q634 866 616 873Q597 881 575 881Q540 881 520 862Q500 844 500 812Q500 798 505 782Q509 767 518 752Q527 736 540 724Q553 712 572 704Q591 697 612 697ZM581 850Q595 850 606 845Q617 840 624 833Q631 825 636 816Q641 807 644 798Q646 788 647 781Q649 775 649 770Q649 750 638 739Q627 728 607 728Q594 728 582 732Q571 737 564 745Q557 752 552 761Q547 770 544 779Q541 789 540 796Q539 802 539 807Q539 827 550 838Q562 850 581 850ZM820 700Q835 700 847 704Q858 707 863 714Q869 720 872 727Q874 733 874 740Q874 749 872 758Q869 767 864 777Q858 787 850 794Q842 802 829 807Q817 812 802 812H753L739 875H700L740 700ZM800 782Q810 782 817 779Q825 776 828 771Q832 765 834 760Q835 754 835 749Q835 740 829 735Q823 730 812 730H772L760 782ZM936 800 926 845H1028L1021 875H880L920 700H1057L1050 730H952L943 769H1033L1027 800ZM1078 762Q1078 734 1101 715Q1124 697 1161 697Q1192 697 1209 708Q1227 719 1227 738Q1227 744 1225 753H1188Q1189 749 1189 748Q1189 728 1155 728Q1137 728 1127 734Q1117 741 1117 753Q1117 759 1123 763Q1130 767 1148 770L1176 775Q1196 779 1206 788Q1217 797 1217 811Q1217 820 1214 829Q1212 837 1206 847Q1200 856 1190 864Q1180 871 1164 876Q1148 881 1128 881Q1108 881 1094 876Q1080 872 1072 864Q1065 857 1062 849Q1059 842 1059 833Q1059 829 1060 823H1097Q1097 827 1097 828Q1097 838 1107 844Q1116 850 1134 850Q1154 850 1166 842Q1178 835 1178 823Q1178 815 1171 810Q1165 806 1147 803L1122 798Q1099 794 1088 785Q1078 776 1078 762ZM1356 840H1285L1264 875H1225L1330 700H1375L1400 875H1360ZM1352 810 1343 742 1303 810Z';
 const LG=(o)=>{return `<svg class="lg${o?' o':''}" viewBox="0 205 1500 690" role="img" aria-label="PROPESA">${LGP.map(([d,c])=>`<path d="${d}" fill="${c}"/>`).join('')}<path class="wm" d="${LGW}" fill="#0a2373" stroke="#0a2373" stroke-width="10" stroke-linejoin="round"/></svg>`};
 const IC={tq:'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="8" height="16" rx="1.5"/><rect x="13" y="4" width="8" height="16" rx="1.5"/><path d="M3 12c1.5-1 3-1 4 0s2.5 1 4 0M13 12c1.5-1 3-1 4 0s2.5 1 4 0"/></svg>',sem:'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M7 14h4M7 17.5h7"/></svg>',ord:'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>',warn:'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9L1.8 18a2 2 0 001.7 3h17a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0zM12 9v4M12 17h.01"/></svg>',cam:'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h4l2-3h6l2 3h4v12H3z"/><circle cx="12" cy="13.5" r="3.5"/></svg>',img:'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.8"/><path d="M21 16l-5-5-8 9"/></svg>',note:'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h10l4 4v14H5zM14 3v5h5M8 13h8M8 17h5"/></svg>',inicio:'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>',recepcion:'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 6h12v10h-12zM13.5 9h4l3 3v4h-7"/><circle cx="6" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg>',cajas:'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8l-9-5-9 5v8l9 5 9-5zM3 8l9 5 9-5M12 13v8"/></svg>',embarques:'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13h18l-2 5H5zM6 13V8h12v5M12 8V3M2 21c2 0 2-1 5-1s3 1 5 1 3-1 5-1 3 1 5 1"/></svg>',cierre:'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 3h6v3H9zM9 14l2 2 4-4"/></svg>',temperatura:'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 14.8V5a2 2 0 10-4 0v9.8a4 4 0 104 0z"/></svg>',admin:'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-4 3-6 7-6s7 2 7 6M17 4.5a3.5 3.5 0 010 7M19.5 14c1.5.8 2.5 2.6 2.5 6"/></svg>'};
@@ -1838,7 +1838,13 @@ function lotWarn(r){const o=[];if(!r||r.ne)return o;const av=r.av||[],ld=lotDt(r
 const lotWarnBox=r=>{const w=lotWarn(r);if(!w.length)return'';const ed=can('lot');return `<div class="alb" role="alert" id="lotav"><span class="ai" aria-hidden="true">${IC.warn}</span><div><b>Revisa ${w.length==1?'este dato':'estos datos'} de la recepción</b><ul>${w.map(x=>`<li>${x.t}${ed?` <span class="bar" style="display:inline-flex;margin:4px 0">${x.d?'':'<button class="btn s" data-a="el">Corregir ›</button>'}<button class="btn s" data-av="${E(r.lot)}|${x.k}">Está bien así</button></span>`:''}</li>`).join('')}</ul>${ed?'':'<p class="mut" style="margin:4px 0 0">Avísale al Administrador para que lo corrija.</p>'}</div></div>`};
 const lotWarnBan=()=>{const rs=ST.R.filter(r=>lotWarn(r).length);if(!rs.length)return'';return `<div class="alb" role="alert"><span class="ai" aria-hidden="true">${IC.warn}</span><div><b>${rs.length==1?'1 recepción':rs.length+' recepciones'} con fecha, hora o código por revisar</b><div class="bar" style="margin:8px 0 0">${rs.slice(-8).reverse().map(r=>`<button class="alk" data-go="lote:${E(r.lot)}">${E(r.lot)} · ${lotWarn(r).map(x=>x.k[0]=='f'?'fecha distinta a la del código':x.k[0]=='c'?'código por revisar':x.k[0]=='d'?'capturada dos veces':'hora de madrugada').join(' y ')} <span>Revisar ›</span></button>`).join('')}${rs.length>8?`<span class="mut">y ${rs.length-8} más</span>`:''}</div></div></div>`};
 document.addEventListener('click',e=>{const x=e.target.closest('[data-av]');if(!x||!can('lot'))return;const j=x.dataset.av.lastIndexOf('|'),r=R_(x.dataset.av.slice(0,j)),k=x.dataset.av.slice(j+1);if(!r)return;
- r.av=avClean([...(r.av||[]),k])||undefined;if(!r.av)delete r.av;save();toast('✔ Listo: ya no se avisa');render()});
+ r.av=avClean([...(r.av||[]),k])||undefined;if(!r.av)delete r.av;save();toast('✔ Listo: ya no se avisa');render();mlRecChk(r.lot)});
+/* v1.61.0 · El correo de «Recepción terminada» sale cuando la recepción queda lista (sin tinas en rojo, con hora final y temperaturas,
+   sin avisos por revisar), aunque se termine después de guardarla. MLW = las que esperan en este equipo; además se revisan las de
+   los últimos 3 días que nunca tuvieron su correo (así también se abre si la termina otro equipo). */
+const MLW={};
+function mlRecChk(lot,fresh){const r=R_(lot);if(!r||r.ne)return;if(!(fresh||MLW[lot]||(r.rdate||'')>=cutoff(3)))return;
+ if(mlNR('rec',lot).length){MLW[lot]=1;return}delete MLW[lot];mlAfter('rec','rec',lot)}
 const pvOpts=(sel,old,add)=>`<option value=""${!old&&(sel==null||String(sel)==='')?' selected':''}>Elige proveedor</option>${pvAll().filter(p=>!p.off||String(p.id)===String(sel)).map(p=>`<option value="${p.id}"${String(sel)===String(p.id)?' selected':''}>${E(p.n)}</option>`).join('')}${old?`<option value="old" selected>${E(old)}</option>`:''}${add&&me&&me.role=='admin'?'<option value="__new">+ Agregar proveedor…</option>':''}`;
 /* v1.18.0 · Especies (pedido del usuario, 23/oct/2026: «en entradas un dato "especie"… tener diferentes especies en los tanques»).
    Cada lote guarda sp (id de la especie). Los lotes de antes no lo tienen: son la especie 1 (Langosta Roja). Solo el Administrador
@@ -2264,7 +2270,7 @@ document.addEventListener('click',e=>{const x=e.target.closest('[data-pk]');if(!
    if(wt.length){keep();KPT.t='row:'+gap;KPT.fresh=true;render();return toast(`Todavía no se guarda nada${wtx()}.`)}
    if(u=='ok')return render();return toast('Escribe las piezas vivas y toca la categoría de al menos una hielera.')}
   const si=shipFor(o,l.city,l.cons);if(ST.P[si].closed)return toast('No se puede: el empaque de este destino ya está cerrado.');
-  todo.forEach(t=>{ST.B[t.lot].push({c:t.c,k:t.k,d:si,o:lkey(o,l),seq:uidN()})});f6Start(o);save();keep();
+  todo.forEach(t=>{ST.B[t.lot].push({c:t.c,k:t.k,d:si,o:lkey(o,l),seq:uidN()})});f6Start(o,todo.length);save();keep();
   if(inc.length){const nz=pkNoK(Math.max(0,l.boxes-ordPk(o,l).length));if(nz.length){PKD.nz=nz[0];KPT.t='row:'+nz[0]}}
   toast(`✔ ${todo.length} ${todo.length==1?'hielera completada':'hieleras completadas'}${inc.length?` · ${inc.length==1?'1 quedó':inc.length+' quedaron'} a medias (en rojo)`:''}${wtx()}`);render();if(PKD.nz!=null)nztShow()}});
 
@@ -2299,7 +2305,9 @@ function f6(o){const f=o.f||{},p=f6Prop(o);return{...f,to:f.to||p.to,tq:f.tq||p.
 function f6Miss(o,all){const t=ordTot(o),a=ordAsg(o),v=f6(o);if(!t||(!a&&!all))return[];return F6REQ.filter(k=>!v[k]&&(all||a>=t||!['hf','re','ev'].includes(k)))}
 const f6Lock=o=>{const ks=[...new Set(o.lines.map(l=>l.city+'|'+l.cons))];return ks.length>0&&ks.every(k=>{const i=(o.sh||{})[k];return i!=null&&ST.P[i]&&ST.P[i].closed})};
 /* Primera hielera: hora inicial. Última hielera: hora final y quién realizó (se pueden corregir en la hoja). */
-function f6Start(o){const f={...(o.f||{})},had=!!f.hf;if(!f.hi)f.hi=hhmm();const t=ordTot(o);if(t&&ordAsg(o)>=t){if(!f.hf)f.hf=hhmm();if(!f.re&&me)f.re=me.name}o.f=f;if(!had&&f.hf)mlAfter('emp','emp',o.id)/* v1.49.0: empaque terminado → correo */}
+/* v1.61.0: el correo de «Empaque terminado» ya no sale al guardar la última hielera (la hoja seguía vacía): sale cuando las hieleras
+   y la hoja quedan completas, lo que pase al último (aquí o al guardar la hoja). n = hieleras que se acaban de guardar. */
+function f6Start(o,n){const f={...(o.f||{})};if(!f.hi)f.hi=hhmm();const t=ordTot(o),pre=t>0&&ordAsg(o)-(n==null?1:n)>=t;if(t&&ordAsg(o)>=t){if(!f.hf)f.hf=hhmm();if(!f.re&&me)f.re=me.name}o.f=f;if(!pre)mlAfter('emp','emp',o.id)}
 const f6Chip=o=>{const m=f6Miss(o),t=ordTot(o);return m.length?`<button class="chip al chipb" data-jump="#f6_${m[0]}">⚠ Hoja de empaque: ${m.length==1?'falta 1 dato':`faltan ${m.length} datos`} · Completar ›</button>`:t&&ordAsg(o)>=t?'<span class="chip ok">✔ Hoja de empaque completa</span>':''};
 const shipObs=p=>String((p&&p.ob)||'').trim();
 /* Indicaciones de carga del embarque (pedido del usuario: «ECHAR 2 TARIMAS VACÍAS Y FLEJE», «que sea algo hard to miss»). */
@@ -2332,9 +2340,9 @@ const F6IN=['hi','hf','re','ob','pl','ch','tel','tp','tq'];/* 'to' (tanques de o
 document.addEventListener('click',e=>{const x=e.target.closest('[data-f6]');if(!x)return;const[a,id,...kk]=x.dataset.f6.split(':'),k=kk.join(':'),o=ST.OR.find(q=>q.id==+id);if(!o)return;
  if(a=='op'){F6O=o.id;FOLD['f6:'+o.id]=true;render();const c=document.getElementById('f6card');if(c)c.scrollIntoView({block:'start',behavior:'smooth'});return}if(!can('box'))return;
  if(f6Lock(o))return toast('El embarque ya está cerrado: la hoja ya no se cambia. Reábrelo en Embarque.');
- const was=!f6Miss(o).length&&ordTot(o)>0&&ordAsg(o)>=ordTot(o)&&F6O!==o.id,f={...(o.f||{})};F6IN.forEach(q=>{const el=document.getElementById('f6_'+q);if(el)f[q]=el.value});{const bad=['hi','hf'].find(q=>{const ap=document.getElementById('f6_'+q+'_ap');return ap&&!ap.value&&String(f[q]||'').trim()});if(bad)return ferShow('f6_'+bad+'_ap',`Elige a. m. o p. m. en la ${F6L[bad].toLowerCase()}.`)}['hi','hf'].forEach(q=>{const ap=document.getElementById('f6_'+q+'_ap'),h=ap?h24(f[q],ap.value=='pm'):pH(f[q]);if(h)f[q]=h});if(f.pl)f.pl=String(f.pl).toUpperCase();if(!f.to)f.to=f6Prop(o).to||'';/* lo que propone la app se guarda, como antes */if(a=='ev'&&hasOwn(EVL,k))f.ev=k;
+ const was=!f6Miss(o).length&&ordTot(o)>0&&ordAsg(o)>=ordTot(o)&&F6O!==o.id,wasR=!mlNR('emp',o.id).length,f={...(o.f||{})};F6IN.forEach(q=>{const el=document.getElementById('f6_'+q);if(el)f[q]=el.value});{const bad=['hi','hf'].find(q=>{const ap=document.getElementById('f6_'+q+'_ap');return ap&&!ap.value&&String(f[q]||'').trim()});if(bad)return ferShow('f6_'+bad+'_ap',`Elige a. m. o p. m. en la ${F6L[bad].toLowerCase()}.`)}['hi','hf'].forEach(q=>{const ap=document.getElementById('f6_'+q+'_ap'),h=ap?h24(f[q],ap.value=='pm'):pH(f[q]);if(h)f[q]=h});if(f.pl)f.pl=String(f.pl).toUpperCase();if(!f.to)f.to=f6Prop(o).to||'';/* lo que propone la app se guarda, como antes */if(a=='ev'&&hasOwn(EVL,k))f.ev=k;
  if(a=='to'){const s=new Set(String(f.to||'').split(',').map(z=>z.trim()).filter(Boolean));s.has(k)?s.delete(k):s.add(k);f.to=[...s].sort().join(', ')}
- o.f=f6Norm(f,v=>String(v))||{};save();const m=f6Miss(o),fin=!m.length&&ordTot(o)>0&&ordAsg(o)>=ordTot(o)&&!was;if(a!='to'||fin)toast(a=='ev'&&!fin?`✔ Evaluación guardada: ${EVK[k]} · ${EVL[k]}`:m.length?`✔ Hoja guardada · falta: ${m.map(q=>F6L[q]).join(', ')}`:'✔ Hoja de empaque completa');
+ o.f=f6Norm(f,v=>String(v))||{};save();if(!wasR)mlAfter('emp','emp',o.id);const m=f6Miss(o),fin=!m.length&&ordTot(o)>0&&ordAsg(o)>=ordTot(o)&&!was;if(a!='to'||fin)toast(a=='ev'&&!fin?`✔ Evaluación guardada: ${EVK[k]} · ${EVL[k]}`:m.length?`✔ Hoja guardada · falta: ${m.map(q=>F6L[q]).join(', ')}`:'✔ Hoja de empaque completa');
  const c=document.getElementById('f6card');if(fin&&c&&!matchMedia('(prefers-reduced-motion: reduce)').matches){c.classList.add('f6bye');setTimeout(()=>{F6O='in'+o.id;render();F6O=null},420)}else{if(fin)F6O='in'+o.id;render();if(fin)F6O=null}});
 /* Placas: las letras se ponen en mayúsculas mientras se escribe */
 document.addEventListener('input',e=>{const t=e.target;if(!t.classList||!t.classList.contains('f6up'))return;const p=t.selectionStart,u=t.value.toUpperCase();if(u!==t.value){t.value=u;try{t.setSelectionRange(p,p)}catch(z){}}});
@@ -2362,14 +2370,16 @@ function f6Txt(o){const v=f6(o),h=f6Hie(o),C=[...new Set(o.lines.map(l=>l.cons))
  return `HOJA DE EMPAQUE (FORMATO 06) · Orden ${fd(o.etd)}\nFecha: ${fd(o.etd)} · Especie: ${f6Esp(o)}\nHora inicial: ${h12(v.hi)||'—'} · Hora final: ${h12(v.hf)||'—'}\nDestino: ${[...new Set(o.lines.map(l=>l.city))].join(', ')} · Consignatario: ${C.join(', ')}\nLotes: ${f6Lots(o).map(lotNm).join(', ')||'—'} · Tanques de origen: ${v.to||'—'}\nPlacas: ${v.pl||'—'} · Chofer: ${v.ch||'—'} · Teléfono: ${v.tel||'—'}\nPeso bruto: ${ordG(o).toFixed(1)} kg · Temperatura del producto: ${v.tp||'—'} · Tanque y temperatura: ${v.tq||'—'}\nHieleras por talla: ${TKEY.map((k,i)=>`${szU(i)} ${h[k]}`).join(' · ')} · Total ${ordAsg(o)}\nRealizó: ${v.re||'—'} · Evaluación: ${v.ev?EVK[v.ev]+' ('+EVL[v.ev]+')':'—'}\nObservaciones: ${v.ob||'Sin observaciones'}`}
 /* Indicaciones de carga en el PDF: recuadro amarillo con letra grande, para que no se pasen por alto. */
 function obsPdf(R,t,x){const ls=pwrap(String(x).toUpperCase(),R.CW-24,14,1),h=30+ls.length*18;R.need(h+10);const y=R.y;R.RECT(R.M,y,R.CW,h,'#fff4d6');R.BOX(R.M,y,R.CW,h,'#d99a00',2);R.T(R.M+12,y+16,t,9,1,'#8a5a00');ls.forEach((l,i)=>R.T(R.M+12,y+36+i*18,l,14,1,'#3d2c00'));R.y=y+h+10}
-function f6Pdf(R,o){const v=f6(o),h=f6Hie(o),C=[...new Set(o.lines.map(l=>l.cons))].map(i=>CONS[i].n),a=ordAsg(o),m=a?f6Miss(o,true):[];
+/* v1.61.0 (usuario: «packing list en 1 hoja»): pl=1 en el packing list de una orden: datos en 4 columnas y sin la tabla de hieleras
+   por talla (ya va arriba, en los recuadros de tallas). En el informe de embarque sale como siempre. */
+function f6Pdf(R,o,pl){const v=f6(o),h=f6Hie(o),C=[...new Set(o.lines.map(l=>l.cons))].map(i=>CONS[i].n),a=ordAsg(o),m=a?f6Miss(o,true):[];
  R.h2(`Formato 06 · Embarque (packing list) · Orden ${fd(o.etd)}`);
  [...new Set(o.lines.map(l=>(o.sh||{})[l.city+'|'+l.cons]))].map(i=>ST.P[i]).filter(p=>shipObs(p)).forEach(p=>obsPdf(R,'INDICACIONES PARA LA CARGA · '+p.n,shipObs(p)));
  if(m.length)R.alert('FALTAN DATOS DE LA HOJA',m.map(k=>F6L[k]));
  R.kv([['Fecha',fd(o.etd)],['Especie',f6Esp(o)],['Hora inicial',h12(v.hi)],['Hora final',h12(v.hf)],['Destino',[...new Set(o.lines.map(l=>l.city))].join(', ')],[C.length>1?'Consignatarios':'Consignatario',C.join(', ')],
   ['Lotes',f6Lots(o).map(lotNm).join(', ')],['Tanques de origen',v.to],['No. de placas',v.pl],['Chofer',v.ch],['Teléfono del chofer',v.tel],['Peso bruto',ordG(o).toFixed(1)+' kg'],
-  ['Temperatura del producto',v.tp],['Tanque y temperatura',v.tq],['Realizó',v.re]],3);
- R.table([...TKEY.map((k,i)=>({zc:ZBG[i],h:`${szG(i)} (${rcN(k)})`,w:1,al:'r'})),{h:'Total de hieleras',w:1,al:'r'}],[[...TKEY.map(k=>h[k]),{t:a,b:1}]]);
+  ['Temperatura del producto',v.tp],['Tanque y temperatura',v.tq],['Realizó',v.re]],pl?4:3);
+ if(!pl)R.table([...TKEY.map((k,i)=>({zc:ZBG[i],h:`${szG(i)} (${rcN(k)})`,w:1,al:'r'})),{h:'Total de hieleras',w:1,al:'r'}],[[...TKEY.map(k=>h[k]),{t:a,b:1}]]);
  R.kv([['Evaluación del empaque',v.ev?`${EVK[v.ev]} · ${EVL[v.ev]}`:''],['Observaciones',v.ob||'Sin observaciones']],2);
  R.p('CONNOTACIONES: S = Satisfactorio, NS = No satisfactorio, N/D = No disponible, N/A = No aplica',{sz:7.5,c:MUT})}
 /* v1.10.0 · Cada línea de la orden es un destino + consignatario (pedido del usuario, 17/oct/2026: «al crear una orden el
@@ -2868,11 +2878,30 @@ const TNT=30,TNX=47,TNE=TNX-TNT,TNB=()=>TK.length*TNT,TNN=()=>TK.length*TNX,
  tnOf=t=>Array.from({length:TNX},(_,i)=>tnAt(t,i+1)),tnBase=t=>tnOf(t).slice(0,TNT),
  tnNm=n=>`${tnTk(n)} · tina ${tnPos(n)}`,tnCmp=(a,b)=>(tnTk(a)>tnTk(b))-(tnTk(a)<tnTk(b))||tnPos(a)-tnPos(b);
 const tsL=()=>ST.TS||(ST.TS=[]);
+/* v1.62.0 · Débiles en tinas (pedido del usuario, 29/nov/2026; plan claude/PLAN_DEBILES_v1.62.0.md, respuestas: la débil SÍ cuenta en los
+   kilos recibidos; al recuperarse se vuelve a pesar y lo que falte es merma; la muerta del proveedor va a la mortalidad del lote y la de
+   PROPESA aparte; la campana avisa a los 2 días sin revisar).
+   - La débil se pesa en su tina con la «talla» DEB (no es una talla del catálogo: no se empaca, no está disponible y no entra al saldo por talla).
+   - Movimientos de tina (ST.TS) con k: 'd' se debilitó (de una talla a una tina de débil PROPESA, p:1), 'r' recuperada (a una tina nueva con
+     su talla z, ya pesada otra vez), 'm' muerta, 'x' merma (lo que faltó al volver a pesar), 'v' revisada sin cambios (no mueve kilos).
+   - Saldo: la recuperada del proveedor entra como RECEPCION de su talla (r.id); la de PROPESA regresa como DEBIL positivo; «Se debilitó» sale
+     como DEBIL negativo de su talla. La mortalidad (calc) suma la débil del proveedor recibida, la que sigue en tinas y la muerta + merma. */
+const DEB='deb',DEBC='#7C3AED',DBI=99,DBDAYS=2,
+ ZX=i=>i===DBI?{z:DEB,n:'Débil',c:DEBC,k:'M'}:{z:S[i],n:TNM[i],c:SZC[i]?SZC[i][1]:'#8A94A6',k:TKEY[i]},
+ zOk=z=>z===DEB||S.indexOf(z)>=0,
+ zNm=z=>z===DEB?'Débil':(S.indexOf(z)>=0?TNM[S.indexOf(z)]:String(z==null?'':z)),
+ zCl=z=>z===DEB?DEBC:(S.indexOf(z)>=0&&SZC[S.indexOf(z)]?SZC[S.indexOf(z)][1]:'#8A94A6'),
+ debRec=r=>((r&&r.tn)||[]).filter(x=>x[1]===DEB).reduce((a,x)=>a+x[2],0),
+ debSum=(l,ks,p)=>(ST.TS||[]).filter(x=>x.lot===l&&ks.indexOf(x.k)>=0&&(p==null||!!x.p===!!p)).reduce((a,x)=>a+(x.g||0),0),
+ /* débil que sigue en tinas (g): del proveedor (p=0) o de PROPESA (p=1), sin depender de si el lote ya se cerró */
+ debLeft=(r,p)=>Math.max(0,(p?debSum(r.lot,['d'],1):debRec(r))-debSum(r.lot,['r','m','x'],p)),
+ tsDt=t=>{const m=/^(\d{1,2})\/(\d{1,2})\/(\d{2,4}),?\s*(\d{1,2}):(\d{2})/.exec(String(t||''));if(!m)return null;const y=+m[3]<100?2000+(+m[3]):+m[3];return new Date(y,+m[2]-1,+m[1],+m[4],+m[5])};
 function tnClean(v){if(!Array.isArray(v))return null;const s=new Set(),o=[];v.slice(0,400).forEach(x=>{if(!Array.isArray(x))return;const n=+x[0],z=String(x[1]==null?'':x[1]),g=Math.round(+x[2]);
  if(!Number.isInteger(n)||n<1||n>TNN()||s.has(n)||!/^[A-Za-z0-9 _.-]{1,40}$/.test(z)||!(g>0&&g<1e6))return;s.add(n);o.push([n,z,g])});o.sort((a,b)=>a[0]-b[0]);return o.length?o:null}
 function tsClean(x){if(!x||typeof x!='object')return null;const n=+x.n,a=x.a==null?null:+x.a,g=Math.round(+x.g),id=Math.round(+x.id),N=TNN();
  if(!Number.isInteger(n)||n<1||n>N||!(g>0&&g<1e6)||!(id>0)||typeof x.lot!='string'||!x.lot.trim())return null;if(a!=null&&(!Number.isInteger(a)||a<1||a>N||a===n))return null;
- return{id,t:String(x.t||'').slice(0,30),lot:String(x.lot).slice(0,60).replace(/[<>"'`&\\]/g,''),n,g,...(a!=null?{a}:{}),by:String(x.by||'').slice(0,80),...(typeof x.nt=='string'&&x.nt.trim()?{nt:x.nt.trim().slice(0,120)}:{})}}
+ return{id,t:String(x.t||'').slice(0,30),lot:String(x.lot).slice(0,60).replace(/[<>"'`&\\]/g,''),n,g,...(a!=null?{a}:{}),by:String(x.by||'').slice(0,80),...(typeof x.nt=='string'&&x.nt.trim()?{nt:x.nt.trim().slice(0,120)}:{}),
+  ...(/^[drmxv]$/.test(x.k||'')?{k:x.k}:{}),...(typeof x.z=='string'&&/^[A-Za-z0-9 _.-]{1,40}$/.test(x.z)?{z:x.z}:{}),...(x.p?{p:1}:{})}}/* v1.62.0: k, z, p de los débiles */
 /* Campos de la recepción por tinas dentro del lote (cleanST y WN.R): solo si son válidos */
 function recX(r){const o={},t=tnClean(r.tn),kg=v=>{const n=+v;return v!=null&&v!==''&&isFinite(n)&&n>0&&n<1e5?Math.round(n*1000)/1000:null},tp=v=>{const n=+v;return v!=null&&v!==''&&isFinite(n)&&n>=-50&&n<=150?Math.round(n*10)/10:null};
  if(t)o.tn=t;['mu','db','rz'].forEach(k=>{const v=kg(r[k]);if(v!=null)o[k]=v});
@@ -2880,8 +2909,8 @@ function recX(r){const o={},t=tnClean(r.tn),kg=v=>{const n=+v;return v!=null&&v!
  ['tpn','tpx'].forEach(k=>{const v=tp(r[k]);if(v!=null)o[k]=v});if(/^\d{2}:\d{2}$/.test(r.hf||''))o.hf=r.hf;return o}
 /* Lo que hay hoy en cada tina del lote: Map(tina → {n, z talla, g0 recibido, g hoy}) */
 function tnRaw(r){const m=new Map();if(!r||!r.tn)return m;r.tn.forEach(([n,z,g])=>m.set(n,{n,z,g0:g,g}));
- (ST.TS||[]).forEach(x=>{if(x.lot!==r.lot)return;const s=m.get(x.n);if(!s)return;const q=Math.min(x.g,s.g);if(q<=0)return;s.g-=q;
-  if(x.a){const d=m.get(x.a);if(d)d.g+=q;else m.set(x.a,{n:x.a,z:s.z,g0:0,g:q})}});
+ (ST.TS||[]).forEach(x=>{if(x.lot!==r.lot||x.k==='v')return;const s=m.get(x.n);if(!s)return;const q=Math.min(x.g,s.g);if(q<=0)return;s.g-=q;
+  if(x.a){const d=m.get(x.a);if(d){if(d.g<=0){d.z=x.z||s.z;if(x.p&&x.k==='d')d.p=1;else delete d.p}d.g+=q}else m.set(x.a,{n:x.a,z:x.z||s.z,g0:0,g:q,...(x.p&&x.k==='d'?{p:1}:{})})}});/* v1.62.0: una tina vacía que se vuelve a usar toma la talla (y si es débil de PROPESA) de lo que llega */
  if(r.closed)m.forEach(s=>s.g=0);return m}
 /* v1.47.0 · Opción A (aprobada por el usuario, 18/nov/2026: «Sacar de tinas» era un aviso que nadie entendía). Lo que ya salió del
    tanque (al cerrar el embarque, muertas, salidas: lo que ya no está en el saldo del lote) se saca SOLO de las tinas sugeridas (tnSug:
@@ -2897,8 +2926,8 @@ function tnNow(r){const m=tnRaw(r);if(!r||!r.tn||r.closed)return m;const a=tnAut
 function tnFix(r){const a=tnAuto(r);for(const n in a.n)if(a.n[n]>0)tsL().push({id:uidN(),t:now(),lot:r.lot,n:+n,g:a.n[n],by:me?me.name:'',nt:'Automático: lo empacado'})}
 /* Tinas ocupadas en todas las maquilas: Map(tina → {n, z, g, lot, mq, mqn, zi, zn, col, d días, pv}) */
 function tnOcc(){const o=new Map();mqOn().forEach(m=>{const st=m.id===MQ?ST:STX[m.id];if(!st||!Array.isArray(st.R)||!st.R.some(r=>r.tn))return;
- withST(st,()=>{ST.R.forEach(r=>{if(!r.tn||r.closed||r.ne)return;const d=lotDays(r),u=lotDue(r.lot),nz={},pc=pvCol(pvMatch(r));tnNow(r).forEach(s=>{if(s.g<=0||o.has(s.n))return;if(nz[s.z]==null)nz[s.z]=bal(r.lot,s.z)<=0;if(nz[s.z])return;/* si de esa talla ya no queda nada en el lote, sus tinas ya están vacías */const zi=S.indexOf(s.z);
-  o.set(s.n,{n:s.n,z:s.z,g:s.g,g0:s.g0,lot:r.lot,mq:m.id,mqn:m.n,zi,zn:zi>=0?TNM[zi]:s.z,zr:zi>=0?szT(zi):'',col:zi>=0&&SZC[zi]?SZC[zi][1]:'#8A94A6',d,u,pv:r.origin||'',pvc:pc})})})})});return o}
+ withST(st,()=>{ST.R.forEach(r=>{if(!r.tn||r.closed||r.ne)return;const d=lotDays(r),u=lotDue(r.lot),nz={},pc=pvCol(pvMatch(r));tnNow(r).forEach(s=>{if(s.g<=0||o.has(s.n))return;if(s.z!==DEB){if(nz[s.z]==null)nz[s.z]=bal(r.lot,s.z)<=0;if(nz[s.z])return}/* si de esa talla ya no queda nada en el lote, sus tinas ya están vacías */const zi=S.indexOf(s.z);
+  o.set(s.n,{n:s.n,z:s.z,g:s.g,g0:s.g0,lot:r.lot,mq:m.id,mqn:m.n,zi,zn:zNm(s.z),zr:zi>=0?szT(zi):'',col:zCl(s.z),d,u,pv:r.origin||'',pvc:pc,...(s.z===DEB?{deb:s.p?2:1}:{})})})})})});return o}
 const tnFree=(occ,n,lot)=>{const o=occ.get(n);return !o||(o.mq===MQ&&o.lot===lot)};
 /* {talla: {tanque: gramos}} de un lote con tinas (para el tablero y los traslados) */
 function tnDistZ(r){const d={},nz={};S.forEach(z=>{d[z]={};nz[z]=bal(r.lot,z)<=0});tnNow(r).forEach(s=>{if(s.g>0&&d[s.z]&&!nz[s.z]){const t=tnTk(s.n);d[s.z][t]=(d[s.z][t]||0)+s.g}});return d}
@@ -2923,7 +2952,7 @@ function nztShow(){const c=document.getElementById('nzt');if(!c)return;try{c.scr
 /* ---------- Pantalla «Recepción» por tinas (vista completa y Modo piso): ruta rtin (nueva) y rtin:<lote> (corregir) ---------- */
 let RT=null,TNU=0,RTO=null;
 const rtOcc=()=>{const t=Date.now();if(!RTO||t-RTO.t>2500)RTO={t,o:tnOcc()};return RTO.o};
-const rtKey=id=>MQ+':'+(id||''),rtZs=()=>(SON&&SON.length?SON:S.map((_,i)=>i)).filter(i=>S[i]!=null&&S[i]!=='desp'),/* la despatada va aparte, no en tinas (usuario, 8/nov) */rtDp=()=>S.includes('desp');
+const rtKey=id=>MQ+':'+(id||''),rtZs=()=>(SON&&SON.length?SON:S.map((_,i)=>i)).filter(i=>S[i]!=null&&S[i]!=='desp').concat([DBI]),/* v1.62.0: «Débil» (morado) al final *//* la despatada va aparte, no en tinas (usuario, 8/nov) */rtDp=()=>S.includes('desp');
 /* borrador: ST.RB = [{id,t,by,tk,h:{rt_*},tn:{n:{g,z}}}]. Se crea al tocar «+ Nueva recepción» (o al primer dato) y se quita al guardar la recepción. */
 function rbStart(){const d={id:uidS(),t:new Date().toISOString(),by:me?me.name:'',tk:'T1',h:{},tn:{}};ST.RB=(ST.RB||[]).concat([d]);save();return d.id}
 function rbOpen(d){RT=rtNew(null);Object.assign(RT.h,d.h||{});RT.tn=JSON.parse(JSON.stringify(d.tn||{}));if(d.tk&&TK.includes(d.tk))RT.tk=d.tk;RT.draft=d.id;RT.key=rtKey('d-'+d.id);RT.act=null}
@@ -2937,13 +2966,13 @@ function rtNew(e){const td=new Date(),h={};
  else Object.assign(h,{rt_fd:fd(dLoc(td)),rt_hi:td.toTimeString().slice(0,5)});
  const tn={};if(e&&e.tn)e.tn.forEach(([n,z,g])=>tn[n]={g:kg2(g),z});
  return{key:rtKey(e&&e.lot),lot:e?e.lot:null,h,tn,tk:e&&e.tn?tnTk(e.tn[0][0]):null,zl:'',act:null,fresh:true}}
-const rtOk=w=>!!w&&+String(w.g||'').replace(',','.')>0&&!!w.z&&S.indexOf(w.z)>=0,rtG=w=>Math.round(+String((w&&w.g)||'').replace(',','.')*1000)||0,
+const rtOk=w=>!!w&&+String(w.g||'').replace(',','.')>0&&!!w.z&&zOk(w.z),rtG=w=>Math.round(+String((w&&w.g)||'').replace(',','.')*1000)||0,
  rtList=()=>Object.keys(RT.tn).map(Number).filter(n=>rtOk(RT.tn[n])).sort(tnCmp),rtTks=()=>[...new Set(rtList().map(tnTk))].sort();
 /* v1.46.6 · tinas con kg (más de 0) pero sin talla: no se pueden guardar así */
-const rtNoZ=()=>Object.keys(RT.tn).map(Number).sort(tnCmp).filter(n=>{const w=RT.tn[n]||{},s=String(w.g==null?'':w.g).trim();return s&&+s.replace(',','.')>0&&!(w.z&&S.indexOf(w.z)>=0)});
+const rtNoZ=()=>Object.keys(RT.tn).map(Number).sort(tnCmp).filter(n=>{const w=RT.tn[n]||{},s=String(w.g==null?'':w.g).trim();return s&&+s.replace(',','.')>0&&!(w.z&&zOk(w.z))});
 /* El aviso de la tina sin talla (null si ya no hace falta) */
 function rtNzCard(){if(RT.nz==null)return'';const L=rtNoZ();if(!L.includes(RT.nz)){RT.nz=null;return''}const n=RT.nz,w=RT.tn[n];
- return nztCard({t:tnNm(n),v:String(w.g).trim()+' kg',w:'talla',more:L.length-1,chips:rtZs().map(i=>`<button type="button" class="chip pk" data-rt="nz:${i}"><span class="dot" style="background:${SZC[i][1]}"></span>${E(TNM[i])}</button>`).join(''),clr:'data-rt="nzx"'})}
+ return nztCard({t:tnNm(n),v:String(w.g).trim()+' kg',w:'talla',more:L.length-1,chips:rtZs().map(i=>`<button type="button" class="chip pk" data-rt="nz:${i}"><span class="dot" style="background:${ZX(i).c}"></span>${E(ZX(i).n)}</button>`).join(''),clr:'data-rt="nzx"'})}
 function rtNzSync(){if(RT&&RT.nz!=null&&!rtNoZ().includes(RT.nz)){RT.nz=null;const c=document.getElementById('nzt');if(c)c.remove()}}
 function rtFreeIn(t,occ){return tnBase(t).filter(n=>tnFree(occ,n,RT.lot))}
 /* v1.60.0 (usuario: «que solo veas las tinas con las que estás trabajando»): del tanque elegido solo salen las tinas que lleva esta
@@ -2961,12 +2990,12 @@ function rtAddT(){const t=RT.tk,occ=rtOcc(),sh=rtShown(t,occ),n=tnOf(t).find(x=>
  if(tnPos(n)>TNT)toast(`${t} ya pasa de ${TNT} tinas: agregaste la tina ${tnPos(n)} (máximo ${TNX}).`)}
 function rtTile(n,occ,ro){const o=occ.get(n),mine=!o||(o.mq===MQ&&o.lot===RT.lot);
  if(!mine)return `<div class="tnt tnocc" id="tnt${n}"><span class="tnh"><b>Tina ${tnPos(n)}</b><span class="tnst">Ocupada</span></span><span class="tnoc"><span class="dot" style="background:${o.col}"></span>${kg2(o.g)} kg · ${E(o.zn)}<br><small>${E(o.lot)}${o.mq!==MQ?' · '+E(o.mqn):''}</small></span></div>`;
- const w=RT.tn[n]||{},s=String(w.g==null?'':w.g).trim(),ok=rtOk(w),zi=S.indexOf(w.z),act=RT.act===n,pend=s&&!ok&&RT.zl&&!w.z,bad=!ok&&(s||w.z)&&RT.inc&&RT.inc.indexOf(n)>=0,xp=tnPos(n)>TNT;
- return `<div class="tnt${ok?' is-done':s||w.z?' is-prog':''}${bad?' is-bad':''}${act?' kpon':''}" id="tnt${n}" data-tnt="${n}"><span class="tnh"><b>Tina ${tnPos(n)}${xp?' <small class="tnxp">extra</small>':''}</b><span class="tnst">${ok?'✔ Lista':s?(pend?'Enter = '+E(TNM[S.indexOf(RT.zl)]||''):'Falta talla'):w.z?'Faltan kg':'Vacía'}</span></span>
+ const w=RT.tn[n]||{},s=String(w.g==null?'':w.g).trim(),ok=rtOk(w),zi=w.z===DEB?DBI:S.indexOf(w.z),act=RT.act===n,pend=s&&!ok&&RT.zl&&!w.z,bad=!ok&&(s||w.z)&&RT.inc&&RT.inc.indexOf(n)>=0,xp=tnPos(n)>TNT;
+ return `<div class="tnt${ok?' is-done':s||w.z?' is-prog':''}${bad?' is-bad':''}${act?' kpon':''}" id="tnt${n}" data-tnt="${n}"><span class="tnh"><b>Tina ${tnPos(n)}${xp?' <small class="tnxp">extra</small>':''}</b><span class="tnst">${ok?'✔ Lista':s?(pend?'Enter = '+E(RT.zl?zNm(RT.zl):''):'Falta talla'):w.z?'Faltan kg':'Vacía'}</span></span>
  <label class="tnf"><input class="tnc" id="tn_k${n}" data-tn="${n}" type="text" inputmode="${KPON&&KPRO()?'none':'decimal'}"${ro||KPON&&KPRO()?' readonly':''} autocomplete="off" enterkeyhint="next" placeholder="—" value="${E(s)}" aria-label="Kg en ${tnNm(n)}"><span class="pku" aria-hidden="true">kg</span></label>
- <span class="tnz">${zi>=0?`<span class="dot" style="background:${SZC[zi][1]}"></span>${E(TNM[zi])}`:'<span class="mut">Sin talla</span>'}</span></div>`}
-function rtSum(occ){const L=rtList(),zs=rtZs(),by=S.map(z=>L.filter(n=>RT.tn[n].z===z));const tot=L.reduce((a,n)=>a+rtG(RT.tn[n]),0);
- return `<div class="tbl"><table class="tnsum"><thead><tr><th>Talla</th><th class="num">Tinas</th><th class="num">Kg</th></tr></thead><tbody>${zs.filter(i=>by[i].length).map(i=>`<tr><td>${szLb(i)}</td><td class="num">${by[i].length}</td><td class="num">${kg2(by[i].reduce((a,n)=>a+rtG(RT.tn[n]),0))}</td></tr>`).join('')||`<tr><td colspan="3" class="mut">Todavía no hay tinas pesadas.</td></tr>`}</tbody>
+ <span class="tnz">${zi>=0?`<span class="dot" style="background:${ZX(zi).c}"></span>${E(ZX(zi).n)}`:'<span class="mut">Sin talla</span>'}</span></div>`}
+function rtSum(occ){const L=rtList(),zs=rtZs(),by={};zs.forEach(i=>{by[i]=L.filter(n=>RT.tn[n].z===ZX(i).z)});const tot=L.reduce((a,n)=>a+rtG(RT.tn[n]),0);
+ return `<div class="tbl"><table class="tnsum"><thead><tr><th>Talla</th><th class="num">Tinas</th><th class="num">Kg</th></tr></thead><tbody>${zs.filter(i=>by[i].length).map(i=>`<tr><td>${i===DBI?'<span class="dot" style="background:'+DEBC+'"></span>Débil':szLb(i)}</td><td class="num">${by[i].length}</td><td class="num">${kg2(by[i].reduce((a,n)=>a+rtG(RT.tn[n]),0))}</td></tr>`).join('')||`<tr><td colspan="3" class="mut">Todavía no hay tinas pesadas.</td></tr>`}</tbody>
  <tfoot><tr><th>Total</th><th class="num">${L.length}</th><th class="num">${kg2(tot)}</th></tr></tfoot></table></div>
  <p class="tnks">${TK.map(t=>{const mine=L.filter(n=>tnTk(n)===t).length,oc=rtOcIn(t,occ),u=mine+oc;return u?`<span class="chip${u>=TNT?' al':''}">${t}: ${u} ${u==1?'tina':'tinas'}${u>=TNX?' · lleno':u>TNT?` · pasa de ${TNT}`:u==TNT?' · sus 30':''}${mine&&oc?` (${mine} de esta recepción)`:''}</span>`:''}).join(' ')}</p>`}
 function rtTemps(){const tks=rtTks(),h=RT.h,v=k=>E(h[k]==null?'':h[k]),num=(id,lab,ph)=>`<label>${lab}<input id="${id}" type="text" inputmode="decimal" autocomplete="off" enterkeyhint="next" value="${v(id)}" placeholder="${ph}" style="width:120px"></label>`;
@@ -2978,7 +3007,7 @@ function rtLnoOpen(){return['rt_dp','rt_mu','rt_db','rt_rz'].some(k=>String((RT&
 function rtPad(){return `<aside class="kpad tnpad" id="tnpad" data-kpm="full" aria-label="Teclado para capturar los kg de cada tina"><button type="button" class="kpclose" data-kpo="0" aria-label="Cerrar teclado" title="Cerrar teclado"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="kph"><b id="tnpt">Tina</b><span id="tnps"></span></div>
  <div class="kpd" id="tnpd"><span class="kpdt" id="tnpdt" aria-hidden="true"></span><span class="kpv" id="tnpv" aria-live="polite">—</span><span class="kpu">kg</span></div>
  <div class="kpk">${[1,2,3,4,5,6,7,8,9].map(d=>`<button type="button" data-tnk="d:${d}">${d}</button>`).join('')}<button type="button" class="f" data-tnk="d:." aria-label="Punto decimal">.</button><button type="button" data-tnk="d:0">0</button><button type="button" class="f" data-tnk="bk" aria-label="Borrar un número">${DEL_IC}</button></div>
- <p class="kpcl" id="tnpcl"></p><div class="kpc" role="group" aria-label="Talla">${rtZs().map(i=>`<button type="button" class="kc${TKEY[i]}" data-tnk="z:${i}" data-kl="${kpLetOf(TKEY[i]).toUpperCase()}" aria-pressed="false">${E(TNM[i])}</button>`).join('')}</div>
+ <p class="kpcl" id="tnpcl"></p><div class="kpc" role="group" aria-label="Talla">${rtZs().map(i=>`<button type="button" class="kc${ZX(i).k}${i===DBI?' kcdeb':''}" data-tnk="z:${i}" data-kl="${i===DBI?'':kpLetOf(TKEY[i]).toUpperCase()}" aria-pressed="false">${E(ZX(i).n)}</button>`).join('')}</div>
  <div class="kpn"><button type="button" data-tnk="prev" aria-label="Tina anterior">‹ Anterior</button><span></span><button type="button" data-tnk="next" aria-label="Siguiente tina">Siguiente ›</button></div></aside>`}
 function recTinas(id){if(id&&/^d-/.test(id)){const dr=(ST.RB||[]).find(x=>x.id===id.slice(2));if(!dr)return recepcion();if(!RT||RT.key!==rtKey(id))rbOpen(dr)}
  const e=id?R_(id):null;if(id&&!/^d-/.test(id)&&(!e||!e.tn))return lote(id);
@@ -2998,30 +3027,30 @@ function recTinas(id){if(id&&/^d-/.test(id)){const dr=(ST.RB||[]).find(x=>x.id==
  ${lk?`<div class="alb" role="status"><span class="ai" aria-hidden="true">${IC.warn}</span><div><b>Las tinas ya no se pueden cambiar aquí</b><p style="margin:4px 0 0">Este lote ya tiene hieleras o salidas de tina. Para mover langosta usa «Tinas» en el lote.</p></div></div>`:''}
  <div class="tntks" role="group" aria-label="Tanque">${TK.map(t=>{const fr=tnBase(t).filter(n=>rtEmp(n,occ)).length,mine=rtList().filter(n=>tnTk(n)===t).length,xf=tnOf(t).slice(TNT).filter(n=>rtEmp(n,occ)).length;return `<button type="button" class="tntk" data-rt="tk:${t}" aria-pressed="${t===RT.tk}"><b>${t}</b><span>${fr?`${fr} ${fr==1?'tina libre':'tinas libres'}`:xf?`30 de 30 · ${xf} extra`:'Lleno'}${mine?` · ${mine} aquí`:''}</span></button>`}).join('')}</div>
  <p class="pkhelp">${lk?'':`Toca una tina, escribe sus kg y toca la talla: queda ✔ Lista y pasa sola a la siguiente. Si la talla es la misma que la anterior, basta con «Siguiente» (o Enter).`}</p>
- ${pad?'':`<div class="tnzbar" role="group" aria-label="Talla de la tina">${rtZs().map(i=>`<button type="button" class="chip pk" data-rt="z:${i}" aria-pressed="${RT.act!=null&&(RT.tn[RT.act]||{}).z===S[i]}"><span class="dot" style="background:${SZC[i][1]}"></span>${E(TNM[i])}</button>`).join('')}</div>`}
+ ${pad?'':`<div class="tnzbar" role="group" aria-label="Talla de la tina">${rtZs().map(i=>`<button type="button" class="chip pk" data-rt="z:${i}" aria-pressed="${RT.act!=null&&(RT.tn[RT.act]||{}).z===ZX(i).z}"><span class="dot" style="background:${ZX(i).c}"></span>${E(ZX(i).n)}</button>`).join('')}</div>`}
  <div class="kpwrap"><div class="kpw kpf${pad?'':' kpoff'}"><div class="kpmain"><p class="tnocl" id="tnocl"><b>${RT.tk}</b> · ${ocN?`${ocN} ${ocN==1?'tina':'tinas'} de otros lotes · `:''}${frN} ${frN==1?'libre':'libres'} de ${TNT}${xfr<TNE?` · ${TNE-xfr} extra en uso`:''}</p>
  <div class="scbox" id="tnbox"><div class="tnscr hsc" id="tnscr" role="group" aria-label="Tinas de ${RT.tk}"><div class="tngrid" id="tngrid" style="grid-template-rows:repeat(${Math.max(1,Math.min(10,sh.length))},auto)">${sh.map(n=>rtTile(n,occ,lk)).join('')}</div></div></div>
  ${lk?'':`${RT.act==null&&!frN?`<div class="tnfull" role="status"><b>${RT.tk} ya tiene sus ${TNT} tinas.</b><span>Si caben más en ${RT.tk}, agrega una extra (hasta ${TNX}).${nxT?` O sigue en ${nxT}, que tiene lugar.`:''}</span></div>`:''}<div class="bar tnadd">${xfr||frN?`<button type="button" class="btn s" data-rt="add">+ Agregar tina${!frN?` extra en ${RT.tk}`:''}</button>`:`<span class="mut">${RT.tk} está lleno (${TNX} tinas).</span>`}${RT.act==null&&!frN&&nxT?`<button type="button" class="btn s" data-rt="tk:${nxT}">Seguir en ${nxT} ›</button>`:''}</div>`}</div>
  <div class="kpdock">${pad?rtPad()+`<div class="pkb">${rtNzCard()}<span class="pkgos"><button class="btn pkgo" data-rt="sv"><span class="pkn">${e?'Guardar cambios':'Guardar recepción'}</span></button></span></div>`:`${lk?'':`<button type="button" class="kpfab" data-kpo="1" aria-label="Abrir teclado" title="Abrir teclado"><svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor" aria-hidden="true">${[[5,4],[12,4],[19,4],[5,10],[12,10],[19,10],[5,16],[12,16],[19,16],[12,21.5]].map(([x,y])=>`<rect x="${x-2.4}" y="${y-2.2}" width="4.8" height="4.4" rx="1.4"/>`).join('')}</svg></button>`}`}</div></div></div>
  <h3 class="h4" style="margin:16px 0 6px">Resumen</h3><div id="rtsum">${rtSum(occ)}</div></div>
  <div class="cd"><h2 class="h3">Temperaturas</h2><div id="rttemp">${rtTemps()}</div></div>
- <details class="cd rtlno"${rtLnoOpen()?' open':''}><summary><span class="rtlni" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M5 21h14M5 7h14M5 7l-3 7a3 3 0 0 0 6 0zM19 7l-3 7a3 3 0 0 0 6 0z"/></svg></span><span class="rtlnt"><b>Lo que no entra a tinas</b><small class="mut">Muerta, débil, rechazo${rtDp()?' y despatada':''} · se pesa aparte</small></span><span class="rtlnp${rtLnoOpen()?' on':''}" id="rtlnp">${rtLnoSum()}</span><span class="fchev" aria-hidden="true"></span></summary><p class="mut" style="margin:4px 0 8px">Déjalo vacío si no hubo.</p><div class="f">${rtDp()?num('rt_dp','Langosta despatada (kg) · aparte, sin tina','Ej. 8.45',150):''}${num('rt_mu','Langosta muerta (kg) · se regresa al proveedor','Ej. 21.45',150)}${num('rt_db','Langosta débil (kg)','Ej. 3.5',150)}${num('rt_rz','Rechazo (kg) · se regresa al proveedor','Ej. 0',150)}</div></details>
+ <details class="cd rtlno"${rtLnoOpen()?' open':''}><summary><span class="rtlni" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M5 21h14M5 7h14M5 7l-3 7a3 3 0 0 0 6 0zM19 7l-3 7a3 3 0 0 0 6 0z"/></svg></span><span class="rtlnt"><b>Lo que no entra a tinas</b><small class="mut">Muerta, rechazo${rtDp()?' y despatada':''} · se pesa aparte (la débil va en su tina: botón «Débil»)</small></span><span class="rtlnp${rtLnoOpen()?' on':''}" id="rtlnp">${rtLnoSum()}</span><span class="fchev" aria-hidden="true"></span></summary><p class="mut" style="margin:4px 0 8px">Déjalo vacío si no hubo.</p><div class="f">${rtDp()?num('rt_dp','Langosta despatada (kg) · aparte, sin tina','Ej. 8.45',150):''}${num('rt_mu','Langosta muerta (kg) · se regresa al proveedor','Ej. 21.45',150)}${String(RT.h.rt_db||'').trim()?num('rt_db','Langosta débil (kg) · de antes; ahora la débil se pesa en su tina','Ej. 3.5',150):''}${num('rt_rz','Rechazo (kg) · se regresa al proveedor','Ej. 0',150)}</div></details>
  ${pad?'':rtNzCard()}<p class="er" id="rtmsg">${E(msg)}</p>
  <div class="bar"><button class="btn${pad?'':' thumb'}" data-rt="sv">${e?'Guardar cambios':'Guardar recepción'}</button><button class="btn s" data-rt="cancel">Cancelar</button></div></div>`}
 /* Actualiza una tina, el resumen y las temperaturas sin volver a dibujar la pantalla (así no se pierde el teclado ni el foco) */
 function rtLive(n){const occ=rtOcc(),t=document.getElementById('tnt'+n);if(t){const d=document.createElement('div');d.innerHTML=rtTile(n,occ,false);t.replaceWith(d.firstChild)}
  const s=document.getElementById('rtsum');if(s)s.innerHTML=rtSum(occ);
  const tp=document.getElementById('rttemp'),tks=rtTks().join();if(tp&&tp.dataset.tk!==tks){document.querySelectorAll('#rttemp input').forEach(i=>RT.h[i.id]=i.value);tp.innerHTML=rtTemps();tp.dataset.tk=tks}
- document.querySelectorAll('[data-rt^="z:"]').forEach(b=>b.setAttribute('aria-pressed',String(RT.act!=null&&(RT.tn[RT.act]||{}).z===S[+b.dataset.rt.slice(2)])));rtPadSync()}
+ document.querySelectorAll('[data-rt^="z:"]').forEach(b=>b.setAttribute('aria-pressed',String(RT.act!=null&&(RT.tn[RT.act]||{}).z===ZX(+b.dataset.rt.slice(2)).z)));rtPadSync()}
 function rtPadSync(){const p=document.getElementById('tnpad');document.querySelectorAll('#tngrid .kpon').forEach(x=>x.classList.remove('kpon'));const n=RT&&RT.act,t=n&&document.getElementById('tnt'+n);if(t)t.classList.add('kpon');if(!p)return;
  const w=(n&&RT.tn[n])||{},s=String(w.g==null?'':w.g),g=x=>document.getElementById(x);
  g('tnpt').textContent=n?`Tina ${tnPos(n)}`:'Toca una tina';g('tnpdt').textContent=n?`Tina ${tnPos(n)}`:'';g('tnps').textContent=n?tnTk(n):'';g('tnpv').textContent=s||'—';g('tnpd').classList.toggle('e',!s);g('tnpd').classList.toggle('fr',!!s&&RT.fresh);
- g('tnpcl').textContent=!n?'Toca una tina para escribir sus kg.':rtOk(w)?'✔ Lista · toca otra talla para cambiarla':s&&RT.zl?`Toca la talla · «Siguiente» usa ${TNM[S.indexOf(RT.zl)]||''}`:'Escribe los kg y toca la talla';
- p.querySelectorAll('[data-tnk^="z:"]').forEach(b=>{b.setAttribute('aria-pressed',String(!!n&&w.z===S[+b.dataset.tnk.slice(2)]));b.disabled=!n});
+ g('tnpcl').textContent=!n?'Toca una tina para escribir sus kg.':rtOk(w)?'✔ Lista · toca otra talla para cambiarla':s&&RT.zl?`Toca la talla · «Siguiente» usa ${zNm(RT.zl)}`:'Escribe los kg y toca la talla';
+ p.querySelectorAll('[data-tnk^="z:"]').forEach(b=>{b.setAttribute('aria-pressed',String(!!n&&w.z===ZX(+b.dataset.tnk.slice(2)).z));b.disabled=!n});
  p.querySelectorAll('[data-tnk^="d:"],[data-tnk=bk]').forEach(b=>b.disabled=!n)}
 /* v1.43.x: mientras se escribe, solo se actualizan el estado y el resumen de la tina; el campo NO se vuelve a dibujar (si no, se pierde lo escrito y el cursor) */
 function rtSoft(n){rbSync();rtNzSync();const t=document.getElementById('tnt'+n);if(t){const d=document.createElement('div');d.innerHTML=rtTile(n,rtOcc(),false);const nt=d.firstChild;if(nt&&nt.className){t.className=nt.className;const a=t.querySelector('.tnst'),b=nt.querySelector('.tnst');if(a&&b)a.innerHTML=b.innerHTML;const c=t.querySelector('.tnz'),e2=nt.querySelector('.tnz');if(c&&e2)c.innerHTML=e2.innerHTML}}const tp=document.getElementById('rttemp'),tks=rtTks().join();if(tp&&tp.dataset.tk!==tks){document.querySelectorAll('#rttemp input').forEach(i=>RT.h[i.id]=i.value);tp.innerHTML=rtTemps();tp.dataset.tk=tks}
-const s2=document.getElementById('rtsum');if(s2)s2.innerHTML=rtSum(rtOcc());document.querySelectorAll('[data-rt^="z:"]').forEach(b=>b.setAttribute('aria-pressed',String(RT.act!=null&&(RT.tn[RT.act]||{}).z===S[+b.dataset.rt.slice(2)])));rtPadSync()}
+const s2=document.getElementById('rtsum');if(s2)s2.innerHTML=rtSum(rtOcc());document.querySelectorAll('[data-rt^="z:"]').forEach(b=>b.setAttribute('aria-pressed',String(RT.act!=null&&(RT.tn[RT.act]||{}).z===ZX(+b.dataset.rt.slice(2)).z)));rtPadSync()}
 /* v1.60.0: la tina que sigue se agrega a la cuadrícula sin volver a dibujar la pantalla (así no se pierden el teclado ni el lugar) */
 function rtEnsure(n){if(document.getElementById('tnt'+n))return true;const g=document.getElementById('tngrid');if(!g)return false;const d=document.createElement('div');d.innerHTML=rtTile(n,rtOcc(),false);const el=d.firstChild;
  const af=[...g.querySelectorAll('[id^="tnt"]')].find(x=>tnCmp(+x.id.slice(3),n)>0);g.insertBefore(el,af||null);g.style.gridTemplateRows=`repeat(${Math.max(1,Math.min(10,g.children.length))},auto)`;return true}
@@ -3037,7 +3066,7 @@ function scShow(id,key,el){const s=document.getElementById(id);if(!s)return;if(S
  if(el&&s.contains(el)){const sr=s.getBoundingClientRect(),r=el.getBoundingClientRect(),pd=34;if(r.left<sr.left+pd)s.scrollLeft-=sr.left+pd-r.left;else if(r.right>sr.right-pd)s.scrollLeft+=r.right-(sr.right-pd)}
  SCL[id]=s.scrollLeft;scEdge(s)}
 function tnScrShow(){if(!RT)return;const s=document.getElementById('tnscr');if(!s)return;const a=RT.act!=null&&tnTk(RT.act)===RT.tk?document.getElementById('tnt'+RT.act):null;scShow('tnscr',RT.key,a||s.querySelector('.tnhd.act'))}
-function hlScrShow(){const s=document.getElementById('hlscr');if(!s)return;let a=null;try{const e=kpEl();a=e&&e.closest('tr')}catch(z){}scShow('hlscr',V.v+':'+V.id,a)}
+function hlScrShow(){const s=document.getElementById('hlscr');if(!s)return;let a=null;try{const e=kpEl();a=e&&e.closest('tr,.pbx')}catch(z){}scShow('hlscr',V.v+':'+V.id,a)}
 /* v1.58.0 (auditoría A4/L3): una tabla que no cabe (sobre todo en celular) se puede enfocar y deslizar con el teclado, y se desvanece a la
    derecha mientras haya más columnas. La primera columna (acciones fijas) nunca se desvanece. */
 function tbEdge(t){const ov=t.scrollWidth>t.clientWidth+2;t.classList.toggle('sc-r',ov&&t.scrollLeft+t.clientWidth<t.scrollWidth-2);
@@ -3059,7 +3088,7 @@ function rtFullT(n){const t=tnTk(n),x=tnOf(t).slice(TNT).some(q=>rtEmp(q,rtOcc()
 function rtAdvance(){const n=RT.act;if(n==null)return;const w=RT.tn[n]=RT.tn[n]||{},s=String(w.g==null?'':w.g).trim();
  if(s){if(!(+s.replace(',','.')>0)){toast(`${tnNm(n)}: revisa los kg.`);return}if(!w.z&&RT.zl)w.z=RT.zl;if(!w.z){rtLive(n);toast(`Toca la talla de ${tnNm(n)}.`);return}}
  const nx=rtNextN(n);rtSoft(n);if(nx!=null)rtGo(nx);else rtFullT(n)}
-function rtZ(i){const n=RT.act;if(n==null)return toast('Toca primero una tina.');const w=RT.tn[n]=RT.tn[n]||{},z=S[i];if(z==null)return;w.z=z;RT.zl=z;
+function rtZ(i){const n=RT.act;if(n==null)return toast('Toca primero una tina.');const w=RT.tn[n]=RT.tn[n]||{},z=ZX(i).z;if(z==null)return;w.z=z;RT.zl=z;
  const s=String(w.g==null?'':w.g).trim();if(!s){rtLive(n);return toast(`Escribe los kg de ${tnNm(n)}.`)}if(!(+s.replace(',','.')>0)){rtLive(n);return toast(`${tnNm(n)}: revisa los kg.`)}
  const nx=rtNextN(n);rtSoft(n);if(nx!=null)rtGo(nx);else rtFullT(n)}
 function rtType(a){const n=RT.act;if(n==null)return toast('Toca primero una tina.');const w=RT.tn[n]=RT.tn[n]||{};let v=String(w.g==null?'':w.g);
@@ -3079,7 +3108,7 @@ function rtSave(){const h=RT.h;document.querySelectorAll('#app [id^="rt_"]').for
     (kg sin talla, talla sin kg) ya no detiene el guardado. Se guardan las listas y las que quedaron a medias se quedan en pantalla, en rojo,
     con el aviso para terminarlas o borrarlas (antes, v1.46.6, no se guardaba nada). */
  if(!lk)Object.keys(RT.tn).map(Number).sort(tnCmp).forEach(n=>{if(bad)return;const w=RT.tn[n],s=String(w.g==null?'':w.g).trim();if(!s&&!w.z)return;const g=rtG(w);
-  if(!s||!(g>0)||!w.z||S.indexOf(w.z)<0){inc.push(n);return}
+  if(!s||!(g>0)||!w.z||!zOk(w.z)){inc.push(n);return}
   if(g>100000)bad=[`${tnNm(n)}: ${s} kg es demasiado para una tina. Revisa el número.`,n];
   else if(!tnFree(occ,n,l))bad=[`La ${tnNm(n)} ya tiene langosta del lote ${occ.get(n).lot} (otro equipo). Usa otra tina.`,n];else lst.push([n,w.z,g])});
  if(bad){RT.act=bad[1];RT.tk=tnTk(bad[1]);return fail(bad[0],'tn_k'+bad[1])}
@@ -3105,8 +3134,8 @@ function rtSave(){const h=RT.h;document.querySelectorAll('#app [id^="rt_"]').for
  const ok=`✔ Recepción guardada · ${n} ${n==1?'tina':'tinas'} · ${kg2(tot)} kg`;
  if(keep.length){/* v1.60.0: las tinas a medias se quedan en la pantalla de la recepción ya guardada, para terminarlas («Guardar cambios») o borrarlas */
   RT=rtNew(R_(lf));keep.forEach(([x,v])=>{RT.tn[x]=v});RT.inc=keep.map(x=>x[0]);RT.tk=tnTk(keep[0][0]);RT.act=keep[0][0];const nz=rtNoZ();if(nz.length)RT.nz=nz[0];
-  toast(`${ok} · falta terminar ${keep.length==1?'la '+tnNm(keep[0][0]):keep.length+' tinas'} (en rojo)`);go('rtin:'+lf);if(!e)mlAfter('rec','rec',lf);return}
- toast(`${ok}${w.length?' · ⚠ '+w[0].t:''}`);go('lote:'+lf);if(!e)mlAfter('rec','rec',lf)/* v1.49.0: correo de la recepción nueva */}
+  toast(`${ok} · falta terminar ${keep.length==1?'la '+tnNm(keep[0][0]):keep.length+' tinas'} (en rojo)`);go('rtin:'+lf);mlRecChk(lf,!e);return}
+ toast(`${ok}${w.length?' · ⚠ '+w[0].t:''}`);go('lote:'+lf);if(ren&&MLW[l]){delete MLW[l];MLW[lf]=1}mlRecChk(lf,!e)/* v1.49.0: correo de la recepción nueva; v1.61.0: solo ya terminada */}
 document.addEventListener('input',e=>{const t=e.target;if(!RT||!t||!t.id)return;if(t.classList&&t.classList.contains('tnc')){const n=+t.dataset.tn,w=RT.tn[n]=RT.tn[n]||{};w.g=t.value.replace(/[^\d.,]/g,'');if(w.g!==t.value)t.value=w.g;RT.act=n;RT.fresh=false;rtSoft(n);const i=document.getElementById('tn_k'+n);if(i&&document.activeElement!==i)try{i.focus({preventScroll:true})}catch(z){}return}
  if(/^rt_/.test(t.id)){RT.h[t.id]=t.value;rbSync();if(/^rt_(dp|mu|db|rz)$/.test(t.id)){const q=document.getElementById('rtlnp');if(q){q.innerHTML=rtLnoSum();q.classList.toggle('on',rtLnoOpen())}}}});
 document.addEventListener('change',e=>{const t=e.target;if(RT&&t&&/^rt_/.test(t.id||''))RT.h[t.id]=t.value});
@@ -3142,7 +3171,7 @@ document.addEventListener('click',e=>{const k=e.target.closest('[data-tnk]');if(
   if(a=='tk'){document.querySelectorAll('#app [id^="rt_"]').forEach(el=>RT.h[el.id]=el.value);RT.tk=b;RT.act=null;msg='';return renderKeep()}
   if(a=='z')return rtZ(+b);if(a=='sv')return rtSave();if(a=='add')return rtAddT();
   if((a=='nz'||a=='nzx')&&RT.nz!=null){const n=RT.nz,w=RT.tn[n]=RT.tn[n]||{};document.querySelectorAll('#app [id^="rt_"]').forEach(el=>RT.h[el.id]=el.value);
-   if(a=='nz'){w.z=S[+b];RT.zl=w.z}else{w.g='';delete w.z}RT.nz=null;rbSync();const rest=rtNoZ();
+   if(a=='nz'){w.z=ZX(+b).z;RT.zl=w.z}else{w.g='';delete w.z}RT.nz=null;rbSync();const rest=rtNoZ();
    if(rest.length){RT.nz=rest[0];RT.act=rest[0];RT.tk=tnTk(rest[0]);renderKeep();return nztShow()}
    RT.act=n;if(RT.inc)RT.inc=RT.inc.filter(x=>x!==n);renderKeep();return toast(a=='nz'?`✔ ${tnNm(n)}: ${TNM[+b]}. Ya puedes guardar.`:`${tnNm(n)} vacía. Ya puedes guardar.`)}
   if(a=='cancel'){const l=RT.lot;RT=null;msg='';return go(l?'lote:'+l:'recepcion')}return}
@@ -3150,19 +3179,74 @@ document.addEventListener('click',e=>{const k=e.target.closest('[data-tnk]');if(
 
 /* ---------- En el lote: tinas, sacar de tinas y pasar a otra tina ---------- */
 let TNS=null;/* {lot, sac:{tina: 'kg'}} panel de «Sacar de tinas» abierto; TNM2 = {lot} panel de «Pasar a otra tina» */let TNP=null;
+/* v1.62.0 · Débiles: DBR = {lot, n} «Revisar» una tina de débil abierto; DBS = {lot} «Se debilitó» abierto */
+let DBR=null,DBS=null;
+const debOf=r=>[...tnNow(r).values()].filter(s=>s.z===DEB&&s.g>0).sort((a,b)=>tnCmp(a.n,b.n)),
+ debPn=(r,n)=>{const s=tnNow(r).get(n);return !!(s&&s.p)},
+ /* cuándo se revisó por última vez (o cuándo llegó) una tina de débil, y cuántos días lleva */
+ debLast=(r,n)=>{let d=null;(ST.TS||[]).forEach(x=>{if(x.lot!==r.lot||(x.n!==n&&x.a!==n))return;const t=tsDt(x.t);if(t&&(!d||t>d))d=t});if(!d&&r.rdate)d=new Date(r.rdate+'T'+(r.time||'12:00'));return d},
+ debDays=(r,n)=>{const d=debLast(r,n);return d?Math.max(0,Math.floor((Date.now()-d.getTime())/864e5)):0},
+ debNewIn=(t,occ)=>tnBase(t).find(n=>!occ.has(n))||tnOf(t).slice(TNT).find(n=>!occ.has(n)),
+ tsQue=x=>x.k==='d'?`Se debilitó: pasó a ${tnNm(x.a)}`:x.k==='r'?`Débil recuperada: a ${tnNm(x.a)} (${E(zNm(x.z))})`:x.k==='m'?'Débil muerta':x.k==='x'?'Débil: merma al volver a pesar':x.k==='v'?'Débil revisada: sigue débil':x.a?`Pasó a ${tnNm(x.a)}`:'Salió';
+function debCard(r,ed){const L=debOf(r),occ=tnOcc(),l=r.lot,op=DBR&&DBR.lot===l,os=DBS&&DBS.lot===l;
+ const rows=L.map(x=>{const p=debPn(r,x.n),d=debDays(r,x.n);return `<div class="dbt"><span><span class="dbmk" aria-hidden="true"><i></i>${p?'<i></i>':''}</span><b>${tnNm(x.n)}</b> · ${kg2(x.g)} kg · ${p?'débil de PROPESA':'débil del proveedor'}<br><small class="${d>=DBDAYS?'dbold':'mut'}">${d==0?'Revisada hoy':d==1?'Hace 1 día':'Hace '+d+' días'}${d>=DBDAYS?' · toca revisarla':''}</small></span>${ed?`<button type="button" class="btn s" data-dbr="open:${x.n}">Revisar</button>`:''}</div>`}).join('');
+ const lost0=debSum(l,['m','x'],0),lost1=debSum(l,['m','x'],1),rec=debSum(l,['r']);
+ if(!L.length&&!ed&&!rec&&!lost0&&!lost1)return '';
+ return `<div class="cd debcard" id="debcard"><h3 class="h4" style="margin:0 0 4px">Débiles</h3><p class="mut" style="margin:0 0 6px">${L.length?`${L.length} ${L.length==1?'tina':'tinas'} · ${kg2(L.reduce((a,x)=>a+x.g,0))} kg recuperándose. No se empacan hasta que se recuperan.`:'No hay tinas de débil.'}${rec?` Recuperadas: ${kg2(rec)} kg.`:''}${lost0?` Muerta o merma del proveedor (va a la mortalidad del lote): ${kg2(lost0)} kg.`:''}${lost1?` Muerta o merma de PROPESA (aparte): ${kg2(lost1)} kg.`:''}</p>
+ ${rows}${op?debRevForm(r,occ):''}${os?debSeForm(r,occ):''}
+ ${ed&&!os?`<div class="bar" style="margin:8px 0 0"><button type="button" class="btn s" data-dbs="open">Se debilitó…</button></div>`:''}</div>`}
+function debRevForm(r,occ){const x=tnNow(r).get(+DBR.n);if(!x||x.z!==DEB)return '';const t=tnTk(x.n),nw=debNewIn(t,occ),zs=rtZs().filter(i=>i!==DBI);
+ return `<div class="cd tnsac" id="dbrf"><h3 class="h4" style="margin:0 0 4px">Revisar ${tnNm(x.n)} · ${kg2(x.g)} kg</h3><p class="mut" style="margin:0 0 8px">Saca lo que revisaste y vuelve a pesar lo que se recuperó. Lo que no saques sigue débil en su tina. Lo que falte al volver a pesar se cuenta como merma.</p>
+ <div class="f"><label>Kg que sacas de la tina<input id="dbr_s" type="text" inputmode="decimal" autocomplete="off" value="${E(DBR.s||'')}" placeholder="Ej. ${kg2(x.g)} (todo)" style="width:130px"></label>
+ <label>Recuperada: kg (pesada otra vez)<input id="dbr_r" type="text" inputmode="decimal" autocomplete="off" value="${E(DBR.r||'')}" placeholder="Ej. 10" style="width:130px"></label>
+ <label>Talla de la recuperada<select id="dbr_z"><option value="">Elige la talla</option>${zs.map(i=>`<option value="${i}"${String(DBR.z)===String(i)?' selected':''}>${E(TNM[i])}</option>`).join('')}</select></label>
+ <label>Muerta: kg<input id="dbr_m" type="text" inputmode="decimal" autocomplete="off" value="${E(DBR.m||'')}" placeholder="Ej. 1.5" style="width:110px"></label></div>
+ <p class="mut" style="margin:6px 0 0">La recuperada va a ${nw?tnNm(nw)+' (tina nueva)':'una tina nueva de '+t} y ya se puede empacar. Si dejas vacío «Kg que sacas», se saca toda la tina.</p>
+ <div class="bar"><button class="btn" data-dbr="sv">Guardar revisión</button><button class="btn s" data-dbr="same">Sigue débil (sin cambios)</button><button class="btn q" data-dbr="close">Cancelar</button></div><p class="er">${MSGAT=='dbr'?E(msg):''}</p></div>`}
+function debSeForm(r,occ){const L=[...tnNow(r).values()].filter(s=>s.g>0&&s.z!==DEB).sort((a,b)=>tnCmp(a.n,b.n));
+ return `<div class="cd tnsac" id="dbsf"><h3 class="h4" style="margin:0 0 4px">Se debilitó (débil de PROPESA)</h3><p class="mut" style="margin:0 0 8px">Pasa los kg débiles a una tina de débil con <b>doble listón morado</b> en el mismo tanque. No se empacan hasta que se recuperan.</p>
+ <div class="f"><label>De la tina<select id="dbs_n"><option value="">Elige la tina</option>${L.map(s=>`<option value="${s.n}"${String(DBS.n)===String(s.n)?' selected':''}>${tnNm(s.n)} · ${kg2(s.g)} kg ${E(zNm(s.z))}</option>`).join('')}</select></label>
+ <label>Kg débiles<input id="dbs_g" type="text" inputmode="decimal" autocomplete="off" value="${E(DBS.g||'')}" placeholder="Ej. 5" style="width:110px"></label></div>
+ <div class="bar"><button class="btn" data-dbs="sv">Pasar a tina de débil</button><button class="btn q" data-dbs="close">Cancelar</button></div><p class="er">${MSGAT=='dbs'?E(msg):''}</p></div>`}
+document.addEventListener('input',e=>{const t=e.target;if(DBR&&t.id&&/^dbr_[srm]$/.test(t.id))DBR[t.id.slice(4)]=t.value;if(DBS&&t.id=='dbs_g')DBS.g=t.value});
+document.addEventListener('change',e=>{const t=e.target;if(DBR&&t.id=='dbr_z')DBR.z=t.value;if(DBS&&t.id=='dbs_n')DBS.n=t.value});
+document.addEventListener('click',e=>{const x=e.target.closest('[data-dbr],[data-dbs]');if(!x||V.v!=='lote')return;const l=V.id,r=R_(l);if(!r||!can('ent')||r.closed)return;
+ const kgIn=id=>{const v=String((document.getElementById(id)||{}).value||'').trim();if(v==='')return 0;const n=+v.replace(',','.');return isFinite(n)&&n>=0&&n<1e5?Math.round(n*1000):NaN};
+ if(x.dataset.dbs){const a=x.dataset.dbs;MSGAT='';msg='';
+  if(a=='open'){DBS={lot:l};DBR=null;FOLD['lot-tn:'+l]=true;return render()}if(a=='close'){DBS=null;return render()}
+  if(a=='sv'){MSGAT='dbs';const n=+((document.getElementById('dbs_n')||{}).value||0),src=tnNow(r).get(n),g=kgIn('dbs_g');
+   if(!src||!(src.g>0)||src.z===DEB)return fail('Elige la tina de donde salen los débiles.','dbs_n');if(!(g>0))return fail('Escribe los kg débiles.','dbs_g');if(g>src.g+5)return fail(`${tnNm(n)} solo tiene ${kg2(src.g)} kg.`,'dbs_g');
+   const dst=debNewIn(tnTk(n),tnOcc());if(!dst)return fail(`${tnTk(n)} ya no tiene tinas libres.`,'dbs_n');const q=Math.min(g,src.g);
+   tnFix(r);tsL().push({id:uidN(),t:now(),lot:l,n,g:q,a:dst,k:'d',z:DEB,p:1,by:me?me.name:''});post('DEBIL',l,src.z,-q/1000,undefined,undefined,'Se debilitó (débil de PROPESA, '+tnNm(dst)+')');
+   DBS=null;msg='';MSGAT='';save();toast(`✔ ${kg2(q)} kg pasaron a ${tnNm(dst)} (débil de PROPESA)`);return render()}return}
+ const[a,v]=x.dataset.dbr.split(':');MSGAT='';msg='';
+ if(a=='open'){DBR={lot:l,n:+v};DBS=null;FOLD['lot-tn:'+l]=true;render();const f=document.getElementById('dbrf');if(f)f.scrollIntoView({block:'center'});return}if(a=='close'){DBR=null;return render()}
+ if(!DBR||DBR.lot!==l)return;const n=+DBR.n,c=tnNow(r).get(n);if(!c||c.z!==DEB||!(c.g>0)){DBR=null;return render()}const p=debPn(r,n)?1:0,by=me?me.name:'';MSGAT='dbr';
+ if(a=='same'){tsL().push({id:uidN(),t:now(),lot:l,n,g:1,k:'v',...(p?{p:1}:{}),by});DBR=null;msg='';MSGAT='';save();toast(`✔ ${tnNm(n)} revisada: sigue débil`);return render()}
+ if(a!='sv')return;const out=kgIn('dbr_s'),rc=kgIn('dbr_r'),mu=kgIn('dbr_m'),zi=String((document.getElementById('dbr_z')||{}).value||'');
+ if(isNaN(out))return fail('Revisa los kg que sacas.','dbr_s');if(isNaN(rc))return fail('Revisa los kg recuperados.','dbr_r');if(isNaN(mu))return fail('Revisa los kg de muerta.','dbr_m');
+ const q=out||(rc+mu>0?c.g:0);if(!(q>0))return fail('Escribe los kg que sacas, lo recuperado o lo muerto.','dbr_s');if(q>c.g+5)return fail(`${tnNm(n)} solo tiene ${kg2(c.g)} kg.`,'dbr_s');
+ if(rc+mu>q)return fail(`Recuperada más muerta (${kg2(rc+mu)} kg) no puede pasar de lo que sacas (${kg2(q)} kg).`,'dbr_r');
+ const Z=zi!==''&&S[+zi]?S[+zi]:null;if(rc>0&&!Z)return fail('Elige la talla de la recuperada.','dbr_z');
+ const occ=tnOcc(),dst=rc>0?debNewIn(tnTk(n),occ):null;if(rc>0&&!dst)return fail(`${tnTk(n)} ya no tiene tinas libres para la recuperada.`,'dbr_s');
+ const t=now(),P=p?{p:1}:{},mer=Math.max(0,Math.min(q,c.g)-rc-mu);tnFix(r);
+ if(rc>0){tsL().push({id:uidN(),t,lot:l,n,g:rc,a:dst,k:'r',z:Z,...P,by});if(p)post('DEBIL',l,Z,rc/1000,undefined,undefined,'Débil de PROPESA recuperada ('+tnNm(dst)+')');else post('RECEPCION',l,Z,rc/1000,0,r.id,'Débil recuperada ('+tnNm(dst)+')')}
+ if(mu>0)tsL().push({id:uidN(),t,lot:l,n,g:mu,k:'m',...P,by});if(mer>0)tsL().push({id:uidN(),t,lot:l,n,g:mer,k:'x',...P,by});
+ DBR=null;msg='';MSGAT='';save();toast(`✔ ${tnNm(n)} revisada${rc?` · ${kg2(rc)} kg recuperados a ${tnNm(dst)}`:''}${mu?` · ${kg2(mu)} kg muerta`:''}${mer?` · ${kg2(mer)} kg de merma`:''}`);return render()});
 function tnCard(r){const l=r.lot,now=[...tnNow(r).values()].sort((a,b)=>tnCmp(a.n,b.n)),au=tnAuto(r),ed=can('ent')&&!r.closed,live=now.filter(s=>s.g>0),occ=tnOcc();
- const zn=z=>{const i=S.indexOf(z);return i>=0?szLb(i):E(z)},sum=`${live.length} ${live.length==1?'tina':'tinas'} con langosta · ${kg2(live.reduce((a,s)=>a+s.g,0))} kg`;
+ const zn=z=>{if(z===DEB)return '<span class="dbmk" aria-hidden="true"><i></i></span>Débil';const i=S.indexOf(z);return i>=0?szLb(i):E(z)},sum=`${live.length} ${live.length==1?'tina':'tinas'} con langosta · ${kg2(live.reduce((a,s)=>a+s.g,0))} kg`;
  const sac=TNS&&TNS.lot===l,mv=TNP&&TNP.lot===l,xs=(ST.TS||[]).filter(x=>x.lot===l).slice().reverse(),auN=Object.keys(au.n).map(Number).sort(tnCmp);
  /* v1.47.0: resumen por tanque y talla (unas cuantas filas); tina por tina y el historial van plegados (pedido del usuario: «too long, just a bunch of numbers») */
  const g={};live.forEach(s=>{const t=tnTk(s.n),k=t+'|'+s.z;if(!g[k])g[k]={t,z:s.z,c:0,g:0};g[k].c++;g[k].g+=s.g});
  const rs=Object.keys(g).map(k=>g[k]).sort((a,b)=>a.t<b.t?-1:a.t>b.t?1:S.indexOf(a.z)-S.indexOf(b.z));
  const body=`${au.t&&!sac?`<p class="tnauto">✔ Lo que ya salió del tanque (${kg2(au.t)} kg) se sacó solo de ${auN.length==1?'la tina':'las tinas'} ${auN.map(tnNm).join(', ')}.${ed?' <button type="button" class="lnk" data-tns="open">Corregir</button>':''}</p>`:''}
  ${ed?`<div class="bar" style="margin:0 0 8px">${sac?'':`<button class="btn s" data-tns="open">Sacar de tinas</button>`}${mv?'':`<button class="btn s" data-tnp="open">Pasar a otra tina</button>`}${pdfBar('rec',l,'Formato de recepción')}</div>`:`<div class="bar" style="margin:0 0 8px">${pdfBar('rec',l,'Formato de recepción')}</div>`}
- ${sac?tnSacForm(r,au.t?{t:au.t,n:au.n}:tnPend(l)):''}${mv?tnMvForm(r,occ):''}
+ ${sac?tnSacForm(r,au.t?{t:au.t,n:au.n}:tnPend(l)):''}${mv?tnMvForm(r,occ):''}${debCard(r,ed)}
  ${rs.length?`<div class="tbl"><table class="tnres"><thead><tr><th>Tanque · talla</th><th class="num">Tinas</th><th class="num">Kg hoy</th></tr></thead><tbody>${rs.map(x=>`<tr><td><b>${x.t}</b> · ${zn(x.z)}</td><td class="num">${x.c}</td><td class="num"><b>${kg2(x.g)}</b></td></tr>`).join('')}</tbody></table></div>`:'<p class="mut">Ya no hay langosta en tinas.</p>'}
  ${fold('lot-tnl:'+l,`<b>Tina por tina</b><span class="mut">${now.length} ${now.length==1?'tina':'tinas'}</span>`,()=>`<div class="tbl"><table class="tntab"><thead><tr><th>Tina</th><th>Tanque</th><th>Talla</th><th class="num">Kg recibidos</th><th class="num">Kg hoy</th></tr></thead><tbody>${now.map(s=>`<tr${s.g>0?'':' class="tn0"'}><td><b>${tnPos(s.n)}</b></td><td>${tnTk(s.n)}</td><td>${zn(s.z)}</td><td class="num">${s.g0?kg2(s.g0):'—'}</td><td class="num">${s.g>0?`<b>${kg2(s.g)}</b>`:'Vacía'}</td></tr>`).join('')}</tbody></table></div>`,false)}
- ${xs.length?fold('lot-tnh:'+l,`<b>Salidas y pases de tina</b><span class="mut">${xs.length}</span>`,()=>`<div class="tbl"><table><thead><tr><th>Fecha</th><th>Tina</th><th class="num">Kg</th><th>Qué pasó</th><th ><span class="srt">Acciones</span></th></tr></thead><tbody>${xs.slice(0,30).map(x=>`<tr><td>${E(x.t)}</td><td>${tnNm(x.n)}</td><td class="num">${kg2(x.g)}</td><td>${x.a?`Pasó a ${tnNm(x.a)}`:'Salió'}${x.nt?` · ${E(x.nt)}`:''}${x.by?`<br><small class="mut">${E(x.by)}</small>`:''}</td><td>${me&&me.role=='admin'?`<button class="lnk" data-tsx="${x.id}">Deshacer</button>`:''}</td></tr>`).join('')}</tbody></table></div>`,false):''}`;
- return fold('lot-tn:'+r.lot,`<b>Tinas</b><span class="mut">${sum}</span>`,body,sac||mv)}
+ ${xs.length?fold('lot-tnh:'+l,`<b>Salidas y pases de tina</b><span class="mut">${xs.length}</span>`,()=>`<div class="tbl"><table><thead><tr><th>Fecha</th><th>Tina</th><th class="num">Kg</th><th>Qué pasó</th><th ><span class="srt">Acciones</span></th></tr></thead><tbody>${xs.slice(0,30).map(x=>`<tr><td>${E(x.t)}</td><td>${tnNm(x.n)}</td><td class="num">${kg2(x.g)}</td><td>${tsQue(x)}${x.nt?` · ${E(x.nt)}`:''}${x.by?`<br><small class="mut">${E(x.by)}</small>`:''}</td><td>${me&&me.role=='admin'?`<button class="lnk" data-tsx="${x.id}">Deshacer</button>`:''}</td></tr>`).join('')}</tbody></table></div>`,false):''}`;
+ const dL=debOf(r),dOld=dL.some(x=>debDays(r,x.n)>=DBDAYS);/* v1.62.0: con débiles por revisar, el plegable se abre y lo dice */
+ return fold('lot-tn:'+r.lot,`<b>Tinas</b><span class="mut">${sum}${dL.length?` · <span class="${dOld?'dbold':''}">${dL.length} de débil${dOld?' por revisar':''}</span>`:''}</span>`,body,sac||mv||(DBR&&DBR.lot===l)||(DBS&&DBS.lot===l)||dOld)}
 function tnSacForm(r,p){const now=[...tnRaw(r).values()].filter(s=>s.g>0).sort((a,b)=>tnCmp(a.n,b.n));if(!now.length)return `<div class="cd tnsac"><p class="mut">Este lote ya no tiene langosta en tinas.</p><button class="btn s" data-tns="close">Cerrar</button></div>`;
  if(!TNS.sac){TNS.sac={};if(p.n){for(const n in p.n)TNS.sac[n]=kg2(p.n[n])}else for(const z in p.z){const s=tnSug(r,z,p.z[z]);for(const n in s)TNS.sac[n]=kg2(s[n])}}
  return `<div class="cd tnsac" id="tnsac"><h3 class="h4" style="margin:0 0 4px">Sacar de tinas</h3><p class="mut" style="margin:0 0 8px">${Object.keys(TNS.sac).length?'La app sugiere estas tinas (primero las que tienen menos). Corrige los kg de las que de verdad sacaste.':'Escribe cuántos kg sacaste de cada tina.'} «Todo» vacía la tina.</p>
@@ -3206,7 +3290,8 @@ document.addEventListener('click',e=>{const x=e.target.closest('[data-tns],[data
 function prClean(v){if(!v||typeof v!='object')return null;const n=x=>x===''||x==null||!isFinite(+x)||+x<0||+x>10000?null:Math.round(+x*10000)/10000,u=n(v.u),d=n(v.d),f=v.f==='F'||v.f==='S'?v.f:'',nt=String(v.nt==null?'':v.nt).replace(/[\u0000<>"'`&\\]/g,'').trim().slice(0,120);
  if(u==null&&d==null&&!f&&!nt)return null;return{...(u!=null?{u}:{}),...(d!=null?{d}:{}),...(f?{f}:{}),...(nt?{nt}:{})}}
 const despKg=l=>S.includes('desp')?rcv(l,'desp')/1000:0,/* kg de despatada (se pesa aparte en la recepción) */
- prKg=l=>(rcv(l)-(S.includes('desp')?rcv(l,'desp'):0))/1000,
+ /* v1.62.0 (usuario: la débil «sí cuenta» en lo que se le paga): se paga la débil como se pesó en la recepción; la recuperada (ya en rcv) no se cuenta dos veces */
+ prKg=l=>(rcv(l)-(S.includes('desp')?rcv(l,'desp'):0)+debRec(R_(l))-debSum(l,['r'],0))/1000,
  prUSD=l=>{const r=R_(l),q=r&&r.pr;if(!q)return null;const a=q.u!=null?prKg(l)*q.u:0,b=q.d!=null?despKg(l)*q.d:0;return q.u==null&&q.d==null?null:Math.round((a+b)*100)/100},
  usd=v=>v==null?'—':'$'+v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}),PRF={F:'Facturado',S:'Sin factura'};
 const SB_KEY='propesa-sb',OUT_KEY='propesa-out',OUTB_KEY='propesa-outb',SINCE_KEY='propesa-c1-since';
@@ -3444,7 +3529,12 @@ const stage=l=>R_(l).closed?2:filled(l)?1:0;
    recibida; % sobre todo lo recibido. */
 const despRec=l=>S.includes('desp')?(RX?(((rxMov().get(l)||{}).rs||{}).desp||0):ST.L.filter(x=>x.lot===l&&x.type==='RECEPCION'&&x.size==='desp'&&!x.rev).reduce((a,x)=>a+x.m,0)):0,
  espK=l=>bal(l)-(S.includes('desp')?Math.max(0,bal(l,'desp')):0);
-function calc(l){const r=R_(l);if(r.ne||r.final==null)return null;const rec=RX?((rxMov().get(l)||{}).rec||0):(rv=>ST.L.filter(x=>x.lot===l&&x.type=='RECEPCION'&&!rv.has(x.id)).reduce((a,x)=>a+x.m,0))(rvd()),ex=espK(l),dead=ex-Math.round(r.final*1000),desp=Math.max(0,despRec(l)),mer=dead+desp;return{rec,ex,dead,p:pct(dead,rec),desp,mer,pm:pct(mer,rec)}}
+function calc(l){const r=R_(l);if(r.ne||r.final==null)return null;
+ /* v1.62.0: la débil del proveedor cuenta como recibida (sin la recuperada, que ya entró como RECEPCION de su talla); la débil que sigue en
+    tinas (del proveedor y de PROPESA) está viva en el tanque; la débil del proveedor muerta o que faltó al volver a pesar es mortalidad del lote.
+    La de PROPESA muerta va aparte (debP). */
+ const dRec=debRec(r)-debSum(l,['r'],0),dLeft=debLeft(r,0)+debLeft(r,1),dLost=debSum(l,['m','x'],0);
+ const rec=dRec+(RX?((rxMov().get(l)||{}).rec||0):(rv=>ST.L.filter(x=>x.lot===l&&x.type=='RECEPCION'&&!rv.has(x.id)).reduce((a,x)=>a+x.m,0))(rvd())),ex=espK(l)+dLeft,dead=ex-Math.round(r.final*1000)+dLost,desp=Math.max(0,despRec(l)),mer=dead+desp;return{rec,ex,dead,p:pct(dead,rec),desp,mer,pm:pct(mer,rec)}}
 const guide=(n,t,x,b,g,act)=>{if(/^Siguiente/.test(b||''))b='';/* v1.33.0: sin pasos numerados ni «Siguiente: …» (la app no obliga un orden).
    v1.34.0 (distill): encabezado corto — título, una línea y las acciones a la derecha; sin recuadro azul ni etiqueta «Formato/Guía». */
  const a=(act||'')+(b?`<button class="btn" data-go="${g}">${b} →</button>`:'');return `<div class="pgh"><div class="pght"><h1>${t}</h1>${x?`<p>${x}</p>`:''}</div>${a?`<div class="pgha">${a}</div>`:''}</div>`};
@@ -4189,16 +4279,17 @@ async function pdfEntrada(){const R=PdfRep({title:'Registro de recepción',sub:'
    una barra (tinas, kg y agua); un tanque sin tinas es una línea delgada. Cabe en una hoja. */
 async function pdfRecepcion(l){const r=R_(l);if(!r)throw new Error('lote');const R=PdfRep({title:'Formato de recepción',sub:'Formato 02 · Control de pesos y tallas · '+l,land:true,logo:await pdfLogo()}),tn=r.tn||[],
  by={};tn.forEach(x=>by[x[0]]=x);
- const dp=Math.max(0,rcv(l,'desp')),viva=tn.reduce((a,x)=>a+x[2],0),k2=v=>n2(+v||0);
+ const dp=Math.max(0,rcv(l,'desp')),dbt=debRec(r),viva=tn.reduce((a,x)=>a+x[2],0)-dbt,k2=v=>n2(+v||0);/* v1.62.0: la débil va en su tina pero no es «viva» */
  R.kv([['Fecha',r.date||fd(r.rdate)],['Hora inicial / final',(r.time||'—')+' / '+(r.hf||'—')],['Propietario del producto (maquila)',mqName(MQ)],['Proveedor',r.origin||'—'],['Especie',esOf(r).n],['Lote',r.lot],
   ['Temperatura de los tanques',r.tts?TK.filter(t=>r.tts[t]!=null).map(t=>`${t}: ${r.tts[t]} °F`).join(' · '):'—'],['Temperatura del producto',r.tpn!=null||r.tpx!=null?`Mínima ${r.tpn!=null?r.tpn:'—'} °F · Máxima ${r.tpx!=null?r.tpx:'—'} °F`:'—'],
-  ['Totales (kg)',`Viva ${kgs(viva)}${S.includes('desp')?` · Despatada ${kgs(dp)}`:''} · Débil ${k2(r.db)} · Rechazo ${k2(r.rz)} · Muerta ${k2(r.mu)}`],['Kilos recibidos',`${kgs(viva+dp)} kg en ${tn.length} ${tn.length==1?'tina':'tinas'}`]],3);
+  ['Totales (kg)',`Viva ${kgs(viva)}${S.includes('desp')?` · Despatada ${kgs(dp)}`:''} · Débil ${k2((+r.db||0)+debRec(r)/1000)}${debRec(r)?' (en tinas '+kgs(debRec(r))+')':''} · Rechazo ${k2(r.rz)} · Muerta ${k2(r.mu)}`],['Kilos recibidos',`${kgs(viva+dbt+dp)} kg en ${tn.length} ${tn.length==1?'tina':'tinas'}`]],3);
  const zs=S.map((z,i)=>i).filter(i=>S[i]!=='desp'&&tn.some(x=>x[1]===S[i]));
- if(zs.length){R.table([{h:'Por talla',w:.8},...zs.map(i=>({zc:SZC[i]?SZC[i][1]:'#ffffff',h:szNR(i),w:1,al:'r'})),{h:'Total en tinas',w:1,al:'r'}],[[{t:'Tinas · kg',b:1},...zs.map(i=>{const q=tn.filter(x=>x[1]===S[i]);return `${q.length} ${q.length==1?'tina':'tinas'} · ${kgs(q.reduce((a,x)=>a+x[2],0))} kg`}),{t:`${tn.length} ${tn.length==1?'tina':'tinas'} · ${kgs(viva)} kg`,b:1}]],{fs:8,pd:3})}
+ if(tn.some(x=>x[1]===DEB))zs.push(DBI);/* v1.62.0: la débil en tinas, en su columna morada */
+ if(zs.length){R.table([{h:'Por talla',w:.8},...zs.map(i=>({zc:ZX(i).c,h:i===DBI?'Débil':szNR(i),w:1,al:'r'})),{h:'Total en tinas',w:1,al:'r'}],[[{t:'Tinas · kg',b:1},...zs.map(i=>{const q=tn.filter(x=>x[1]===ZX(i).z);return `${q.length} ${q.length==1?'tina':'tinas'} · ${kgs(q.reduce((a,x)=>a+x[2],0))} kg`}),{t:`${tn.length} ${tn.length==1?'tina':'tinas'} · ${kgs(viva+dbt)} kg`,b:1}]],{fs:8,pd:3})}
  R.h2('Tinas');
  {/* v1.46.1: tabla vertical 6×30 igual que el Formato 02 original (v1.60.0: el número es el lugar de la tina en su tanque; si un tanque usó extras, hasta 47 renglones) */
   const NR=Math.max(TNT,...tn.map(x=>tnPos(x[0]))),pc=TK.flatMap(t=>{const ns=tnOf(t).filter(n=>by[n]),g=ns.reduce((a,n)=>a+by[n][2],0);return [{h:`${t} · ${ns.length} tinas · ${kgs(g)} kg${r.tts&&r.tts[t]!=null?' · '+r.tts[t]+'°F':''}`,w:.35,al:'c'},{h:'kg',w:.9,al:'r'}]});
-  const rows=Array.from({length:NR},(_,row)=>TK.flatMap(t=>{const n=tnAt(t,row+1),q=by[n],zi=q?S.indexOf(q[1]):-1,bg=zi>=0&&SZC[zi]?SZC[zi][1]:null,fg=bg?fgOn(bg):null;return [{t:String(row+1),...(bg?{bg,c:fg}:{})},{t:q?kgs(q[2]):'—',al:'r',...(bg?{bg,c:fg}:{})}]}));
+  const rows=Array.from({length:NR},(_,row)=>TK.flatMap(t=>{const n=tnAt(t,row+1),q=by[n],zi=q?(q[1]===DEB?DBI:S.indexOf(q[1])):-1,bg=zi>=0?ZX(zi).c:null,fg=bg?fgOn(bg):null;return [{t:String(row+1),...(bg?{bg,c:fg}:{})},{t:q?kgs(q[2]):'—',al:'r',...(bg?{bg,c:fg}:{})}]}));
   const foot=TK.flatMap(t=>{const g=tnOf(t).filter(n=>by[n]).reduce((a,n)=>a+by[n][2],0);return [{t:'Total',b:1},{t:kgs(g),b:1}]});
   R.table(pc,rows,{fs:7,pd:2,foot})}
  R.notes('lote:'+l,'Observaciones');return{u8:R.build(),name:pdfName('Recepcion',l),title:'Formato de recepción '+l}}
@@ -4226,21 +4317,25 @@ function pdfHie(R,it){if(!it.length)return;R.p('Detalle por hielera',{b:1,sz:9.5
   const rows=Array.from({length:Math.min(10,part.length)},(_,r)=>{const o=[];for(let c=0;c<PC;c++){const x=part[c*10+r];if(!x){o.push('','','');continue}const q=RC[x.b.k];o.push({t:s0+c*10+r+1,b:1},x.b.c,{t:rcN(x.b.k),it:(i=>i<0?'':szRr(i))(TKEY.indexOf(x.b.k)),...(q?{bg:pdfTint(q[1],.18),c:INK}:{})})}return o});
   R.table(cols,rows,{fs:8,pd:2,grid:1})}
  R.p(`Total: ${it.length} hieleras · ${it.reduce((a,x)=>a+x.b.c,0)} piezas vivas.`,{b:1,sz:9,gap:4})}
-function pdfTin(R,lots){const L=[...new Set(lots)].map(l=>R_(l)).filter(r=>r&&r.tn&&r.tn.length);if(!L.length)return;R.h2('Tinas de origen');
- L.forEach(r=>{const tn=r.tn.slice().sort((a,b)=>tnCmp(a[0],b[0]));R.p(`Lote ${r.lot} · ${tn.length} ${tn.length==1?'tina':'tinas'} · ${kgs(tn.reduce((a,x)=>a+x[2],0))} kg recibidos${r.rdate?' el '+fd(r.rdate):''}`,{b:1,sz:9,gap:3});
-  const PC=4;for(let s0=0;s0<tn.length;s0+=PC*10){const part=tn.slice(s0,s0+PC*10),nc=Math.ceil(part.length/10),cols=[];
-   for(let c=0;c<PC;c++)cols.push({h:c<nc?'Tina':'',w:.6,al:'r'},{h:c<nc?'Talla':'',w:.85},{h:c<nc?'Kg':'',w:.6,al:'r'});
-   const rows=Array.from({length:Math.min(10,part.length)},(_,k)=>{const o=[];for(let c=0;c<PC;c++){const x=part[c*10+k];if(!x){o.push('','','');continue}const zi=S.indexOf(x[1]),bg=zi>=0&&SZC[zi]?SZC[zi][1]:null;o.push({t:tnNm(x[0]),b:1},{t:zi>=0?TNM[zi]:String(x[1]),it:zi>=0?szRr(zi):'',...(bg?{bg:pdfTint(bg,.18),c:INK}:{})},kgs(x[2]))}return o});
+/* v1.61.0: cmp=1 en el packing list (1 hoja): 6 grupos a lo ancho y las tinas repartidas en menos renglones; «T1·3» en vez de «T1 · tina 3». */
+function pdfTin(R,lots,cmp){const L=[...new Set(lots)].map(l=>R_(l)).filter(r=>r&&r.tn&&r.tn.length);if(!L.length)return;const one=cmp&&L.length==1;
+ if(one){const r=L[0];R.h2(`Tinas de origen · lote ${r.lot} · ${r.tn.length} ${r.tn.length==1?'tina':'tinas'} · ${kgs(r.tn.reduce((a,x)=>a+x[2],0))} kg`)}else R.h2('Tinas de origen');
+ L.forEach(r=>{const tn=r.tn.slice().sort((a,b)=>tnCmp(a[0],b[0]));if(!one)R.p(`Lote ${r.lot} · ${tn.length} ${tn.length==1?'tina':'tinas'} · ${kgs(tn.reduce((a,x)=>a+x[2],0))} kg recibidos${r.rdate?' el '+fd(r.rdate):''}`,{b:1,sz:9,gap:3});
+  const PC=cmp?6:4,RW=cmp?10:10;for(let s0=0;s0<tn.length;s0+=PC*RW){const part=tn.slice(s0,s0+PC*RW),NR=cmp?Math.ceil(part.length/PC):Math.min(10,part.length),nc=Math.ceil(part.length/NR),cols=[];
+   for(let c=0;c<PC;c++)cols.push({h:c<nc?'Tina':'',w:cmp?.5:.6,al:'r'},{h:c<nc?'Talla':'',w:cmp?.75:.85},{h:c<nc?'Kg':'',w:cmp?.5:.6,al:'r'});
+   const rows=Array.from({length:NR},(_,k)=>{const o=[];for(let c=0;c<PC;c++){const x=part[c*NR+k];if(!x){o.push('','','');continue}const zi=S.indexOf(x[1]),bg=zi>=0&&SZC[zi]?SZC[zi][1]:null;o.push({t:cmp?tnNm(x[0]).replace(' · tina ','·'):tnNm(x[0]),b:1},{t:zi>=0?TNM[zi]:String(x[1]),it:zi>=0&&!cmp?szRr(zi):'',...(bg?{bg:pdfTint(bg,.18),c:INK}:{})},kgs(x[2]))}return o});
    R.table(cols,rows,{fs:8,pd:2,grid:1})}})}
 async function pdfEmpaque(id){const os=(id?ST.OR.filter(o=>o.id==id):ST.OR.slice().sort((a,b)=>a.etd<b.etd?1:-1)),R=PdfRep({title:'Packing list',sub:id&&os[0]?'Empaque '+fd(os[0].etd):'Paso 3 · Empaque',logo:await pdfLogo()});
  const T_=os.reduce((a,o)=>a+ordTot(o),0),A=os.reduce((a,o)=>a+ordAsg(o),0),bx=os.flatMap(o=>ordBoxes(o)),pz=bx.reduce((a,x)=>a+x.b.c,0);
  {const cs=byCat(bx.map(x=>x.b)),hs={};bx.forEach(x=>{hs[x.b.k]=(hs[x.b.k]||0)+1});R.tallasN([['Hieleras empacadas',`${A} de ${T_}`,A<T_?RED:GRN],['Langostas vivas',pz],['Peso bruto',os.reduce((a,o)=>a+ordG(o),0).toFixed(1)+' kg']],i=>{const k=TKEY[i],h=hs[k]||0;return[cs[k]||0,`${h} ${h==1?'hielera':'hieleras'}`]})};
  if(!os.length)R.p('Sin órdenes.',{c:MUT});
- os.forEach(o=>{const t=ordTot(o),a=ordAsg(o),bs=ordBoxes(o);if(id&&o.lines.length)f6Pdf(R,o);R.h2(`Empaque ${fd(o.etd)} · ${a} de ${t} hieleras`);
+ os.forEach(o=>{const t=ordTot(o),a=ordAsg(o),bs=ordBoxes(o),one=!!id&&o.lines.length==1;if(id&&o.lines.length)f6Pdf(R,o,1);
+  /* v1.61.0: con un solo consignatario, la tabla del empaque repetía lo de arriba (tallas, peso, hieleras): se quita para que quepa en 1 hoja */
+  if(!one)R.h2(`Empaque ${fd(o.etd)} · ${a} de ${t} hieleras`);
   const pend=o.lines.filter(l=>ordPk(o,l).length<l.boxes);if(pend.length)R.alert('PENDIENTE: faltan hieleras por empacar',pend.map(l=>`${lnName(l)} (${l.city}): van ${ordPk(o,l).length} de ${l.boxes}`));
-  R.table([{h:'Consignatario',w:1.6},{h:'Destino',w:2},{h:'Pedidas',w:.9,al:'r'},{h:'Empacadas',w:1.15,al:'r'},{h:'Piezas vivas',w:1,al:'r'},{h:'Peso bruto (kg)',w:1.15,al:'r'},...Object.keys(RC).map(k=>({zc:RC[k][1],h:rcNR(k),w:.8,al:'r'}))],
+  if(!one)R.table([{h:'Consignatario',w:1.6},{h:'Destino',w:2},{h:'Pedidas',w:.9,al:'r'},{h:'Empacadas',w:1.15,al:'r'},{h:'Piezas vivas',w:1,al:'r'},{h:'Peso bruto (kg)',w:1.15,al:'r'},...Object.keys(RC).map(k=>({zc:RC[k][1],h:rcNR(k),w:.8,al:'r'}))],
    o.lines.map(l=>{const as=ordAssigned(o,l),c=byCat(as.map(x=>x.b));return[{t:lnName(l),b:1},`${l.city} · ${CONS[l.cons].k}`,l.boxes,{t:as.length,c:as.length>=l.boxes?GRN:RED,b:1},as.reduce((a,x)=>a+x.b.c,0),{t:lnG(l).toFixed(1),b:1},...Object.keys(RC).map(k=>c[k])]}),{fs:8.5,...(o.lines.length>1?{foot:['Total','','','','',ordG(o).toFixed(1),...Object.keys(RC).map(()=>'')]}:{})});
-  pdfHie(R,bs.map(x=>({l:x.l,b:x.b,cn:lnName(x.l2)+' ('+x.l2.city+')'})));if(id)pdfTin(R,bs.map(x=>x.l));
+  pdfHie(R,bs.map(x=>({l:x.l,b:x.b,cn:lnName(x.l2)+' ('+x.l2.city+')'})));if(id)pdfTin(R,bs.map(x=>x.l),1);
   o.lines.forEach(l=>R.notes('emp:'+lkey(o,l),`Notas · ${lnName(l)}`))});
  return{u8:R.build(),name:pdfName('Empaque',id&&os[0]?os[0].etd:''),title:'Packing list'}}
 async function pdfEmbarque(i){const p=ST.P[i];if(!p)throw new Error('ese embarque ya no existe');const R=PdfRep({title:'Informe de embarque',sub:p.n,logo:await pdfLogo()}),bs=boxesOf(i),sn=sent(i),g=gross(p),by=byCat(bs.map(x=>x.b)),lk=shipLinks(i),is=shipIssues(i).map(x=>x.t);
@@ -4312,18 +4407,19 @@ async function pdfMail(d,k,arg){return mlOpen(k||'',arg,d)}
    - Cuándo: 'btn' solo con «Enviar por correo» · 'rev' se abre el borrador al terminar el paso · 'auto' se manda solo.
    - Se guarda compartido (todas las maquilas y equipos): ST.NC contactos, ST.NG grupos, ST.NE {paso: ajustes} → registros NC/ NG/ NE/. */
 const MLEV=[
- {k:'rec',n:'Recepción terminada',pdf:'Formato 02 · control de pesos y tallas',md:['off','btn','rev','auto'],when:'al guardar una recepción nueva',v:['lote','proveedor','kg']},
+ {k:'rec',n:'Recepción terminada',pdf:'Formato 02 · control de pesos y tallas',md:['off','btn','rev','auto'],when:'cuando la recepción queda terminada (tinas, hora final y temperaturas)',v:['lote','proveedor','kg','tinas','horario']},
  {k:'ord',n:'Orden de empaque',pdf:'Orden de empaque',md:['off','btn'],v:['orden','hieleras'],note:'La orden se arma por partes, así que se manda cuando tocas «Enviar por correo» en la orden.'},
- {k:'emp',n:'Empaque terminado',pdf:'Formato 06 · packing list',md:['off','btn','rev','auto'],when:'al empacar la última hielera de la orden',v:['orden','hieleras']},
+ {k:'emp',n:'Empaque terminado',pdf:'Formato 06 · packing list',md:['off','btn','rev','auto'],when:'cuando están todas las hieleras y la hoja de empaque completa',v:['orden','hieleras','piezas','peso','consignatario','placas','chofer']},
  {k:'emb',n:'Embarque cerrado (sube al camión)',pdf:'Informe de embarque',md:['off','btn','rev','auto'],when:'al cerrar el embarque',v:['embarque','hieleras','kg','detalle']},
  {k:'temp',n:'Temperatura de tanques',pdf:'Monitoreo de temperatura',md:['off','btn'],v:['tanque'],note:'No se manda solo: tocas «Enviar por correo» en Temperatura y eliges a quién.'},
  {k:'otro',n:'Otros PDF',pdf:'Historial, reportes y mortalidad',md:['off','btn'],v:[],note:'Se manda cuando tocas «Enviar por correo» en esa pantalla.'}],
  MLMD={off:'Apagado',btn:'Solo con el botón',rev:'Abrir el borrador para revisar',auto:'Enviar solo'},
  MLV0=['documento','fecha','maquila','quien'],
- MLSIG='\n\nEnviado por {quien} el {fecha} desde PROPESA — Procesos y Operaciones.',
- MLTX={rec:['[PROPESA] Recepción {lote} · {proveedor} · {kg} kg','Hola:\n\nSe adjunta el Formato 02 (control de pesos y tallas) de la recepción del lote {lote}.\n\nProveedor: {proveedor}\nKilos recibidos: {kg} kg\nMaquila: {maquila}'],
+ /* v1.61.0 (usuario): «Enviado por Admin el 29 de Noviembre, 7:37 p.m. desde PROPESA-APP.» */
+ MLSIG='\n\nEnviado por {quien} el {fecha} desde PROPESA-APP.',MLSIG0=/\n*Enviado por \{quien\} el \{fecha\} desde PROPESA — Procesos y Operaciones\./g,
+ MLTX={rec:['[PROPESA] Recepción {lote} · {proveedor} · {kg} kg','Hola:\n\nSe terminó la recepción del lote {lote}. Se adjunta el Formato 02 (control de pesos y tallas).\n\nLote: {lote}\nProveedor: {proveedor}\nKilos recibidos: {kg} kg\nTinas: {tinas}\nHorario: {horario}\nMaquila: {maquila}'],
   ord:['[PROPESA] Orden de empaque {orden}','Hola:\n\nSe adjunta la orden de empaque {orden} ({hieleras} hieleras).\n\nMaquila: {maquila}'],
-  emp:['[PROPESA] Packing list · empaque {orden}','Hola:\n\nSe terminó el empaque {orden}: {hieleras} hieleras.\nSe adjunta el packing list (Formato 06).\n\nMaquila: {maquila}'],
+  emp:['[PROPESA] Packing list · empaque {orden}','Hola:\n\nSe terminó el empaque {orden} y la hoja de empaque está completa. Se adjunta el packing list (Formato 06).\n\nHieleras: {hieleras}\nPiezas: {piezas}\nPeso bruto: {peso} kg\nConsignatario: {consignatario}\nPlacas: {placas}\nChofer: {chofer}\nMaquila: {maquila}'],
   emb:['[PROPESA] Embarque cerrado · {embarque}','Hola:\n\nSe cerró el embarque {embarque} y sube al camión.\nHieleras: {hieleras}\nPeso bruto: {kg} kg\nSe adjunta el informe de embarque.\n\n{detalle}'],
   temp:['[PROPESA] Monitoreo de temperatura · {tanque}','Hola:\n\nSe adjunta el monitoreo de temperatura ({tanque}).'],
   otro:['[PROPESA] {documento}','Hola:\n\nSe adjunta el PDF: {documento}.']};
@@ -4362,7 +4458,7 @@ const mlNC=()=>ST&&Array.isArray(ST.NC)?ST.NC:[],mlNG=()=>ST&&Array.isArray(ST.N
 /* Ajustes de un paso: lo guardado o, si no hay, lo de siempre (a los usuarios con «Recibe el informe»). */
 function mlDef(ev){const T=MLTX[ev]||MLTX.otro;return{m:['rec','emp','emb'].indexOf(ev)>=0?'rev':'btn',to:mlU().filter(u=>u.notify).map(u=>'u:'+u.id),cc:[],s:T[0],b:T[1]+MLSIG,p:(MLPD[ev]||[]).slice()}}
 function mlCfg(ev){const d=mlDef(ev),c=ST&&ST.NE&&ST.NE[ev];if(!c)return d;const D=mlEv(ev);
- return{m:D.md.indexOf(c.m)>=0?c.m:'btn',to:(c.to||[]).slice(),cc:(c.cc||[]).slice(),s:c.s||d.s,b:c.b||d.b,p:Array.isArray(c.p)&&c.p.length?c.p.slice():d.p}}
+ return{m:D.md.indexOf(c.m)>=0?c.m:'btn',to:(c.to||[]).slice(),cc:(c.cc||[]).slice(),s:c.s||d.s,b:c.b?c.b.replace(MLSIG0,MLSIG):d.b,p:Array.isArray(c.p)&&c.p.length?c.p.slice():d.p}}
 /* v1.50.0 · Archivo en Gmail: lo guardado o, si no hay, conectandoensenada@gmail.com prendido. */
 function mlArch(){const a=ST&&ST.NE&&ST.NE.arch;return a?{e:a.e||'',on:a.on!==false}:{e:MLARCH0,on:true}}
 const mlArchTo=()=>{const a=mlArch();return a.on&&a.e?a.e:''};
@@ -4385,9 +4481,13 @@ function mlResolve(T,mq){const list=[],seen={},skip=[],add=(e,n)=>{e=mlMail(e);i
  (T||[]).forEach(t=>one(t,0));return{list,skip}}
 function mlSumm(T){if(!T||!T.length)return '<span class="mut">Nadie</span>';const L=T.map(mlLabel);return E(L.slice(0,4).join(', ')+(L.length>4?` y ${L.length-4} más`:''))}
 /* Datos que se llenan solos en el asunto y el mensaje. */
-function mlCtx(D){const x={documento:D.d?D.d.title:'',fecha:now(),maquila:mqName(MQ),quien:me?me.name:''},k=D.k||'',a=D.arg;
- try{if(k=='rec'){const r=R_(a);if(r){x.lote=a;x.proveedor=r.origin||'';x.kg=kg2((r.tn||[]).reduce((s,t)=>s+(+t[2]||0),0))}}
-  else if(k=='ord'||k=='emp'){const o=ST.OR.find(o=>String(o.id)===String(a));if(o){x.orden='del '+fd(o.etd);x.hieleras=k=='emp'?ordAsg(o):ordTot(o)}}
+/* v1.61.0: «29 de Noviembre, 7:37 p.m.» (como lo pidió el usuario) */
+const MLMES=['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'],
+ mlFecha=d=>{d=d||new Date();const H=d.getHours();return `${d.getDate()} de ${MLMES[d.getMonth()]}, ${H%12||12}:${String(d.getMinutes()).padStart(2,'0')} ${H<12?'a.m.':'p.m.'}`};
+function mlCtx(D){const x={documento:D.d?D.d.title:'',fecha:mlFecha(),maquila:mqName(MQ),quien:me?me.name:''},k=D.k||'',a=D.arg;
+ try{if(k=='rec'){const r=R_(a);if(r){x.lote=a;x.proveedor=r.origin||'';x.kg=kg2((r.tn||[]).reduce((s,t)=>s+(+t[2]||0),0));x.tinas=(r.tn||[]).length;x.horario=h12(r.time)+(r.hf?' a '+h12(r.hf):'')}}
+  else if(k=='ord'||k=='emp'){const o=ST.OR.find(o=>String(o.id)===String(a));if(o){const v=f6(o);x.orden='del '+fd(o.etd);x.hieleras=k=='emp'?ordAsg(o)+' de '+ordTot(o):ordTot(o);
+   x.piezas=ordBoxes(o).filter(y=>!isGx(y.b)).reduce((s,y)=>s+(+y.b.c||0),0);x.peso=ordG(o).toFixed(1);x.consignatario=[...new Set(o.lines.map(l=>(CONS[l.cons]?CONS[l.cons].n:'')+' · '+l.city))].join(', ');x.placas=v.pl||'';x.chofer=v.ch||''}}
   else if(/^emb[ung]?$/.test(k)){const i=k=='embu'?pIx(a):k=='embn'?ST.P.findIndex(p=>p.n===a):+a,p=ST.P[i];
    if(p){x.embarque=p.n;x.hieleras=p.h;x.kg=gross(p).toFixed(1);const inf=ST.O.find(o=>o.pu&&o.pu===p.u);x.detalle=(D.x&&D.x.detalle)||(inf?inf.body:'')}}
   else if(k=='temp')x.tanque=TK.indexOf(a)>=0?'Tanque '+String(a).replace(/^T/,''):'todos los tanques'}catch(e){}
@@ -4461,12 +4561,51 @@ function mlCands(X){const c=[],add=(pk,k,arg,n)=>{arg=arg==null?'':String(arg);i
  else if(X.ev=='emb'){const p=ST.P[pIx(X.id)];if(p){add('emb','embu',p.u,'Informe de embarque '+p.n);const os=mlPO(p.u);os.forEach(o=>add('emp','emp',o.id,'Packing list '+mlON(o)));os.forEach(o=>add('ord','ord',o.id,'Orden de empaque '+mlON(o)));add('embs','embs',p.tk||'','PDF del camión')}}
  else if(X.ev=='temp')add('temp','temp',X.id,'Monitoreo de temperatura'+(X.id?' · '+X.id:''));
  return c}
+/* v1.61.0 · Un correo solo sale en su etapa final (usuario: «el correo debería ser la versión final del empaque, sin errores»;
+   «en toda la app cualquier correo solo se mande en su etapa final; no quiero recibir correos con su PDF con valores incompletos»).
+   mlNR(k,arg) = lo que le falta a ese PDF para estar listo: [{t: texto, go: a dónde se arregla}]. Vacío = listo.
+   Lo usan el borrador (no deja enviar), «+ Agregar PDF» (solo ofrece los listos), «Enviar solo» y los pasos que abren el borrador. */
+const mlBxBad=o=>ordBoxes(o).filter(x=>!(x.b.c>0&&x.b.k)).length;
+function mlNR(k,arg){const a=arg==null?'':String(arg),P=[],add=(t,go)=>P.push({t,go});
+ if(k=='rec'){const r=R_(a);if(!r||r.ne){add(`El lote ${a} todavía no tiene su recepción.`,'lote:'+a);return P}
+  if(RT&&RT.lot===a&&RT.inc&&RT.inc.length)add(`Recepción ${a}: ${RT.inc.length==1?'hay 1 tina sin terminar':'hay '+RT.inc.length+' tinas sin terminar'} (en rojo).`,'rtin:'+a);
+  if(!r.hf)add(`Recepción ${a}: falta la hora final.`,'rtin:'+a);
+  if(r.tpn==null||r.tpx==null||!r.tts)add(`Recepción ${a}: faltan las temperaturas.`,'rtin:'+a);
+  lotWarn(r).forEach(w=>add(`Recepción ${a}: ${w.t.replace(/<[^>]*>/g,'')}. Corrígelo o márcalo «Está bien así».`,'lote:'+a));return P}
+ if(k=='ord'||k=='emp'){const o=ST.OR.find(q=>String(q.id)===a);if(!o){add('Esa orden ya no existe.','ordenes');return P}const on='Orden '+mlON(o);
+  if(!o.lines.length){add(`${on}: no tiene consignatarios.`,'orden:'+o.id);return P}
+  if(o.lines.some(l=>!(l.boxes>0)||!CONS[l.cons]||!l.city))add(`${on}: un consignatario no tiene destino o hieleras.`,'orden:'+o.id);
+  if(k=='ord')return P;
+  const t=ordTot(o),n=ordAsg(o),bb=mlBxBad(o),ms=f6Miss(o,true);
+  if(n<t)add(`Packing list ${mlON(o)}: ${t-n==1?'falta 1 hielera':'faltan '+(t-n)+' hieleras'} por empacar (${n} de ${t}).`,'emp:'+o.id);
+  if(bb)add(`Packing list ${mlON(o)}: ${bb==1?'1 hielera no tiene':bb+' hieleras no tienen'} piezas o color.`,'emp:'+o.id);
+  if(ms.length)add(`Hoja de empaque ${mlON(o)}: falta ${ms.map(q=>F6L[q].toLowerCase()).join(', ')}.`,'f6:'+o.id);return P}
+ if(/^emb[ung]?$/.test(k)){const i=k=='embu'?pIx(a):k=='embn'?ST.P.findIndex(p=>p.n===a):+a,p=ST.P[i];if(!p){add('Ese embarque ya no existe.','embarque');return P}
+  if(!p.closed)add(`Embarque ${p.n}: todavía no se cierra.`,'emb:'+i);
+  [...new Set(shipLinks(i).map(z=>z.o))].forEach(o=>mlNR('emp',o.id).forEach(x=>P.push(x)));return P}
+ if(k=='embs'){const ts=trucks(),T=ts.indexOf(a)>=0?a:ts[0];ST.P.forEach((p,i)=>{if(!p.closed&&(p.tk||'')===T)[...new Set(shipLinks(i).map(z=>z.o))].forEach(o=>mlNR('emp',o.id).forEach(x=>{if(!P.some(y=>y.t===x.t))P.push(x)}))});return P}
+ if(k=='temp'){if(!tempAll().some(x=>!a||x.tank===a))add('Todavía no hay lecturas de temperatura'+(a?' de '+a:'')+'.','temperatura');return P}
+ return P}
+/* Lo que le falta a todo el correo (todos sus PDF), sin repetir. */
+const mlNRall=D=>{const P=[];(D.att||[]).forEach(x=>mlNR(x.k,x.arg).forEach(y=>{if(!P.some(z=>z.t===y.t))P.push(y)}));return P};
+/* El paso ya tuvo su correo: se mandó, se mandó desde el correo propio, se marcó «ya no hace falta» o ya se abrió en este equipo hoy. */
+const MLFIRED={},mlRef=(ev,arg)=>{const X=mlEnt(ev,arg);return X&&X.t!='t'?X.t+':'+X.id:''},
+ mlHad=(ev,k,arg)=>{const r=mlRef(k,arg);return !!r&&(!!MLFIRED[ev+'|'+r]||(ST.O||[]).some(o=>o.ev===ev&&(o.rf||[])[0]===r&&(o.ok||o.mm||o.x)))};
+/* Ir a donde se arregla (desde el borrador): «f6:<orden>» abre la hoja de empaque; «emp:<orden>» la pantalla de empaque de su primera línea que falta. */
+/* «f6:<orden>»: abre la orden con la hoja de empaque abierta y se va a lo primero que falta (también desde go() y los pendientes del embarque). */
+function f6Go(id){const o=ST.OR.find(q=>String(q.id)===String(id));if(!o)return go('ordenes');F6O=o.id;FOLD['f6:'+o.id]=true;go('orden:'+o.id);
+ setTimeout(()=>{const m=f6Miss(o,true),el=m.length&&document.getElementById('f6_'+m[0]),c=el||document.getElementById('f6card');if(c){c.scrollIntoView({block:'center'});if(el)try{el.focus({preventScroll:true})}catch(z){}}},80)}
+function mlFix(g){mlClose();const m=/^(f6|emp):(.+)$/.exec(g||'');if(m){const o=ST.OR.find(q=>String(q.id)===m[2]);if(!o)return go('ordenes');
+  if(m[1]=='f6')return f6Go(o.id);
+  const l=o.lines.find(l=>ordPk(o,l).length<l.boxes||ordPk(o,l).some(x=>!(x.b.c>0&&x.b.k)))||o.lines[0];return go(l?goLine(o,l):'orden:'+o.id)}
+ go(g)}
 /* Arma los PDF del correo: el de la pantalla (si se tocó «Enviar por correo») + los marcados del paso; en un reintento, los mismos de antes (D.pk). */
 async function mlAttInit(D){const X=mlEnt(D.k,D.arg);if(X&&X.t=='e'){D.k='embu';D.arg=X.id}D.ent=X;D.cand=mlCands(X);
  const c=mlCfg(D.ev),L=[],nm=(k,arg,d)=>{const y=D.cand.find(q=>q.k===k&&q.arg===arg);return y?y.n:(d&&d.title)||k},
   push=(k,arg,d)=>{arg=arg==null?'':String(arg);if(k&&!L.some(a=>a.k===k&&a.arg===arg))L.push({k,arg,n:nm(k,arg,d),d:d||null})};
  if(D.pk)D.pk.forEach(s=>{const i=s.indexOf('|');if(i>0)push(s.slice(0,i),s.slice(i+1))});
- else{if(D.d)push(D.k,D.arg,D.d);D.cand.filter(y=>c.p.indexOf(y.pk)>=0).forEach(y=>push(y.k,y.arg))}
+ else{if(D.d)push(D.k,D.arg,D.d);/* v1.61.0: un PDF marcado que todavía no está listo no se adjunta (el de la pantalla sí, y el borrador dice qué le falta) */
+  D.cand.filter(y=>c.p.indexOf(y.pk)>=0).forEach(y=>{if(L.length&&!L.some(q=>q.k===y.k&&q.arg===y.arg)&&mlNR(y.k,y.arg).length){(D.skip=D.skip||[]).push(y.n);return}push(y.k,y.arg)})}
  for(const a of L)if(!a.d){try{a.d=await pdfMake(a.k,a.arg)}catch(z){console.warn('ml pdf',a.k,a.arg,z)}}
  D.att=L.filter(a=>a.d&&a.d.u8);D.d=D.att.length?D.att[0].d:null;return D}
 /* Para encontrar el correo en Gmail: «PROPESA lote …», «PROPESA orden …», «PROPESA embarque …» van al final del mensaje. */
@@ -4483,19 +4622,22 @@ function mlRoot(){let r=document.getElementById('mlroot');if(!r){r=document.crea
 function mlAttHTML(D){const L=D.att||[],t=mlSize(D),rest=mlRest(D);
  return `<div class="mlatts" id="ml_atts"><p class="mlq" id="ml_al">PDF adjuntos (${L.length})</p><ul class="mlattl" aria-labelledby="ml_al">${L.map((a,i)=>`<li class="mlatt">${IC.pdf}<span><b>${E(a.n)}</b><small>${mlKB(a.d.u8.length)}</small></span><button type="button" class="lnk" data-mldl="${i}" aria-label="Ver ${E(a.n)}">Ver</button>${L.length>1?`<button type="button" class="mlx" data-mlrm="${i}" aria-label="Quitar ${E(a.n)}">✕</button>`:''}</li>`).join('')}</ul>
  ${D.adding?'<p class="mut">Preparando el PDF…</p>':rest.length?(D.addOpen?`<div class="mladd" role="group" aria-label="Agregar un PDF">${rest.map((c,j)=>`<button type="button" class="btn s" data-mladd="${j}">+ ${E(c.n)}</button>`).join('')}<button type="button" class="lnk" data-mladd="x">Cerrar</button></div>`:'<button type="button" class="lnk" data-mladd="open">+ Agregar PDF</button>'):''}
+ ${(D.skip||[]).length?`<p class="mut">No se adjuntó ${E(D.skip.join(', '))}: todavía no está terminado.</p>`:''}
  <p class="mltot${t>MLMAX?' er':' mut'}" id="ml_tot">${t>MLMAX?`Muy pesado: ${mlKB(t)}. El máximo por correo es ${mlKB(MLMAX)}: quita un PDF.`:`${L.length==1?'1 PDF':L.length+' PDF'} en un solo correo · ${mlKB(t)}`}</p></div>`}
-const mlRest=D=>(D.cand||[]).filter(c=>!(D.att||[]).some(a=>a.k===c.k&&a.arg===c.arg));
-function mlAttRedraw(f){const w=document.getElementById('ml_atts');if(w&&MLD)w.outerHTML=mlAttHTML(MLD);if(f){const b=document.querySelector(f);if(b)try{b.focus({preventScroll:true})}catch(e){}}}
+const mlRest=D=>(D.cand||[]).filter(c=>!(D.att||[]).some(a=>a.k===c.k&&a.arg===c.arg)&&!mlNR(c.k,c.arg).length);/* v1.61.0: solo se ofrecen PDF listos */
+function mlNRHTML(D){const P=mlNRall(D);return `<div id="ml_nr">${P.length?`<div class="alb mlnr" role="alert"><span class="ai" aria-hidden="true">${IC.warn}</span><div><b>Todavía no se puede enviar: ${P.length==1?'falta terminar algo':'faltan '+P.length+' cosas'}.</b><p class="mut" style="margin:2px 0 6px">El correo solo sale con la versión final, sin datos vacíos.</p><ul class="mlnrl">${P.map(x=>`<li><span>${E(x.t)}</span><button type="button" class="btn s" data-mlfix="${E(x.go)}">Completar ›</button></li>`).join('')}</ul></div></div>`:''}</div>`}
+function mlNRRefresh(){const D=MLD;if(!D)return;const w=document.getElementById('ml_nr');if(w)w.outerHTML=mlNRHTML(D);const b=document.getElementById('ml_send');if(b&&!D.busy)b.disabled=mlNRall(D).length>0}
+function mlAttRedraw(f){const w=document.getElementById('ml_atts');if(w&&MLD)w.outerHTML=mlAttHTML(MLD);mlNRRefresh();if(f){const b=document.querySelector(f);if(b)try{b.focus({preventScroll:true})}catch(e){}}}
 function mlDraw(){const D=MLD,r=mlRoot();if(!D){r.innerHTML='';document.documentElement.classList.remove('mlopen');return}const ev=mlEv(D.ev),ad=me&&me.role=='admin';
  r.innerHTML=`<div class="mlscrim" data-mlclose="1"></div><div class="mlbox" role="dialog" aria-modal="true" aria-labelledby="ml_t">
  <div class="mlhd"><h2 id="ml_t">Correo · ${E(ev.n)}</h2><button type="button" class="setx" data-mlclose="1" aria-label="Cerrar sin enviar">${IC.close}</button></div>
- <div class="mlbd">${D.err?`<div class="alb mlerr" role="alert"><span class="ai" aria-hidden="true">${IC.warn}</span><div><b>No se envió.</b> ${E(D.err)}${D.lu?' Quedó marcado en rojo en «Correos enviados» hasta que se mande.':''}<div class="bar" style="margin:8px 0 0"><button type="button" class="btn s" data-mlmanual="1">Descargar los PDF y abrir mi correo</button></div></div></div>`:''}${mlField('ml_to','Para')}${mlField('ml_cc','CC')}
+ <div class="mlbd">${mlNRHTML(D)}${D.err&&!mlNRall(D).length?`<div class="alb mlerr" role="alert"><span class="ai" aria-hidden="true">${IC.warn}</span><div><b>No se envió.</b> ${E(D.err)}${D.lu?' Quedó marcado en rojo en «Correos enviados» hasta que se mande.':''}<div class="bar" style="margin:8px 0 0"><button type="button" class="btn s" data-mlmanual="1">Descargar los PDF y abrir mi correo</button></div></div></div>`:''}${mlField('ml_to','Para')}${mlField('ml_cc','CC')}
  <div class="mlf"><label class="mlfl" for="ml_s">Asunto</label><input id="ml_s" class="mlin1" maxlength="200" value="${E(D.s)}"></div>
  <textarea id="ml_b" class="mlta" rows="10" maxlength="6000" aria-label="Mensaje">${E(D.b)}</textarea>
  ${mlAttHTML(D)}
  <p class="mlsum" id="ml_sum" aria-live="polite"></p>
  </div>
- <div class="mlft"><button type="button" class="btn mlgo" id="ml_send" data-mlsend="1"${D.busy?' disabled':''}>${D.busy?'Enviando…':IC.mail+' Enviar'}</button>${ad?`<button type="button" class="lnk" data-mlcfg="${D.ev}">A quién se manda siempre ›</button>`:''}<button type="button" class="btn q" data-mlclose="1">No enviar</button></div></div>`;
+ <div class="mlft"><button type="button" class="btn mlgo" id="ml_send" data-mlsend="1"${D.busy||mlNRall(D).length?' disabled':''}>${D.busy?'Enviando…':IC.mail+' Enviar'}</button>${ad?`<button type="button" class="lnk" data-mlcfg="${D.ev}">A quién se manda siempre ›</button>`:''}<button type="button" class="btn q" data-mlclose="1">No enviar</button></div></div>`;
  document.documentElement.classList.add('mlopen');mlSumRefresh()}
 function mlSumRefresh(){const s=document.getElementById('ml_sum');if(!s||!MLD)return;const a=mlResolve(MLC.ml_to,MQ),b=mlResolve(MLC.ml_cc,MQ),n=a.list.length+b.list.filter(y=>!a.list.some(z=>z.e===y.e)).length,ar=mlArchTo();
  s.innerHTML=n?`Se enviará a <b>${n} ${n==1?'correo':'correos'}</b>: ${E(a.list.concat(b.list).map(y=>y.e).filter((v,i,A)=>A.indexOf(v)===i).slice(0,8).join(', '))}${n>8?' y más':''}.`:'Todavía no hay a quién mandarlo: escribe un nombre, un grupo o un correo en «Para».';
@@ -4505,11 +4647,13 @@ function mlClose(){const R=MLD&&MLD.ret;MLD=null;MLSV=null;mlDraw();if(R&&R.isCo
 async function mlSendNow(D,to,cc,s,b){const bad=t=>{const e=new Error(t);e.local=1;return e};
  if(!CLOUD)throw bad('En este equipo la app funciona sin la base compartida, así que el correo no sale desde aquí.');
  if(!(D.att||[]).length)throw bad('No hay PDF para adjuntar.');
+ if(mlNRall(D).length)throw bad('El PDF todavía no está terminado: '+mlNRall(D)[0].t);
  if(mlSize(D)>MLMAX)throw bad(`Los PDF pesan ${mlKB(mlSize(D))}: el máximo por correo es ${mlKB(MLMAX)}. Quita un PDF.`);
  let tk;try{tk=await sbToken()}catch(z){throw new Error('Tu sesión venció. Vuelve a entrar y envíalo otra vez.')}
  const b64=u8=>{let bin='';for(let i=0;i<u8.length;i+=8192)bin+=String.fromCharCode.apply(null,u8.subarray(i,i+8192));return btoa(bin)},ar=mlArchTo(),R=mlRefs(D),seen={},
   fn=n=>{let x=n,i=2;while(seen[x])x=n.replace(/\.pdf$/i,'')+'_'+(i++)+'.pdf';seen[x]=1;return x};/* dos packing list del mismo día no llevan el mismo nombre */
- let r;try{r=await fetch('/api/send-email',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+tk},body:JSON.stringify({to,cc,bcc:ar&&to.indexOf(ar)<0&&cc.indexOf(ar)<0?[ar]:[],subject:s,body:b+mlFoot(D,R),pdfs:D.att.map(a=>({filename:fn(a.d.name),pdf:b64(a.d.u8)}))})})}
+ let r;try{r=await fetch('/api/send-email',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+tk},body:JSON.stringify({to,cc,bcc:ar&&to.indexOf(ar)<0&&cc.indexOf(ar)<0?[ar]:[],subject:s,body:b+mlFoot(D,R),
+  html:{paso:mlEv(D.ev).n,maquila:mqName(MQ),msg:b,pdfs:D.att.map(a=>a.n),buscar:R.map(mlRefTx).join(' · ')},/* v1.61.0: correo con la marca (lo arma el servidor) */pdfs:D.att.map(a=>({filename:fn(a.d.name),pdf:b64(a.d.u8)}))})})}
  catch(z){throw new Error('No hay conexión con el servidor de correo. Revisa el internet e inténtalo otra vez.')}
  const j=await r.json().catch(()=>({}));if(!r.ok||!j.ok)throw new Error(j.error||('El servidor de correo respondió con el código '+r.status+'.'));return j}
 /* Registro de cada correo en ST.O (con los informes de cierre): a quién, qué PDF y de qué lote/orden/embarque. El mensaje y los PDF no se guardan: viven en Gmail.
@@ -4523,6 +4667,8 @@ function mlRead(){['ml_to','ml_cc'].forEach(id=>mlCommit(id,true));const D=MLD;D
  const a=mlResolve(MLC.ml_to,MQ).list.map(y=>y.e),c=mlResolve(MLC.ml_cc,MQ).list.map(y=>y.e).filter(e=>a.indexOf(e)<0);return{to:a,cc:c}}
 document.addEventListener('click',async e=>{if(!MLD)return;const D=MLD;
  if(e.target.closest('[data-mlclose]')){if(D.busy)return;return mlClose()}
+ const fx=e.target.closest('[data-mlfix]');if(fx){if(D.busy)return;return mlFix(fx.dataset.mlfix)}
+ if(e.target.closest('[data-mlmanual],[data-mlsend]')&&mlNRall(D).length){mlNRRefresh();const w=document.querySelector('#ml_nr .alb');if(w){w.setAttribute('tabindex','-1');w.scrollIntoView({block:'center'});try{w.focus()}catch(z){}}return}
  const dl=e.target.closest('[data-mldl]');if(dl){const a=D.att[+dl.dataset.mldl];if(a)pdfSave(a.d);return}
  const rm=e.target.closest('[data-mlrm]');if(rm){if(D.busy||D.att.length<2)return;D.att.splice(+rm.dataset.mlrm,1);D.d=D.att[0].d;return mlAttRedraw('#ml_atts [data-mladd],#ml_send')}
  const ad=e.target.closest('[data-mladd]');if(ad){if(D.busy||D.adding)return;const v=ad.dataset.mladd;
@@ -4551,8 +4697,13 @@ async function mlOpen(k,arg,d){if(MLD)return;const D={ev:mlKey(k),k,arg,d};await
 async function mlRetry(u,nuevo){const o=ST.O.find(x=>x.u===u);if(!o||!o.ev||MLD)return;const f=(o.pk||[])[0]||'',i=f.indexOf('|'),D={ev:o.ev,k:i>0?f.slice(0,i):'',arg:i>0?f.slice(i+1):'',pk:(o.pk||[]).slice(),to:o.to.slice(),cc:(o.cc||[]).slice(),s:o.subject,...(nuevo?{}:{lu:o.u})};
  await mlAttInit(D);if(MLD)return;if(!D.att.length)return toast('No se pudieron volver a hacer los PDF de ese correo.');mlCompose(D)}
 /* Al terminar un paso: según sus ajustes, nada / abrir el borrador / mandarlo solo (si falla, queda en rojo y se abre el borrador con el aviso). */
-function mlAfter(ev,k,arg,x){const c=mlCfg(ev);if(c.m!='rev'&&c.m!='auto')return;setTimeout(async()=>{if(MLD)return;const D={ev,k,arg,x,auto:c.m=='auto'};await mlAttInit(D);if(MLD||!D.att.length)return;
- if(c.m=='auto'){const cx=mlCtx(D),s=mlFill(c.s,cx),b=mlFill(c.b,cx),to=mlResolve(c.to,MQ).list.map(y=>y.e),cc=mlResolve(c.cc,MQ).list.map(y=>y.e).filter(e=>to.indexOf(e)<0);D.s=s;D.b=b;
+/* v1.61.0: sin la base compartida (copia local o de prueba) el correo no puede salir: el borrador no se abre solo (MLLOC=1 lo prende, para las pruebas de correo) */
+let MLLOC=0;
+function mlAfter(ev,k,arg,x,force){const c=mlCfg(ev);if(c.m!='rev'&&c.m!='auto')return;if(!CLOUD&&!MLLOC)return;
+ /* v1.61.0: solo con el PDF terminado, y una vez por paso (el embarque, que se cierra a propósito, sí cada vez: force) */
+ if(mlNR(k,arg).length||(!force&&mlHad(ev,k,arg)))return;MLFIRED[ev+'|'+mlRef(k,arg)]=1;
+ setTimeout(async()=>{if(MLD)return;if(mlNR(k,arg).length)return;const D={ev,k,arg,x,auto:c.m=='auto'};await mlAttInit(D);if(MLD||!D.att.length)return;
+ if(c.m=='auto'&&!mlNRall(D).length){const cx=mlCtx(D),s=mlFill(c.s,cx),b=mlFill(c.b,cx),to=mlResolve(c.to,MQ).list.map(y=>y.e),cc=mlResolve(c.cc,MQ).list.map(y=>y.e).filter(e=>to.indexOf(e)<0);D.s=s;D.b=b;
   if(to.length){try{await mlSendNow(D,to,cc,s,b);mlLog(D,{to,cc},1);const n=to.length+cc.length;toast(`✔ Se mandó solo el correo de «${mlEv(ev).n}» a ${n} ${n==1?'destinatario':'destinatarios'}`);return}catch(z){D.err=z.message;if(!z.local)mlLog(D,{to,cc},0,z.message)}}
   else D.err='No hay a quién mandarlo: en Administración → Correos no hay nadie en «Para».'}
  mlCompose(D)},450)}
@@ -4710,7 +4861,7 @@ function pisoHome(){const pl=pendLines(),pb=pl.reduce((a,x)=>a+x.l.boxes-x.n,0),
    accesos rápidos como antes; nada de info de tanques a menos que toquen Tanques, y ahí su propio panelito»; «toda la sección de planta plegable»).
    tqFold: la planta (3D + tablero de tanques) en su propio plegable; plegada no se arma el 3D. Se usa en el Centro de operaciones y en el panel «Tanques» de Modo piso. */
 function tqFold(id,def){const L=openLots(),kg=L.reduce((a,l)=>a+S.filter(z=>z!=='desp').reduce((b,z)=>b+Math.max(0,bal(l,z)),0),0);
- return `<div class="tqfd">${fold(id,`<b>Planta y tanques</b><span class="mut">${f(kg,1)} kg en tanques · ${L.length} ${L.length==1?'lote':'lotes'}</span>`,()=>`<div class="ct3 ct3top">${tanques()}</div>`,def,1)}</div>`}
+ return `<div class="tqfd">${fold(id,`<b>Planta y tanques</b><span class="mut">${f(kg,1)} kg en tanques · ${L.length} ${L.length==1?'lote':'lotes'}${(dg=>dg?' · '+f(dg,1)+' kg débil aparte':'')(ST.R.filter(r=>!r.closed&&!r.ne&&r.tn).reduce((a,r)=>a+debOf(r).reduce((b,x)=>b+x.g,0),0))}</span>`,()=>`<div class="ct3 ct3top">${tanques()}</div>`,def,1)}</div>`}
 /* v1.55.0 (usuario: «Tanques en Modo piso debe ser como el Centro de operaciones»): el mismo Centro (4 números, planta, inventario y plegables);
    los números llevan a las pantallas de Modo piso (Registrar recepción, Empacar hieleras, Cerrar embarque). */
 function pisoTq(){return inicio(1)}
@@ -4729,7 +4880,7 @@ function gxDo(a,v){const c=document.getElementById('gxc');if(!c||!can('box'))ret
  if(a!='add')return;const i=document.getElementById('gx_c'),n=Math.round(+i.value),lot=c.dataset.lot,no=m=>{toast(m);i.setAttribute('aria-invalid','true');try{i.focus()}catch(z){}};
  if(!(n>=1))return no('Escribe las piezas vivas de la hielera gris (mínimo 1).');if(n>PZMAX)return no('No se guardó: '+PZMSG);
  if(!lot||!bEns(lot))return no('Elige primero el lote del que sacas las langostas.');
- ST.B[lot].push({c:n,k:gxK(),d:si,o:lkey(o,l),seq:uidN()});f6Start(o);syncShipIdx(si);save();toast(`✔ Hielera gris extra agregada: ${n} piezas`);render()}
+ ST.B[lot].push({c:n,k:gxK(),d:si,o:lkey(o,l),seq:uidN()});f6Start(o,0);syncShipIdx(si);save();toast(`✔ Hielera gris extra agregada: ${n} piezas`);render()}
 document.addEventListener('click',e=>{const x=e.target.closest('[data-gx]');if(!x)return;const[a,v]=x.dataset.gx.split(':');gxDo(a,v)});
 document.addEventListener('keydown',e=>{if(e.key=='Enter'&&e.target.id=='gx_c'){e.preventDefault();gxDo('add')}});
 function peLine(){const[oid,lid]=String(PE.key).split('.').map(Number),o=ST.OR.find(x=>x.id===oid),l=o&&o.lines.find(x=>x.id===lid);return{o,l}}
@@ -4749,14 +4900,14 @@ function pisoEmp(key){if(!key){const pl=pendLines();PE={key:null,lot:PE.lot,chg:
  const sl=peSlots(o,l);peMove(l,sl);const n=sl.filter(Boolean).length,done=n>=l.boxes,si=(o.sh||{})[l.city+'|'+l.cons],closed=si!=null&&ST.P[si]&&ST.P[si].closed;
  if((!PE.lot||PE.chg)&&!done&&!closed)return `<div class="pw"><p class="pcx"><b>${E(lnName(l))}</b> · ${l.city} · ${n} de ${l.boxes} hieleras</p><h1 class="ph">¿De qué lote sacas las langostas?</h1>${op.length?`<div class="pg pc">${op.map(x=>`<button class="pt pk2${PE.lot==x?' on':''}" data-pe="lot:${E(x)}">${xk(x)?`<span class="pkmq">Maquila ${E(mqName(xk(x).mq))}</span>`:''}<b class="cli" style="font-size:1.6rem">${E(xk(x)?xk(x).lot:x)}</b>${R_(x).sl?'<span>Sin lote</span>':`<span>${E(tk(x))}</span><span>${R_(x).ne?'Sin recepción':f(bal(x),0)+' kg en tanque'}</span>`}${lotTag(x,x===lot1(op))}</button>`).join('')}</div>`:`<div class="pmsg">${IC.recepcion}<b>No hay lotes${spMany()?' de '+E(ordEs(o).n.toLowerCase()):''} en tanques.</b><span>Registra una recepción primero.</span><button class="pbtn" data-go="rtin">Registrar recepción</button></div>`}${neZone(PE.ne,1)}</div>`;
  const multi=new Set(sl.filter(Boolean).map(x=>x.l)).size>1||(PE.lot&&sl.some(x=>x&&x.l!==PE.lot)),dis=closed?'disabled':'';
- /* v1.60.0 (usuario: «solo ver las que estás llenando»): salen las guardadas (en chico), las que tienen algo escrito, la que se llena y la siguiente */
- const emp=[];sl.forEach((x,i)=>{if(!x&&!peHas(PE.rows[i+1])&&emp.length<2)emp.push(i)});const act=KPT.t&&KPT.t.indexOf('slot:')===0?+KPT.t.slice(5)-1:-1,hid=sl.filter((x,i)=>!x&&!peHas(PE.rows[i+1])&&emp.indexOf(i)<0&&i!==act).length;
- const cards=sl.map((x,i)=>{const no=i+1;if(!x&&!peHas(PE.rows[i+1])&&emp.indexOf(i)<0&&i!==act)return'';if(x){const b=x.b,cf=PE.cf===b.seq;return `<div class="pbx sv" id="pps${no}" data-kps="${no}"><span class="pok" aria-hidden="true">✔</span><b class="pbn">Hielera ${no}</b><input class="psc" data-seq="${b.seq}" data-kpn="${no}" type="number" min="1" inputmode="none"${closed?'':kpro()} enterkeyhint="next" aria-label="Piezas vivas de la hielera ${no} (guardada)" value="${b.c}" ${dis}><span class="pcv">${catLbl(b.k)}</span><div class="pft"><span class="pdc">✔ Completada</span><span class="pde">Corrigiendo</span>${multi?`<span class="plt">${E(lotNm(x.l))}</span>`:''}</div></div>`}
+ /* v1.61.0 (usuario: «Modo piso en columnas»): como en la vista completa (v1.60.1), salen todas las hieleras pedidas en columnas de 10,
+    de arriba abajo, en un recuadro que se desliza de lado (#hlscr, el mismo de la vista completa). Antes (v1.60.0): las guardadas + 2 vacías. */
+ const cards=sl.map((x,i)=>{const no=i+1;if(x){const b=x.b,cf=PE.cf===b.seq;return `<div class="pbx sv" id="pps${no}" data-kps="${no}"><span class="pok" aria-hidden="true">✔</span><b class="pbn">Hielera ${no}</b><input class="psc" data-seq="${b.seq}" data-kpn="${no}" type="number" min="1" inputmode="none"${closed?'':kpro()} enterkeyhint="next" aria-label="Piezas vivas de la hielera ${no} (guardada)" value="${b.c}" ${dis}><span class="pcv">${catLbl(b.k)}</span><div class="pft"><span class="pdc">✔ Completada</span><span class="pde">Corrigiendo</span>${multi?`<span class="plt">${E(lotNm(x.l))}</span>`:''}</div></div>`}
   const w=PE.rows[no]||{};return `<div class="pbx${pkRowSt(w)=='prog'?' ip':''}" id="pps${no}" data-kps="${no}"><b class="pbn">Hielera ${no}</b><input class="ppc" data-slot="${no}" data-kpn="${no}" type="number" min="1" inputmode="none"${closed?'':kpro()} enterkeyhint="next" placeholder="—" aria-label="Piezas vivas de la hielera ${no}" value="${E(w.c==null?'':w.c)}" ${dis}><span class="pcv">${peCv(w)}</span></div>`}).join('');
  return `<div class="pw pkw${closed?'':' kpon2'}">${closed?'':'<div class="kpwrap"><div class="kpw kpp"><div class="kpmain">'}<div class="pkh"><div><span class="mut2">Empacando</span><b class="cli">${E(lnName(l))}</b><span class="mut2">${l.city} · ${E(CONS[l.cons].k)}</span></div><div class="pkn2"><span class="mut2">Completadas</span><b>${n}<small> de ${l.boxes}</small></b><div class="pb"><i style="width:${n/l.boxes*100}%"></i></div><span class="mut2 pks2">${l.boxes-n} ${l.boxes-n==1?'pendiente':'pendientes'} · ${Math.round(n/l.boxes*100)}% completado</span><span class="pkpz2" id="pkpz">${pzTxt(sl.filter(Boolean))}</span></div>${closed?'<span class="chip ok">Embarque cerrado</span>':`<button class="plot" data-pe="chg">Lote <b>${E(PE.lot?lotNm(PE.lot):'—')}</b>${PE.lot?lotTag(PE.lot,PE.lot===lot1(op)&&op.filter(x=>!xk(x)).length>1):''}<span>Cambiar</span></button>`}</div>
  ${l.z?`<div class="pzs">${TNM.map((nm,i)=>{const pz=lnPz(o,l)[i],q=l.z[i]||0;if((!SON.includes(i)||S[i]==='desp')&&!q&&!pz)return'';return `<span class="chip${pz>q?' al':pz===q&&q?' ok':''}">${szDot(i)}${nm} ${pz}/${q}</span>`}).join('')}</div>`:''}${done?`<div class="pdone"><b>✔ ${E(lnName(l))} completo · ${l.boxes} de ${l.boxes}</b><span>Puedes corregir cualquier hielera abajo.</span><div class="pbar">${pendKey(o,key)&&pendKey(o,key)!==key?`<button class="pbtn" data-go="pemp:${pendKey(o,key)}">Siguiente cliente que falta ›</button>`:`<button class="pbtn" data-go="pemp">Empacar otro cliente</button>`}<button class="pbtn s" data-go="piso">Inicio</button></div></div>`:closed?'<p class="pcx">Este embarque ya se cerró: las hieleras solo se pueden ver.</p>':`<p class="pcx" style="margin:0 0 10px">Escribe las piezas en el teclado y <b>toca la categoría: la hielera se guarda y pasa sola a la siguiente.</b> Para corregir, toca cualquier hielera.</p>
  <div class="pall"><span class="mut2">Poner a todas las vacías:</span>${RCPK().map(q=>`<button class="chip pk pc${q}" data-pe="all:${q}">${rcN(q)}</button>`).join('')}</div>`}
- ${done&&ordAsg(o)>=ordTot(o)?f6Card(o,1):''}<div class="pbxs">${cards}</div>${hid?`<p class="pkmore mut2">Faltan ${l.boxes-n} ${l.boxes-n==1?'hielera':'hieleras'}: al guardar una, aparece la que sigue.</p>`:''}${can('box')&&(!closed||ordGx(o,l).length)?gxCard(o,l,PE.lot,closed):''}${closed?'':`</div>${kpPad('piso')}</div></div>`}</div>`}
+ ${done&&ordAsg(o)>=ordTot(o)?f6Card(o,1):''}<div class="scbox" id="hlbox"><div class="hsc" id="hlscr" role="group" aria-label="Hieleras"><div class="pbxs pbx10" style="grid-template-rows:repeat(${Math.max(1,Math.min(10,l.boxes))},auto)">${cards}</div></div></div>${can('box')&&(!closed||ordGx(o,l).length)?gxCard(o,l,PE.lot,closed):''}${closed?'':`</div>${kpPad('piso')}</div></div>`}</div>`}
 function peTry(no,quiet){const{o,l}=peLine();if(!l)return;const w=PE.rows[no]||{},c=Math.round(+w.c);if(c>PZMAX){toast('Hielera '+no+': '+PZMSG);return false}if(!(c>=1)||!w.k)return false;
  if(!PE.lot||!bEns(PE.lot)){toast('Elige el lote.');return false}const sl=peSlots(o,l);if(sl[no-1]){const j=peMove(l,sl)[no];if(j&&peTry(j,true)){toast(`✔ Guardada como hielera ${j}: la hielera ${no} ya la había guardado otro equipo.`);return true}render();return false}
  const si=shipFor(o,l.city,l.cons);if(ST.P[si].closed){toast('No se puede: el embarque de este destino ya está cerrado.');return false}
@@ -4907,7 +5058,7 @@ function lotsInShip(i){const a=shipByLot(i);if(!a.length)return'<p class="mut">L
  return `<h3 style="margin-top:14px">Por lote</h3><div class="tbl" id="emb_lotes"><table><thead><tr><th>Lote</th><th>Hieleras</th><th>Langostas</th><th>Kg producto</th><th>Por talla</th></tr></thead><tbody>${a.map(x=>`<tr><td><button class="lnk" data-go="lote:${E(x.l)}"><b>${E(lotNm(x.l))}</b></button></td><td>${x.h}</td><td>${x.c}</td><td>${f(x.g,1)}</td><td style="text-align:left">${E(lzTxt(x.z))}</td></tr>`).join('')}</tbody>${a.length>1?`<tfoot><tr><td>Total</td><td>${T.h}</td><td>${T.c}</td><td>${f(T.g,1)}</td><td></td></tr></tfoot>`:''}</table></div>`}
 
 /* v1.21.0 · Modo piso: «Cerrar embarque» y «Conteo final» paso a paso (pregunta 15, decisión del usuario 26/oct/2026).
-   Una cosa por pantalla, botones grandes. Cerrar usa closeP (mismas reglas: la hoja de empaque incompleta solo pregunta) y solo el
+   Una cosa por pantalla, botones grandes. Cerrar usa closeP (mismas reglas: desde la v1.61.0 la hoja de empaque incompleta no deja cerrar) y solo el
    Administrador lo puede hacer; el piso llega hasta «listo para cerrar». El conteo usa las mismas reglas que el campo data-fin. */
 let PCE={u:null,s:1},PCO={lot:null,s:1,kg:'',er:'',ok:false};
 const pStep=(n,t,s)=>`<p class="pcx">Paso ${s} de ${n}</p><h1 class="ph" style="margin-top:0">${t}</h1>`;
@@ -4924,11 +5075,11 @@ function pisoCer(u){const i=u?ST.P.findIndex(p=>p.u===u):-1,p=ST.P[i];
   ${pNav('data-go="pcer"','data-pce="2"')}</div>`;
  if(s==2){const o6=[...new Set(shipLinks(i).map(z=>z.o))].map(o=>[o,f6Miss(o,true)]).filter(z=>z[1].length);
   return `<div class="pw" id="pce">${hd}${pStep(3,'Revisa los pendientes',2)}${obsBan(p)}${is.length?`<div class="cd"><h2 class="h3">⚠ ${is.length} ${is.length==1?'pendiente':'pendientes'}</h2><div class="pbar" style="justify-content:flex-start;flex-direction:column;align-items:stretch">${is.map(x=>x.go?`<button class="pbtn s" style="justify-content:space-between;text-align:left;font-size:1.0667rem" data-go="${E(x.go)}">${E(x.t)}<span aria-hidden="true">›</span></button>`:`<p class="er" style="margin:0">${E(x.t)}</p>`).join('')}</div></div>`:'<div class="pdone"><b>✔ Todo cuadra</b><span>Hieleras, tallas y peso coinciden.</span></div>'}
-  ${o6.length?'<p class="pcx">La hoja de empaque incompleta no impide cerrar: en el PDF sale marcada como incompleta.</p>':''}
+  ${o6.length?'<p class="pcx">Para cerrar, primero completa la hoja de empaque (toca el pendiente).</p>':''}
   ${pNav('data-pce="1"','data-pce="3"')}</div>`}
  return `<div class="pw" id="pce">${hd}${pStep(3,can('lot')?'Cerrar el embarque':'Listo para cerrar',3)}<div class="prev"><div><span>Hieleras</span><b>${bs.length}</b></div><div><span>Lotes</span><b>${a.length}</b></div><div><span>Pendientes</span><b>${is.length?'⚠ '+is.length:'✔ 0'}</b></div></div>
   ${can('lot')?`<p class="pcx">Al cerrar, las hieleras salen solas del tanque y se prepara el informe para mandarlo por correo.</p>`:`<div class="pmsg"><b>Avísale al Administrador</b><span>Solo el Administrador cierra embarques. Ya revisaste las hieleras y los pendientes.</span></div>`}
-  ${pNav('data-pce="2"',can('lot')?'data-pce="cerrar"':'data-go="piso"',can('lot')?'Cerrar embarque':'Inicio')}</div>`}
+  ${(o6=>o6?`<div class="pmsg"><b>Falta la hoja de empaque</b><span>No se puede cerrar con la hoja incompleta: el correo del embarque sale con la versión final.</span></div>${pNav('data-pce="2"','data-go="f6:'+o6.id+'"','Completar hoja')}`:pNav('data-pce="2"',can('lot')?'data-pce="cerrar"':'data-go="piso"',can('lot')?'Cerrar embarque':'Inicio'))([...new Set(shipLinks(i).map(z=>z.o))].find(o=>f6Miss(o,true).length))}</div>`}
 document.addEventListener('click',e=>{const x=e.target.closest('[data-pce]');if(!x||V.v!='pcer')return;const v=x.dataset.pce,i=ST.P.findIndex(p=>p.u===PCE.u);if(i<0)return render();
  if(v=='cerrar'){if(!can('lot'))return;closeP(i);return}PCE.s=+v;render();const m=document.getElementById('main');if(m)m.scrollTop=0});
 
@@ -5067,6 +5218,8 @@ function ntFalta(){const o=[];
   o.push({ti:`Tanque ${t.slice(1)} muy caliente · ${w?w.n:'fuera de rango'}`,tx:bad.map(([k,nm])=>`${nm} ${x[k]} °F (normal hasta ${TZS[tzK(k)][1].h} °F)`).join(' · ')+' · '+(x.t.slice(0,10)==dLoc()?'hoy':'ayer')+' '+x.t.slice(11,16),go:'temperatura:'+t,bt:'Ver tanque'})});
  if(me.role=='admin')ST.R.filter(r=>S.some(z=>bal(r.lot,z)<0)).forEach(r=>o.push({ti:'Lote '+E(r.lot)+': el inventario quedó en negativo',tx:'Hay un movimiento de más. Revisa los movimientos y deshaz el que sobra.',go:'lote:'+E(r.lot),bt:'Revisar'}));
  ST.R.forEach(r=>{const t=lotOld(r.lot);if(t)o.push({ti:'Lote '+E(r.lot)+': lleva muchos días',tx:E(t),go:'lote:'+E(r.lot),bt:'Ver lote'})});
+ /* v1.62.0 (usuario: «a los 2 días»): tinas de débil sin revisar */
+ ST.R.forEach(r=>{if(r.closed||r.ne||!r.tn)return;const L=debOf(r).filter(x=>debDays(r,x.n)>=DBDAYS);if(L.length)o.push({ti:'Lote '+E(r.lot)+': débil sin revisar',tx:L.map(x=>`${tnNm(x.n)} · ${kg2(x.g)} kg · hace ${debDays(r,x.n)} días`).join(' · '),go:'lote:'+E(r.lot),bt:'Revisar'})});
  ST.R.forEach(r=>{const w=lotWarn(r);if(w.length)o.push({ti:'Revisar la recepción del lote '+E(r.lot),tx:E(w.map(x=>x.t).join(' · ')),go:'lote:'+E(r.lot),bt:'Revisar'})});
  const pl={},PL=pendLines();PL.forEach(({o:q,l,n})=>{pl[q.id]=pl[q.id]||{q,f:0};pl[q.id].f+=l.boxes-n});
  ST.OR.forEach(q=>{const rl=ntRel(q.etd),ti='Orden del '+fd(q.etd)+(rl?' · '+rl:'');if(!q.lines.length)o.push({ti,tx:'Le faltan las líneas: cliente final y hieleras.',go:'orden:'+q.id,bt:'Completar orden'});
@@ -5293,7 +5446,7 @@ function t3Draw(){const v=document.querySelector('.t3v'),cv=v&&v.querySelector('
     line=c.pk?'#0B1D59':c.hl?'#16A6D1':q?(q.u&&q.u.st=='v'?'#c23a26':'rgba(0,0,0,.45)'):'#A7ADB4',lp=c.pk?lw(5,2):c.hl?lw(4,1.6):q&&q.u&&q.u.st=='v'?lw(3,1.2):thin;
    poly(top(c.x,c.y,z,W,Dd),fill,line,lp,q?null:[4,3]);
    if(q&&S*W>=16){g.beginPath();for(let j=1;j<4;j++){const a1=pr(c.x+3,c.y+Dd*j/4,z),b1=pr(c.x+W-3,c.y+Dd*j/4,z);g.moveTo(a1[0],a1[1]);g.lineTo(b1[0],b1[1])}const a2=pr(c.x+W/2,c.y+3,z),b2=pr(c.x+W/2,c.y+Dd-3,z);g.moveTo(a2[0],a2[1]);g.lineTo(b2[0],b2[1]);g.strokeStyle='rgba(0,0,0,.13)';g.lineWidth=thin;g.stroke()}
-   if(q&&c.mine){const rb=Math.max(7,Dd*.12),y1=c.y+Dd*.36,rl='rgba(0,0,0,.35)';if(q.pvc)poly(top(c.x-3,y1,z+1,W+6,rb),q.pvc,rl,thin);if(t3Rib(q.col))poly(top(c.x-3,y1+(q.pvc?rb+Dd*.05:0),z+1,W+6,rb),q.col,rl,thin)}
+   if(q&&c.mine){const rb=Math.max(7,Dd*.12),y1=c.y+Dd*.36,rl='rgba(0,0,0,.35)';if(q.pvc)poly(top(c.x-3,y1,z+1,W+6,rb),q.pvc,rl,thin);if(t3Rib(q.col))poly(top(c.x-3,y1+(q.pvc?rb+Dd*.05:0),z+1,W+6,rb),q.col,rl,thin);if(q.deb===2)poly(top(c.x-3,y1+(q.pvc?2:1)*(rb+Dd*.05),z+1,W+6,rb),q.col,rl,thin)/* v1.62.0: débil de PROPESA = doble morado */}
    if(S*22*f>=7){const tc=q&&!c.mine?'#fff':'#0B1D59';ptext(String(tnPos(c.n)),[c.x+W/2,c.y+Dd*.17,z+1],[1,0,0],[0,1,0],20*f,tc);
     if(q&&c.mine&&S*15*f>=7)ptext(kg2(q.g),[c.x+W/2,c.y+Dd*.86,z+1],[1,0,0],[0,1,0],14*f,tc)}
    H.push({p:top(c.x,c.y,z,W,Dd).map(q=>pr(q[0],q[1],q[2])),t:o.tk,k:c.k,n:c.n})});
@@ -5331,7 +5484,7 @@ function t3View(all){const pg=all?'gen':'rec';if(T3.pg!==pg){T3.pg=pg;T3.zoom=fa
  <div class="t3ctl" role="group" aria-label="Cámara"><button type="button" data-t3a="l" aria-label="Girar a la izquierda" title="Girar"><svg class="t3i" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4.5h4.5"/></svg></button><button type="button" data-t3a="r" aria-label="Girar a la derecha" title="Girar"><svg class="t3i" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.4-5.7"/><path d="M20 4v4.5h-4.5"/></svg></button><button type="button" data-t3a="in" aria-label="Acercar" title="Acercar"><svg class="t3i" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><button type="button" data-t3a="out" aria-label="Alejar" title="Alejar"><svg class="t3i" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/></svg></button><button type="button" data-t3a="fit" aria-label="Volver a centrar" title="Centrar"><svg class="t3i" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7"/><path d="M6 10v10h12V10"/></svg></button></div>
  ${pn?`<div class="t3pick" role="status"><button type="button" class="t3x" data-t3a="unpick" aria-label="Cerrar">✕</button><b>${tnNm(pn)}</b>${pk?`<br><span class="szd" style="background:${pk.col}" aria-hidden="true"></span> <b>${kg2(pk.g)} kg</b> · ${E(pk.zn)}${pk.zr&&pk.zr!==pk.zn?' '+E(pk.zr):''}<br>${E(pk.lot)} · ${E(pk.mqn)}<br><span class="mut">${pk.pv?`<span class="t3sw" style="background:${pk.pvc}" aria-hidden="true"></span> ${E(pk.pv)} · `:''}${pk.d==null?'sin fecha':pk.d==1?'1 día en tanque':pk.d+' días en tanque'}${pk.u&&pk.u.dm?' · aguanta '+pk.u.dm:''}</span><br><button type="button" class="alk" data-go="${E('lote:'+pk.lot+(pk.mq!==MQ?'@'+pk.mq:''))}">Abrir lote ›</button>`:'<br><span class="mut">Vacía</span>'}</div>`:''}</div>`;
  /* v1.60.0: leyenda de los listones (proveedores y tallas que hay en las tinas que se ven) */
- const lg=(()=>{const cs=M.O.flatMap(o=>o.C||[]).filter(c=>c.o&&c.mine);if(!cs.length)return'';const pv={},zz={};let ch='';cs.forEach(c=>{if(c.o.pv)pv[c.o.pv]=c.o.pvc;if(t3Rib(c.o.col))zz[c.o.zn]=c.o.col;else ch=c.o.zn});
+ const lg=(()=>{const cs=M.O.flatMap(o=>o.C||[]).filter(c=>c.o&&c.mine);if(!cs.length)return'';const pv={},zz={};let ch='';cs.forEach(c=>{if(c.o.pv)pv[c.o.pv]=c.o.pvc;if(c.o.deb===2)zz['Débil PROPESA (doble)']=c.o.col;else if(t3Rib(c.o.col))zz[c.o.zn]=c.o.col;else ch=c.o.zn});
   return `<div class="t3leg" aria-label="Listones de las tinas"><span class="t3lh">Proveedor</span>${Object.keys(pv).map(n=>`<span class="t3li"><i class="t3sw" style="background:${pv[n]}"></i>${E(n)}</span>`).join('')}<span class="t3lh">Talla</span>${Object.keys(zz).map(n=>`<span class="t3li"><i class="t3sw" style="background:${zz[n]}"></i>${E(n)}</span>`).join('')}${ch?`<span class="t3li"><i class="t3sw t3no"></i>${E(ch)} sin listón</span>`:''}</div>`})();
  if(T3.node&&T3.html===V3&&T3.sig===sig)return bar+(c=>`<div id="t3slot" style="height:${T3.node.offsetHeight||0}px;margin:${c.marginTop} 0 ${c.marginBottom}"></div>`)(getComputedStyle(T3.node))+lg;/* v1.46.5: el lugar guarda el alto del 3D; vacío, la página se encogía un instante y la pantalla brincaba al redibujar */
  T3.html=V3;T3.sig=sig;T3.node=null;return bar+V3+lg}
@@ -5603,7 +5756,7 @@ function render0(){const A=document.getElementById('app');if(me)AUO=false;if(!me
 let SQO=false;
 document.addEventListener('click',e=>{const b=e.target.closest('[data-sqo]');if(!b)return;SQO=!SQO;const h=b.closest('.hd');if(h)h.classList.toggle('sqo',SQO);b.setAttribute('aria-expanded',String(SQO));if(SQO){const q=document.getElementById('sq');if(q)try{q.focus()}catch(z){}}});
 document.addEventListener('focusout',e=>{const t=e.target;if(!t||t.id!=='sq'||t.value||V.v==='buscar')return;setTimeout(()=>{const a=document.activeElement;if(a&&a.closest&&a.closest('[data-sqo]'))return;SQO=false;const h=document.querySelector('.hd');if(h)h.classList.remove('sqo');const b=document.querySelector('[data-sqo]');if(b)b.setAttribute('aria-expanded','false')},150)});
-function go(s){if(me&&NAVK!=null)snapTake();let[v,...r]=String(s).split(':');/* v1.43.0: una pantalla que ya no existe (p. ej. «pent», guardada en una tablet) manda al inicio */if(!PG[v]){v=PISO?'piso':'inicio';r=[]}{const x=v==='lote'&&xk(r.join(':'));if(x){if(x.mq!==MQ&&mqBy(x.mq))mqSet(x.mq);return go('lote:'+x.lot)}}/* v1.25.0: lote de otra maquila → entra a esa maquila */if(v!==V.v)HIST={};/* v1.29.0: lo abierto en una orden (editar línea, fecha, borrar) no pasa a otra: escondía el formulario de la orden nueva */if(v!==V.v||r.join(':')!==String(V.id)){OA={};LED=null;MVTY=''}V={v,id:r.join(':')};ND=null;evc=null;msg='';FERR=null;MSGAT='';{const t=document.getElementById('toast');/* v1.36.0: un error de otra pantalla no se queda encima de esta */if(t&&t.className=='bad')t.style.display='none'}form=null;conf=null;uf=null;render();{const m=document.querySelector('main');if(m)m.scrollTop=0}}
+function go(s){{const m=/^f6:(.+)$/.exec(String(s));if(m)return f6Go(m[1])}if(me&&NAVK!=null)snapTake();let[v,...r]=String(s).split(':');/* v1.43.0: una pantalla que ya no existe (p. ej. «pent», guardada en una tablet) manda al inicio */if(!PG[v]){v=PISO?'piso':'inicio';r=[]}{const x=v==='lote'&&xk(r.join(':'));if(x){if(x.mq!==MQ&&mqBy(x.mq))mqSet(x.mq);return go('lote:'+x.lot)}}/* v1.25.0: lote de otra maquila → entra a esa maquila */if(v!==V.v)HIST={};/* v1.29.0: lo abierto en una orden (editar línea, fecha, borrar) no pasa a otra: escondía el formulario de la orden nueva */if(v!==V.v||r.join(':')!==String(V.id)){OA={};LED=null;MVTY=''}V={v,id:r.join(':')};ND=null;evc=null;msg='';FERR=null;MSGAT='';{const t=document.getElementById('toast');/* v1.36.0: un error de otra pantalla no se queda encima de esta */if(t&&t.className=='bad')t.style.display='none'}form=null;conf=null;uf=null;render();{const m=document.querySelector('main');if(m)m.scrollTop=0}}
 const g=i=>document.getElementById(i).value;
 function mv(){MSGAT='';const ty=g('ty');if(MVO.includes(ty))MVTY=ty;const s=g('sz'),k=+g('kg'),l=V.id;/* v1.36.0: el tipo ya no viene elegido («Salida a embarque» la registra la app al cerrar el embarque; a mano contaba doble) */if(!MVO.includes(ty))return fail('Elige el tipo de movimiento.','ty');if(!(k>0))return fail('Ingresa una cantidad mayor a 0.','kg');
 const nt=String((document.getElementById('mvn')||{}).value||'').replace(/[\u0000<>"'`&\\]/g,'').trim().slice(0,120);
@@ -5624,10 +5777,11 @@ function delLot(){const l=V.id;if(ST.B[l].some(b=>b.d!=null)){conf=null;toast('N
 function closeLot(l){const r=R_(l),c=calc(l);if(!c)return toast('Captura primero el conteo final.');r.closed=true;save();toast(`✔ Lote cerrado. Mortalidad calculada: ${f(c.dead)} kg (${c.p.toFixed(2)}%).`);render()}
 function closeP(i){const p=ST.P[i],bad=[];for(const l in ST.B)ST.B[l].forEach((b,n)=>{if(b.d===i&&!(b.c>0&&b.k))bad.push(`${l} #${n+1}`)});
  if(bad.length)return toast('Faltan datos en hieleras: '+bad.slice(0,4).join(', '));if(!boxesOf(i).length)return toast('Empaca hieleras para este envío antes de cerrar.');
- {const os=[...new Set(shipLinks(i).map(z=>z.o))],fx=os.map(o=>[o,f6Miss(o,true)]).find(z=>z[1].length);if(fx&&!confirm(`Falta en la hoja de empaque del ${fd(fx[0].etd)}: ${fx[1].map(k=>F6L[k].toLowerCase()).join(', ')}.\n\nLa hoja es requerida para el archivo. ¿Cerrar de todos modos? En el PDF saldrá marcada como incompleta.`))return}
+ /* v1.61.0 (usuario: «cerrar pide la hoja»; antes, 26/oct, solo preguntaba): con la hoja de empaque incompleta no se cierra; lleva a completarla */
+ {const os=[...new Set(shipLinks(i).map(z=>z.o))],fx=os.map(o=>[o,f6Miss(o,true)]).find(z=>z[1].length);if(fx){toast(`Falta en la hoja de empaque del ${fd(fx[0].etd)}: ${fx[1].map(k=>F6L[k].toLowerCase()).join(', ')}. Complétala para cerrar el embarque.`);return f6Go(fx[0].id)}}
  p.closed=true;const x=boxesOf(i),by=byCat(x.map(o=>o.b)),out=salidaAuto(p,x);const to=ST.U.filter(u=>u.notify).map(u=>u.email);
  const body=`Empaque cerrado: ${p.n}\nFecha: ${now()}\nCerrado por: ${me.name}\n${shipObs(p)?`\n*** INDICACIONES PARA LA CARGA: ${shipObs(p)} ***\n`:''}\nÓrdenes de empaque: ${[...new Set(shipLinks(i).map(z=>fd(z.o.etd)))].join(', ')}\nHieleras: ${p.h}\nPeso bruto: ${gross(p).toFixed(1)} kg\nLotes: ${[...new Set(x.map(o=>o.l))].map(lotNm).join(', ')}\n${shipByLot(i).map(a=>`  ${lotNm(a.l)}: ${a.h} ${a.h==1?'hielera':'hieleras'} · ${a.c} langostas · ${f(a.g,1)} kg · ${lzTxt(a.z)}`).join('\n')}\nCajas empacadas: ${x.length}\nLangostas: ${sent(i)} (${catTxt(by)})\n\n`+[...new Set(shipLinks(i).map(z=>z.o))].map(f6Txt).join('\n\n')+`\n\nDetalle por hielera:\n`+x.map(o=>`  ${o.l}: ${o.b.c} piezas ${rcN(o.b.k)}`).join('\n');
- const pdfn=pdfName('Embarque',p.n);ST.O.unshift({u:uidS(),subject:`[PROPESA] Informe de empaque ${p.n}`,t:now(),to,body:body+`\n\nAdjunto: ${pdfn}`,pn:p.n,att:pdfn,pu:p.u});save();toast(`✔ Empaque cerrado${out?`. Salieron ${f(out,1)} kg de los tanques`:''}.${p.sf?` ⚠ Faltó descontar ${f(p.sf.reduce((a,v)=>a+v[2],0),1)} kg: revisa los pendientes del embarque.`:mlCfg('emb').m=='btn'?' Manda el informe con «Enviar por correo».':''}`);render();mlAfter('emb','embu',p.u,{detalle:body})/* v1.49.0 */}
+ const pdfn=pdfName('Embarque',p.n);ST.O.unshift({u:uidS(),subject:`[PROPESA] Informe de empaque ${p.n}`,t:now(),to,body:body+`\n\nAdjunto: ${pdfn}`,pn:p.n,att:pdfn,pu:p.u});save();toast(`✔ Empaque cerrado${out?`. Salieron ${f(out,1)} kg de los tanques`:''}.${p.sf?` ⚠ Faltó descontar ${f(p.sf.reduce((a,v)=>a+v[2],0),1)} kg: revisa los pendientes del embarque.`:mlCfg('emb').m=='btn'?' Manda el informe con «Enviar por correo».':''}`);render();mlAfter('emb','embu',p.u,{detalle:body},1)/* v1.49.0; v1.61.0: al cerrar, siempre (force) */}
 /* v1.13.0 · Decisión del usuario (22/oct/2026; cambia la del 14/oct «las salidas se registran a mano»): al cerrar un embarque, sus
    hieleras salen solas del tanque. Un movimiento SALIDA_EMBARQUE por lote y talla (talla = categoría de la hielera; kg = kg de producto
    de su línea), marcado con rc 'E/<embarque>' para quitarlo al reabrir. Nunca deja un lote en negativo; lotes cerrados o sin entrada

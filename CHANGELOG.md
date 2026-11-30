@@ -1,5 +1,35 @@
 # Cambios
 
+## 1.62.0 · 30 de noviembre de 2026 · Débiles en tinas con seguimiento
+
+Plan `claude/PLAN_DEBILES_v1.62.0.md`. Respuestas del usuario: la débil sí cuenta en los kilos recibidos; al recuperarse se vuelve a pesar y lo que falte es merma; la muerta del proveedor va a la mortalidad del lote y la de PROPESA aparte; la campana avisa a los 2 días.
+
+- **Recepción:** «Débil» es un botón morado junto a las tallas; la débil se pesa en su tina. La casilla «Langosta débil (kg)» de «Lo que no entra a tinas» ya no sale (sí, en recepciones viejas que la traían).
+- **Formato 02:** la débil sale en su columna morada; «Viva» ya no la incluye y los kilos recibidos sí.
+- **Lote → Tinas → Débiles:** cada tina de débil con sus kg, si es del proveedor o de PROPESA, y cuántos días lleva. **«Revisar»:** kg que se sacan, recuperada (pesada otra vez, con su talla, a una tina nueva y ya se puede empacar), muerta; lo que falta es merma. **«Sigue débil»** la marca como revisada. **«Se debilitó…»:** pasa kg de una tina a una tina de débil de PROPESA.
+- **3D:** la tina de débil lleva listón morado; la de PROPESA, doble morado (y va en la leyenda).
+- **Precio de compra:** la débil se paga como se pesó en la recepción (mismo precio por kg); la recuperada no se cuenta dos veces.
+- **Mortalidad:** la débil del proveedor cuenta como recibida; la que muere o falta al volver a pesar va a la mortalidad del lote. La de PROPESA va aparte (se ve en el lote).
+- **Campana:** «Lote …: débil sin revisar» a los 2 días o más. «Planta y tanques» dice los kg de débil aparte.
+- La débil no se empaca ni sale en la hoja de lo disponible hasta que se recupera.
+- Pruebas: nueva `v162_t` (29 verificaciones); corrida completa TODO BIEN (100 grupos).
+
+## 1.61.0 · 29 de noviembre de 2026 · Correos solo con la versión final, correo con la marca, packing list en 1 hoja y Modo piso en columnas
+
+Pedidos del usuario: «el correo en el empaque se envía sin terminar de llenar todos los datos… debería ser la versión final, sin errores» · «en toda la app cualquier correo solo se mande en su etapa final; no quiero recibir correos con su PDF con valores incompletos» · «un poco más de branding, gratis» · «ata todos los cabos sueltos». Respuestas: cerrar el embarque pide la hoja; el Formato 02 espera la hora final; entran pruebas, packing list en 1 hoja, Modo piso en columnas y débiles (débiles: plan aparte); firma «Enviado por Admin el 29 de Noviembre, 7:37 p.m. desde PROPESA-APP.».
+
+- **Correos solo con la versión final, en toda la app:** un PDF solo se manda cuando está terminado. Formato 02: sin tinas en rojo, con hora final, temperaturas y sin avisos «Revisa este dato». Packing list: todas las hieleras, ninguna sin piezas o color, y la hoja de empaque completa. Informe de embarque: embarque cerrado y sus packing list terminados. Temperatura: con lecturas.
+- **Empaque terminado:** el correo ya no sale al guardar la última hielera (la hoja seguía vacía). Sale cuando están las hieleras **y** la hoja completa, lo que pase al último, y una sola vez.
+- **Recepción terminada:** si se guarda con una tina en rojo o sin hora final, el correo espera; se abre solo cuando la recepción queda terminada.
+- **Botón «Enviar por correo», Reintentar y Volver a enviar:** si falta algo, el borrador dice qué («Hoja de empaque del 29/11/2026: falta no. de placas, chofer…») con **«Completar ›»**, y no deja enviar. «+ Agregar PDF» solo ofrece PDF terminados. «Enviar solo» tampoco manda nada a medias.
+- **Cerrar el embarque pide la hoja de empaque completa** (antes solo preguntaba). Si falta algo, lleva a la hoja y lo marca. En Modo piso, el paso 3 dice «Falta la hoja de empaque» con «Completar hoja».
+- **Correo con la marca de PROPESA** (gratis en Resend): franja azul marino con el logo, el paso y la maquila, título grande, los datos en tabla (hieleras, piezas, peso bruto, consignatario, placas, chofer), los PDF adjuntos, botón «Abrir PROPESA-APP» y pie con la razón social. Va también en texto. Mensajes de inicio con más datos (recepción: lote, kilos, tinas y horario).
+- **Firma nueva:** «Enviado por Admin el 29 de Noviembre, 7:37 p.m. desde PROPESA-APP.» (las firmas guardadas en Administración → Correos se cambian solas).
+- **Copia local o de prueba:** el borrador ya no se abre solo (ahí el correo no puede salir).
+- **Packing list en 1 hoja:** con un consignatario cabe en una hoja hasta con 40 hieleras y 30 tinas (datos de la hoja en 4 columnas, sin tablas repetidas, tinas de origen compactas).
+- **Modo piso, todas las hieleras en columnas de 10** (como la vista completa), en el recuadro que se desliza.
+- Pruebas: **TODO BIEN, 99 grupos y 4381 verificaciones** (antes fallaban ~38). Nueva `correo_final_t` y `correo_servidor_t` revisa el HTML; se pusieron al día las pruebas viejas que ya no coincidían con cambios pedidos; ajustadas las que cierran embarques sin hoja y las que esperaban el correo al guardar la última hielera o la recepción incompleta.
+
 ## 1.60.1 · 29 de noviembre de 2026 · «Producto y empaque» en un plegable y Empaque en columnas, con todas las hieleras
 
 Pedidos del usuario (con fotos): «all this info consolidated into one dropdown tab… type in how much we are working with and leave examples» · «wide screen looks bad, it should use the space to show more panels» · «hieleras should list in columns not rows» · piso iba en la hielera 9 y el empacador ya le dictaba la 15, que no salía (eligió «ver todas en columnas»).
