@@ -7,10 +7,11 @@ Pedido del usuario (8/nov/2026, v1.42.0): «estructura nuestro propio diccionari
 | **Recepción** | El primer paso del flujo: cuando llega la langosta del proveedor y se pesa por tinas. Antes se llamaba «Entrada». | Entrada |
 | **Lote de recepción** (o **lote**) | Lo que llegó de un proveedor en una recepción. Código `WLR` + clave del proveedor + fecha `ddmmaa` (ej. `WLRCO081126`); la app lo propone. | — |
 | **Lote sin recepción** | Lote que se empezó a empacar antes de registrar su recepción. Se completa con «Completar ›». | Lote sin entrada |
-| **Tanque** | T1 a T6. Cada uno tiene 30 tinas. | — |
-| **Tina** | Recipiente numerado dentro de un tanque. T1 = tinas 1–30, T2 = 31–60, T3 = 61–90, T4 = 91–120, T5 = 121–150, T6 = 151–180. **Una tina = un lote y una talla.** Se dice «tanque 6, tina 140». | Canasta, caja (en el tanque) |
+| **Tanque** | T1 a T6. Cada uno tiene 30 tinas de base y puede llevar hasta 47 con «+ Agregar tina» (v1.60.0). | — |
+| **Tina** | Canasta gris dentro de un tanque. **No tiene número físico**: se marca con su peso, el listón de su proveedor y el listón de su talla (v1.60.0, usuario). En pantalla se llama por su lugar en el tanque: «T2 · tina 3» (`tnNm`). Por dentro guarda un lugar fijo: 1–180 = las 30 de base de cada tanque, 181–282 = las extra (`tnTk`, `tnPos`, `tnAt`). **Una tina = un lote y una talla.** | Canasta, caja (en el tanque); «tina 140» |
 | **Kg en tina** | El peso exacto que se escribió para esa tina (ej. 34.95 kg). Baja cuando se saca para empacar; en 0 kg la tina queda libre. | Kg por caja |
-| **Talla** | La categoría por peso de cada maquila (nombre, rango y color propios). Ej. Chica 491-610 g. | — |
+| **Talla** | La categoría por peso de cada maquila (nombre, rango y color propios). Desde la v1.60.0, los rangos del letrero de la planta: Chica 0-650 g (sin listón), Mediana 651-850 (listón rojo), Grande 851-1250 (verde), Jumbo 1251-UP (amarillo). La clave interna sigue siendo la de antes (ej. `491-610`). | — |
+| **Listón** | Marca de color en la tina: uno del proveedor (color en Catálogos → Proveedores) y uno de la talla. Se ven en la planta 3D. | Cinta, marcador |
 | **Langosta viva** | Lo que va en tinas. | — |
 | **Langosta muerta** | Se pesa aparte; se descuenta y se regresa al proveedor. No va en tinas. | — |
 | **Langosta débil** | Se pesa aparte. No va en tinas. | — |

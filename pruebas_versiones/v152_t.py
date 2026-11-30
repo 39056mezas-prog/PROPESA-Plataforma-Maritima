@@ -62,7 +62,7 @@ with sync_playwright() as p:
     d = pg.evaluate(POS)
     ok(d['side'], 'Con el teclado abierto siguen dos por renglón')
     hs = pg.evaluate("[...document.querySelectorAll('tbody.pkv10 tr.pkcolh')].map(t=>t.textContent.trim())")
-    ok(hs == ['1–10', '11–20', '21–30', '31–40', '41–50', '51–60'], 'Un encabezado por cada 10')
+    ok(hs == ['1–2'], 'Un encabezado por cada 10 (v1.60.0: a la vista solo la que se llena y la siguiente)')
     for k in ['1', '2']: pg.locator('.kpk button', has_text=k).first.click()
     pg.locator('.kpc button', has_text='Rojo').first.click(); pg.wait_for_timeout(300)
     for k in ['9']: pg.locator('.kpk button', has_text=k).first.click()

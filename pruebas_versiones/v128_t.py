@@ -55,11 +55,11 @@ with sync_playwright() as p:
         pg = b.new_page(viewport={'width': vw[0], 'height': vw[1]}); pg.on('pageerror', lambda e: errs.append(str(e)))
         entrar(pg, '1'); oid = pg.evaluate(NUEVA); O = f"ST.OR.find(o=>o.id=={oid})"; L = f"{O}.lines[0]"
         pg.evaluate(f"PE.lot=openLots()[0];go('pemp:{oid}.1')"); pg.wait_for_timeout(150)
-        chk(pg.locator('.pbx').count() == 4, f'{vw} piso: 4 lugares de hielera')
+        chk(pg.locator('.pbx').count() == 2, f'{vw} piso: 2 lugares de hielera a la vista de 4 (v1.60.0)')
         chk(pg.locator(f'[data-pe="all:{D}"]').count() == 0 and pg.locator('[data-pe="all:R"]').count() == 1, f'{vw} piso: «Poner a todas» ya no trae Gris')
         chk(pg.locator(f'#kpad [data-kp="k:{D}"]').count() == 0, f'{vw} piso: el teclado ya no trae Gris')
         pg.fill('#gx_c', '18'); pg.click('[data-gx=add]'); pg.wait_for_timeout(120)
-        chk(pg.evaluate(f"ordGx({O},{L}).length") == 1 and pg.locator('.pbx').count() == 4 and pg.locator('.pbx.sv').count() == 0, f'{vw} piso: la gris se agrega aparte y no ocupa un lugar')
+        chk(pg.evaluate(f"ordGx({O},{L}).length") == 1 and pg.locator('.pbx').count() == 2 and pg.locator('.pbx.sv').count() == 0, f'{vw} piso: la gris se agrega aparte y no ocupa un lugar')
         chk('0' in pg.inner_text('.pkn2 b') and '18 piezas' in pg.inner_text('#gxc'), f'{vw} piso: siguen 0 completadas y la gris sale en extras')
         pg.close()
     b.close()

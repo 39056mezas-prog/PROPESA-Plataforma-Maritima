@@ -71,10 +71,10 @@ with sync_playwright() as p:
     # ---------- 1e · vista completa: la fila que ya no cabe se ve en rojo
     ctx,pg=start(b,'admin@propesa.mx','admin123','empacar:3.1',vw=(1180,900),touch=False)
     pg.evaluate("localStorage.setItem('propesa-kp','0');KPON=false;render()");pg.click('[data-pk="lot:WLRCO061026B"]');pg.wait_for_timeout(100)
-    pg.fill('#pk_c0','20');pg.fill('#pk_c1','21');pg.fill('#pk_c2','22')
-    pg.evaluate(f"document.activeElement.blur();({REMOTE})(30,'V',0)");pg.wait_for_timeout(150)
+    pg.fill('#pk_c0','20');pg.fill('#pk_c1','21')  # v1.60.0: solo salen la hielera que se llena y la siguiente
+    pg.evaluate(f"document.activeElement.blur();({REMOTE})(30,'V',0);({REMOTE})(30,'V',0)");pg.wait_for_timeout(150)
     ov=pg.locator('.pkover')
-    chk(ov.count()==1 and '22 piezas' in ov.inner_text(),'vista completa: la captura que ya no cabe sale en rojo: '+(ov.inner_text() if ov.count() else ''))
+    chk(ov.count()==1 and '21 piezas' in ov.inner_text(),'vista completa: la captura que ya no cabe sale en rojo: '+(ov.inner_text() if ov.count() else ''))
     pg.click('[data-pk="k:0:R"]');pg.wait_for_timeout(200)
     chk(pg.locator('.pkover').count()==1,'vista completa: después de guardar una, la que no cabe sigue a la vista')
     pg.click('[data-pk^="drop:"]');pg.wait_for_timeout(150)
