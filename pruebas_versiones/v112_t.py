@@ -65,18 +65,19 @@ with sync_playwright() as p:
         pg.fill('#no_etd', '20/10/2026'); pg.click('[data-oa=new]'); oid = pg.evaluate('+V.id'); O = f"ST.OR.find(o=>o.id=={oid})"
         chk(pg.evaluate(f"{O}.etd") == '2026-10-20', f'{vw} la orden se crea con la fecha escrita')
         chk('Falta el destino' in pg.inner_text('#app') and 'Sin líneas' not in pg.inner_text('#app'), f'{vw} el aviso dice «Falta el destino»')
+        pg.evaluate("document.querySelectorAll('details[data-fold=ln-emp]').forEach(d=>d.open=true)");
         ys = pg.evaluate("['ol_z0','ol_z3','ol_n','ol_kp','ol_tar','ol_cc'].map(i=>document.getElementById(i).getBoundingClientRect().top)")
         chk(ys[0] <= ys[2] and ys[2] < ys[3] + 1 and ys[4] >= ys[2], f'{vw} primero las tallas y el total; después producto, tarimas y cartón: {ys}')
         chk(pg.locator('.lnemp #ol_tar').count() == 1 and pg.locator('.lnemp #ol_cc').count() == 1, f'{vw} tarimas y cartón van en su propio apartado')
         pg.fill('#ol_z0', '10'); pg.fill('#ol_z1', '5')
         chk(pg.input_value('#ol_n') == '15' and pg.evaluate("document.getElementById('ol_n').readOnly"), f'{vw} el total sale solo de las tallas: {pg.input_value("#ol_n")}')
         pg.fill('#ol_z1', ''); chk(pg.input_value('#ol_n') == '10', f'{vw} y se actualiza al cambiarlas')
-        pg.fill('#ol_z1', '5'); pg.fill('#ol_tar', '1'); pg.click('[data-oa=ln]'); pg.wait_for_timeout(80)
+        pg.fill('#ol_z1', '5'); pg.evaluate("document.querySelectorAll('details[data-fold=ln-emp]').forEach(d=>d.open=true)"); pg.fill('#ol_tar', '1'); pg.click('[data-oa=ln]'); pg.wait_for_timeout(80)
         l = pg.evaluate(f"{O}.lines[0]"); chk(l['boxes'] == 15 and l['z'] == [10, 5, 0, 0, 0], f'{vw} la línea guarda total 15 y sus tallas: {l}')
         # sin tallas: se escribe el total
         o2 = pg.evaluate("(()=>{const o={id:uidN(),etd:'2026-10-21',lines:[],sh:{}};ST.OR.push(o);save();return o.id})()"); pg.evaluate(f"go('orden:{o2}')")
         chk(not pg.evaluate("document.getElementById('ol_n').readOnly"), f'{vw} sin tallas el total se puede escribir')
-        pg.fill('#ol_n', '4'); pg.fill('#ol_tar', '0'); pg.click('[data-oa=ln]'); pg.wait_for_timeout(80)
+        pg.fill('#ol_n', '4'); pg.evaluate("document.querySelectorAll('details[data-fold=ln-emp]').forEach(d=>d.open=true)"); pg.fill('#ol_tar', '0'); pg.click('[data-oa=ln]'); pg.wait_for_timeout(80)
         l2 = pg.evaluate(f"ST.OR.find(o=>o.id=={o2}).lines[0]"); chk(l2 and l2['boxes'] == 4 and 'z' not in l2, f'{vw} se guarda una línea sin tallas (tallas opcionales): {l2}')
         si = pg.evaluate(f"ST.OR.find(o=>o.id=={o2}).sh['PVG|0']")
         chk(not any('tallas' in x for x in pg.evaluate(f"shipIssues({si}).map(x=>x.t)")), f'{vw} el embarque no avisa de tallas mientras se empaca')

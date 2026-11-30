@@ -1,5 +1,5 @@
-# v1.52.0 · Empaque en tablet y pantallas medianas: hieleras como tarjetas angostas, una junto a otra (1 2 / 3 4 …).
-# En celular y computadora grande siguen las columnas de 10 de arriba abajo (v1.48.0). Correr: python3 -I pruebas_versiones/v152_t.py → «TODO BIEN».
+# v1.52.0 ponía tarjetas en renglones en tablet; v1.60.1 (pedido del usuario) regresa las columnas de 10 en todas las pantallas.
+# v1.60.1: también en computadora grande (pedido del usuario). En celular siguen las columnas de 10 de arriba abajo (v1.48.0). Correr: python3 -I pruebas_versiones/v152_t.py → «TODO BIEN».
 import os, sys, subprocess, time, socket
 from playwright.sync_api import sync_playwright
 
@@ -40,19 +40,15 @@ with sync_playwright() as p:
         if x.count(): x.first.click(); pg.wait_for_timeout(300)
         return pg
 
-    print('1 · Tablet y pantallas medianas: una junto a otra')
-    for w in (768, 820, 1024, 1160, 1280):
-        pg = page(w, 8, True); d = pg.evaluate(POS)
-        ok(d['side'] and d['w'] < d['tw'] * 0.6, f'{w} px: la hielera 2 va a la derecha de la 1 y la tarjeta es angosta ({int(d["w"])} de {int(d["tw"])} px)')
-        ok(abs(d['hw'] - d['tw']) < 2, f'{w} px: el encabezado «1–8» va a todo lo ancho')
-        ok(pg.evaluate("document.documentElement.scrollWidth-innerWidth") <= 1, f'{w} px: sin desborde')
-        if w == 1024: pg.screenshot(path=f'{OUT}/v152_1024.png')
-        pg.close()
-
-    print('2 · Celular y computadora grande: columnas de 10 como antes')
-    for w in (390, 1440):
-        pg = page(w, 8, w < 1000); d = pg.evaluate(POS)
+    print('1 · v1.60.1 (pedido del usuario): columnas de 10 de arriba abajo en todas las pantallas, angostas')
+    for w in (390, 768, 1024, 1280, 1440, 1600, 1920):
+        pg = page(w, 28, w < 1300); d = pg.evaluate(POS)
         ok(d['below'], f'{w} px: la hielera 2 va abajo de la 1')
+        if w > 640:
+            c = pg.evaluate("(()=>{const r=[...document.querySelectorAll('tbody.pkv10 tr:not(.pkcolh)')].map(t=>t.getBoundingClientRect());return [r[0].left,r[10].left,r[0].width,r[10].top-r[0].top]})()")
+            ok(c[1] > c[0] + 10 and abs(c[3]) < 4 and c[2] <= 14 * 16 + 1, f'{w} px: la 11 empieza otra columna junto a la 1 y la columna no se estira ({int(c[2])} px)')
+        ok(pg.evaluate("document.documentElement.scrollWidth-innerWidth") <= 1, f'{w} px: sin desborde')
+        if w in (1024, 1600): pg.screenshot(path=f'{OUT}/v152_{w}.png')
         pg.close()
 
     print('3 · Con el teclado abierto y 60 hieleras')
@@ -60,9 +56,9 @@ with sync_playwright() as p:
     pg.click('[data-pkkp], .pkkpb') if pg.locator('.pkkpb').count() else None
     pg.wait_for_timeout(300)
     d = pg.evaluate(POS)
-    ok(d['side'], 'Con el teclado abierto siguen dos por renglón')
+    ok(d['below'], 'Con el teclado abierto siguen en columna')
     hs = pg.evaluate("[...document.querySelectorAll('tbody.pkv10 tr.pkcolh')].map(t=>t.textContent.trim())")
-    ok(hs == ['1–2'], 'Un encabezado por cada 10 (v1.60.0: a la vista solo la que se llena y la siguiente)')
+    ok(hs[:2] == ['1–10', '11–20'] and len(hs) == 6, f'Un encabezado por cada 10, las 60 a la vista (v1.60.1): {hs}')
     for k in ['1', '2']: pg.locator('.kpk button', has_text=k).first.click()
     pg.locator('.kpc button', has_text='Rojo').first.click(); pg.wait_for_timeout(300)
     for k in ['9']: pg.locator('.kpk button', has_text=k).first.click()

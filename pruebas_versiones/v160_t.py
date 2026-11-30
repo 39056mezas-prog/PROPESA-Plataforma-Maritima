@@ -2,7 +2,7 @@
 1. Tinas: «T2 · tina 3» (tnNm); 30 de base y hasta 47 por tanque (las extra usan lugares 181–282); tnClean acepta hasta 282.
 2. Recepción: solo las tinas de esta recepción + una vacía; las de otros lotes se cuentan, no se dibujan; con una a medias se guardan
    las completas y la de a medias queda en rojo; tanque con sus 30: aviso, «+ Agregar tina extra» (31, 32…) y «Seguir en T…».
-3. Empaque (vista completa y Modo piso): solo la hielera que se llena y la siguiente; guardar con una a medias guarda las completas.
+3. Empaque (Modo piso): solo la hielera que se llena y la siguiente (vista completa: todas desde la v1.60.1, en orden); guardar con una a medias guarda las completas.
 4. 3D: cada tina lleva el listón del proveedor y el de la talla (Chica sin listón); leyenda; tanque con extras en 3 filas.
 5. Proveedores: «Color del listón» en Catálogos; colores de inicio del letrero.
 6. Rangos del letrero (Chica 0-650 …); una lista vieja de maquila se pasa sola; lo que escribe el administrador se respeta.
@@ -112,13 +112,13 @@ with sync_playwright() as p:
             chk(pg.locator('.pbx.sv').count() == 2 and pg.locator('.pbx:not(.sv)').count() == 2, f'{tag}: 2 guardadas (en chico) y las 2 que siguen')
         else:
             J(pg, f"go('empacar:{oid}.1')"); pg.wait_for_timeout(400)
-            chk(pg.locator('.pkrow').count() == 2 and 'Faltan 8' in pg.inner_text('.pkmore'), f'{tag}: solo 2 filas de hieleras, no las 8')
+            chk(pg.locator('.pkrow').count() == 8 and pg.locator('.pkmore').count() == 0, f'{tag}: v1.60.1 salen las 8 hieleras en columnas (el usuario lo pidió)')
             pg.fill('#pk_c0', '18'); pg.wait_for_timeout(30); pg.fill('#pk_c1', '22'); pg.click('[data-pk="k:1:B"]'); pg.wait_for_timeout(250)
-            chk(len(J(pg, f"ordPk(ST.OR[0],ST.OR[0].lines[0])")) == 1, f'{tag}: la hielera completa se guarda sola')
+            chk(len(J(pg, f"ordPk(ST.OR[0],ST.OR[0].lines[0])")) == 0, f'{tag}: v1.60.1 la 2 espera a la 1 (se guardan en orden)')
             pg.evaluate("document.querySelector('[data-pk=addall]').click()"); pg.wait_for_timeout(250)
             chk(pg.locator('.pkrow.is-bad').count() == 1 and pg.locator('#nzt').count() == 1 and pg.input_value('#pk_c0') == '18', f'{tag}: «Guardar» con una a medias: se queda en rojo con su aviso, sin perder lo escrito')
             pg.click('#nzt [data-pk^="nz:"] >> nth=0'); pg.wait_for_timeout(250)
-            chk(len(J(pg, f"ordPk(ST.OR[0],ST.OR[0].lines[0])")) == 2, f'{tag}: al tocar su categoría se guarda')
+            chk(J(pg, f"ordPk(ST.OR[0],ST.OR[0].lines[0]).map(x=>x.b.c)") == [18, 22], f'{tag}: al tocar su categoría se guarda, y la 2 que esperaba se guarda detrás')
         chk(J(pg, "document.documentElement.scrollWidth<=innerWidth"), f'{tag}: sin desbordes')
         pg.close()
     b.close()

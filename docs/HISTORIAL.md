@@ -1141,3 +1141,11 @@ El usuario pidió quitar las tarjetas por talla (`.zrows`, `zCells`) y dejar la 
 **Hecho:** ver CHANGELOG 1.59.0. Detalles técnicos: `l.bw` en la línea (lnBw/lnHw, lnC, lnX, lnDraft, lnRead, OD/LED, `data-edf` en `data-edl`); `tTop` en `pkGrid`; `allFree` empieza por `RT.tk`; PdfRep `stats` (etiqueta en 1–2 renglones) y `table` (letra del encabezado por columna, `hf`/`hls`).
 **Ojo:** la prueba se hace en Empaque, no en Recepción (el usuario lo aclaró: lo que manda es una lista de empaque).
 
+---
+
+### Ronda v1.60.1 · 29 de noviembre de 2026
+
+- El usuario mandó foto de «Producto y empaque» en la orden: pidió juntarlo en un plegable y escribir los números con ejemplos. Hecho (`fold('ln-emp')`, `empSum`, `bwHint`, `dNum`; se quitó `kpOpts`).
+- Mandó foto de Empaque en pantalla ancha: una hielera por renglón a todo lo ancho. Luego pidió «hieleras should list in columns not rows». Eligió columnas de 10 en todas las pantallas (se quitó la regla de renglones de la v1.52.0) y columnas angostas.
+- Preguntó qué hacer cuando el empacador va adelante (piso en la 9, le dictan la 15 y no aparece). Eligió «ver todas en columnas» (vista completa). Se encontró que guardar la 15 antes la habría numerado como 9: ahora se guarda en orden (la adelantada espera escrita y se guarda sola detrás de la 14).
+- Pruebas: `v1601_t` (45) TODO BIEN, `v152_t` TODO BIEN, `v160_t` y `categoria_completada_t` OK. Se comparó contra la v1.60.0 original las 36 pruebas que tocan Empaque u órdenes: iguales, salvo `envios_t` (se cae un renglón antes por el mismo borrador de correo). Las demás que tocan la orden fallan igual que la v1.60.0 original en este equipo (borrador de correo que tapa los clics); `ordenes_t` y `envios_t` se caen en otro renglón por el mismo borrador.

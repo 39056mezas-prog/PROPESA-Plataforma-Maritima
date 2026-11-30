@@ -131,6 +131,7 @@ Extras (no están en `correr_todo.sh`):
 Revisa que las llaves del `<style>` de `index.html` cuadren. Una «}» de más pasa desapercibida en Chrome, pero hace que la capa CPX del iPad viejo deje de leer el resto del CSS. Correr después de tocar el CSS: `python3 -I pruebas/css_llaves_t.py`.
 
 ## v159_t.py y readme_version_t.py (v1.59.0)
+- `v1601_t.py`: «Producto y empaque» en un plegable (cerrado con resumen, casillas con «Ej.», el resumen y lo calculado cambian al escribir, un error abre el plegable, kg vacío = 16) en 1280, 768 y 390; Empaque con 28 hieleras a la vista y la 15 llenada antes que la 9–14: espera en su lugar y se guarda como la 15 (1568 y 1024).
 - `v159_t.py`: el packing list real del 26/11/26 (Abel, 28 hieleras) empacado sin recepción («Empacar sin lote») en vista completa 1280, Modo piso 1024 y celular 390: las 28 hieleras iguales al papel; 19/493 · 6/126 · 3/50; «Peso por hielera llena» vacío = 529.2 kg, 19.5 (o «19,5») = 546.0 kg en la orden, la hoja, el embarque y el PDF, con 448 kg netos; error junto al campo; «Cambiar peso ›» de la hoja lleva a la casilla; `lnX` ignora pesos raros de otro equipo; empaque terminado con la lista antes que la tarima y sin desborde; PDF sin encabezados partidos; Recepción: tocar T5 (o T2) pone ahí la tina activa (1280, 1024, 768).
 - `readme_version_t.py` (sin servidor): el distintivo y «Versión actual» del README y `APPV` son la primera versión del CHANGELOG.
 
