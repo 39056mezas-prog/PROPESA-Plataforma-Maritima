@@ -49,7 +49,7 @@ with sync_playwright() as p:
     chk('TPE' in cities and 'CAN' not in cities, 'la orden ofrece TPE y ya no CAN (oculto)')
     pg.select_option('#ol_city', 'PVG'); pg.wait_for_timeout(80)
     chk('Chaozhixin' not in pg.inner_text('#ol_cons'), 'un consignatario oculto ya no se ofrece')
-    pg.select_option('#ol_city', 'TPE'); pg.wait_for_timeout(80); pg.select_option('#ol_cons', str(n - 1)); pg.fill('#ol_z0', '5'); pg.fill('#ol_tar', '0'); pg.click('[data-oa=ln]'); pg.wait_for_timeout(120)
+    pg.select_option('#ol_city', 'TPE'); pg.wait_for_timeout(80); pg.select_option('#ol_cons', str(n - 1)); pg.fill('#ol_z0', '5'); pg.evaluate("document.querySelectorAll('details[data-fold=ln-emp]').forEach(d=>d.open=true)"); pg.fill('#ol_tar', '0'); pg.click('[data-oa=ln]'); pg.wait_for_timeout(120)
     chk(pg.evaluate("ST.P.some(p=>p.n.startsWith('TPE · OCEAN SPACE'))"), 'el embarque nace como «TPE · OCEAN SPACE · …»')
     r = pg.evaluate("(async()=>{try{const o=ST.OR[ST.OR.length-1];const d=await pdfMake('ord',o.id);return !!d&&d.u8.length>1000}catch(e){return String(e)}})()")
     chk(r is True, f'el PDF de la orden sale con el consignatario nuevo ({r})')

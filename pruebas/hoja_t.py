@@ -31,7 +31,7 @@ with sync_playwright() as p:
         entrar(pg, 'admin@propesa.mx', 'admin123')
         pg.evaluate("go('ordenes')"); pg.fill('#no_etd', '2026-10-20'); pg.click('[data-oa=new]'); oid = pg.evaluate('+V.id')
         for j, n in enumerate([2, 1]):
-            (pg.locator('[data-oa=add]').count() and pg.click('[data-oa=add]')); pg.select_option('#ol_city', 'PVG'); pg.select_option('#ol_cons', index=j); pg.fill('#ol_n', str(n)); pg.fill('#ol_z1', str(n)); pg.fill('#ol_tar', '1'); pg.click('[data-oa=ln]'); pg.wait_for_timeout(80)
+            (pg.locator('[data-oa=add]').count() and pg.click('[data-oa=add]')); pg.select_option('#ol_city', 'PVG'); pg.select_option('#ol_cons', index=j); pg.fill('#ol_n', str(n)); pg.fill('#ol_z1', str(n)); pg.evaluate("document.querySelectorAll('details[data-fold=ln-emp]').forEach(d=>d.open=true)"); pg.fill('#ol_tar', '1'); pg.click('[data-oa=ln]'); pg.wait_for_timeout(80)
         O = f"ST.OR.find(o=>o.id=={oid})"
         chk(pg.locator('#f6card').count() == 1, f'{vw} la orden muestra la hoja de empaque (Formato 06)')
         t = pg.inner_text('#f6card')

@@ -27,7 +27,7 @@ with sync_playwright() as p:
     pg.on('dialog', lambda d: d.accept())
     pg.goto(BASE); pg.evaluate(FIX); pg.reload(); login(pg, 'admin@propesa.mx'); pg.evaluate("mqSet(1)")
     recibir(pg, 'WLRCO261026', pv='1', kz=['200'], tt='58')
-    pg.evaluate("go('ordenes')"); pg.fill('#no_etd', '26/10/2026'); pg.click('[data-oa=new]'); pg.select_option('#ol_city', 'PVG'); pg.fill('#ol_z0', '2'); pg.fill('#ol_tar', '0'); pg.click('[data-oa=ln]'); pg.wait_for_timeout(120)
+    pg.evaluate("go('ordenes')"); pg.fill('#no_etd', '26/10/2026'); pg.click('[data-oa=new]'); pg.select_option('#ol_city', 'PVG'); pg.fill('#ol_z0', '2'); pg.evaluate("document.querySelectorAll('details[data-fold=ln-emp]').forEach(d=>d.open=true)"); pg.fill('#ol_tar', '0'); pg.click('[data-oa=ln]'); pg.wait_for_timeout(120)
     pg.evaluate("ST.CC={0:'#2563eb'};syncShipIdx(0);save();go('emb:0')"); pg.wait_for_timeout(100)
     chk(pg.evaluate("ST.P[0].col") == '#2563eb' and pg.locator('#emb_tp').count() == 0, 'el envío toma el color de su consignatario; ya no hay tape por envío')
     # empacar y cerrar

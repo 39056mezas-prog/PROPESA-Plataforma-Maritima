@@ -28,7 +28,7 @@ with sync_playwright() as p:
     pg.goto(BASE); pg.evaluate(FIX); pg.reload(); login(pg, 'admin@propesa.mx'); pg.evaluate("mqSet(1)")
     lot(pg, A, '200', '26/10/2026'); lot(pg, B_, '150', '25/10/2026')
     chk(pg.evaluate("ST.R.length") == 2, 'dos lotes capturados')
-    pg.evaluate("go('ordenes')"); pg.fill('#no_etd', '26/10/2026'); pg.click('[data-oa=new]'); pg.select_option('#ol_city', 'PVG'); pg.fill('#ol_z0', '3'); pg.fill('#ol_tar', '0'); pg.click('[data-oa=ln]'); pg.wait_for_timeout(150)
+    pg.evaluate("go('ordenes')"); pg.fill('#no_etd', '26/10/2026'); pg.click('[data-oa=new]'); pg.select_option('#ol_city', 'PVG'); pg.fill('#ol_z0', '3'); pg.evaluate("document.querySelectorAll('details[data-fold=ln-emp]').forEach(d=>d.open=true)"); pg.fill('#ol_tar', '0'); pg.click('[data-oa=ln]'); pg.wait_for_timeout(150)
     pg.evaluate("go('empaque')"); pg.locator('[data-go^="empacar:"]').first.click(); pg.wait_for_timeout(100)
     pg.click(f'[data-pk="lot:{A}"]'); pg.wait_for_timeout(80)
     for _ in range(2): pg.fill('#pk_c0', '28'); pg.click('#pkr0 [data-pk="k:0:B"]'); pg.wait_for_timeout(100)

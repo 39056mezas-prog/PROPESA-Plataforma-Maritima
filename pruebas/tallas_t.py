@@ -42,7 +42,7 @@ with sync_playwright() as p:
     pg.evaluate("go('ordenes')"); pg.fill('#no_etd', '26/10/2026'); pg.click('[data-oa=new]'); pg.select_option('#ol_city', 'PVG')
     # v1.25.0 (usuario, 29/oct): la despatada es merma: la orden ya no la pide (en Empaque la Gris se agrega como extra, v1.28.0)
     chk(pg.locator('#ol_z4').count() == 0 and pg.locator('#ol_z0').count() == 1, 'la orden ya no pide hieleras de Despatada')
-    pg.fill('#ol_n', '2'); pg.fill('#ol_tar', '0'); pg.click('[data-oa=ln]'); pg.wait_for_timeout(150)
+    pg.fill('#ol_n', '2'); pg.evaluate("document.querySelectorAll('details[data-fold=ln-emp]').forEach(d=>d.open=true)"); pg.fill('#ol_tar', '0'); pg.click('[data-oa=ln]'); pg.wait_for_timeout(150)
     chk(pg.evaluate("ST.OR[0].lines[0].boxes") == 2, 'la orden guarda 2 hieleras (sin tallas)')
     pg.evaluate("go('empaque')"); pg.locator('[data-go^="empacar:"]').first.click(); pg.wait_for_timeout(150)
     # v1.28.0 (usuario, 29/oct): la Gris ya no se elige en el teclado ni en las hieleras; se agrega aparte como extra

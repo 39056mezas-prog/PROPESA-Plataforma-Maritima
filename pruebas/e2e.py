@@ -29,7 +29,7 @@ with sync_playwright() as p:
     def mk(etd):
         pg.click('.sb [data-go=ordenes]');pg.fill('#no_etd',etd);pg.click('[data-oa=new]')
     def addline(cli,n,city='PVG'):
-        (pg.locator('[data-oa=add]').count() and pg.click('[data-oa=add]'));pg.select_option('#ol_city',city);pg.fill('#ol_n',str(n));pg.fill('#ol_z0',str(n));pg.fill('#ol_tar','0');pg.click('[data-oa=ln]')
+        (pg.locator('[data-oa=add]').count() and pg.click('[data-oa=add]'));pg.select_option('#ol_city',city);pg.fill('#ol_n',str(n));pg.fill('#ol_z0',str(n));pg.evaluate("document.querySelectorAll('details[data-fold=ln-emp]').forEach(d=>d.open=true)"); pg.fill('#ol_tar','0');pg.click('[data-oa=ln]')
     mk('2026-10-12');addline('HXH',3)
     tx=pg.inner_text('#app');chk('3 hieleras · 48 kg neto · 56.7 kg de peso bruto' in tx and '2138.4' not in tx,'orden: peso bruto = hieleras × (1.4 + 1.5 + 16), sin tarimas ni cartón: 56.7 kg')
     chk(abs(pg.evaluate("ST.P[0].exp")-56.7)<1e-9,'el embarque espera el mismo peso bruto que la orden (56.7 kg)')

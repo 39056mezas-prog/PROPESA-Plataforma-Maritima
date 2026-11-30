@@ -26,7 +26,7 @@ def pdf(pg, k, a):
     return pg.evaluate("([k,a])=>(async()=>{try{const d=await pdfMake(k,a);let s='';d.u8.forEach(c=>s+=String.fromCharCode(c));return s}catch(e){return 'ERR '+e}})()", [k, a])
 def flow(pg, lot, pfx):
     recibir(pg, lot, pv='1', kz=['200', '120'], fecha='26/10/2026', tt='58')
-    pg.evaluate("go('ordenes')"); pg.fill('#no_etd', '26/10/2026'); pg.click('[data-oa=new]'); pg.select_option('#ol_city', 'PVG'); pg.fill('#ol_z0', '1'); pg.fill('#ol_z1', '1'); pg.fill('#ol_tar', '0'); pg.click('[data-oa=ln]'); pg.wait_for_timeout(150)
+    pg.evaluate("go('ordenes')"); pg.fill('#no_etd', '26/10/2026'); pg.click('[data-oa=new]'); pg.select_option('#ol_city', 'PVG'); pg.fill('#ol_z0', '1'); pg.fill('#ol_z1', '1'); pg.evaluate("document.querySelectorAll('details[data-fold=ln-emp]').forEach(d=>d.open=true)"); pg.fill('#ol_tar', '0'); pg.click('[data-oa=ln]'); pg.wait_for_timeout(150)
     pg.evaluate("go('empaque')"); pg.locator('[data-go^="empacar:"]').first.click(); pg.wait_for_timeout(100)
     k0, k1 = pg.evaluate("TKEY[0]"), pg.evaluate("TKEY[1]")
     pg.fill('#pk_c0', '28'); pg.click(f'#pkr0 [data-pk="k:0:{k0}"]'); pg.wait_for_timeout(100)

@@ -22,7 +22,7 @@ def linea(pg, n, z, kp='16', tar='0', cc='', cons=0, city='PVG'):
     if pg.locator('[data-oa=add]').count(): pg.click('[data-oa=add]')
     pg.select_option('#ol_city', city); pg.select_option('#ol_cons', index=cons); pg.fill('#ol_n', str(n))
     for i, v in enumerate(z): pg.fill(f'#ol_z{i}', str(v))
-    pg.select_option('#ol_kp', kp); pg.fill('#ol_tar', str(tar)); pg.fill('#ol_cc', str(cc)); pg.click('[data-oa=ln]'); pg.wait_for_timeout(80)
+    pg.evaluate("document.querySelectorAll('details[data-fold=ln-emp]').forEach(d=>d.open=true)"); pg.fill('#ol_kp', str(kp)); pg.evaluate("document.querySelectorAll('details[data-fold=ln-emp]').forEach(d=>d.open=true)"); pg.fill('#ol_tar', str(tar)); pg.evaluate("document.querySelectorAll('details[data-fold=ln-emp]').forEach(d=>d.open=true)"); pg.fill('#ol_cc', str(cc)); pg.click('[data-oa=ln]'); pg.wait_for_timeout(80)
 
 with sync_playwright() as p:
     b = p.chromium.launch()
@@ -38,7 +38,7 @@ with sync_playwright() as p:
         chk('Cliente' not in pg.inner_text('#ol_f') and pg.locator('#ol_cli').count() == 0, f'{vw} la orden ya no pide cliente final')
         pg.fill('#ol_z1', '76'); pg.fill('#ol_z2', '30')
         chk(pg.input_value('#ol_n') == '106' and '106 hieleras' in pg.inner_text('#ol_zs'), f'{vw} v1.12.0: el total sale solo de las tallas: {pg.input_value("#ol_n")}')
-        pg.fill('#ol_z3', '4'); pg.fill('#ol_tar', '6'); chk(pg.input_value('#ol_n') == '110' and '59.4' in pg.inner_text('#ol_pb') and '1760.0' in pg.inner_text('#ol_pb'), f'{vw} la tabla de peso bruto se arma mientras se escribe')
+        pg.fill('#ol_z3', '4'); pg.evaluate("document.querySelectorAll('details[data-fold=ln-emp]').forEach(d=>d.open=true)"); pg.fill('#ol_tar', '6'); chk(pg.input_value('#ol_n') == '110' and '59.4' in pg.inner_text('#ol_pb') and '1760.0' in pg.inner_text('#ol_pb'), f'{vw} la tabla de peso bruto se arma mientras se escribe')
         pg.click('[data-oa=ln]'); pg.wait_for_timeout(80)
         l = pg.evaluate(f"{O}.lines[0]")
         chk(l == {'id': 1, 'city': 'PVG', 'cons': 0, 'boxes': 110, 'z': [0, 76, 30, 4, 0], 'kp': 16, 'tar': 6, 'cc': 0}, f'{vw} se guarda destino, consignatario, total, tallas, producto, tarimas y cartón: {l}')

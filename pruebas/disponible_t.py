@@ -33,7 +33,7 @@ def new_lot(pg, code, kgs):
     recibir(pg, code, pv='1', kz=kgs, tt='58')
 def new_order(pg, etd, n):  # n hieleras, todas chicas (491-610)
     pg.evaluate("go('ordenes')"); pg.fill('#no_etd', etd); pg.click('[data-oa=new]')
-    pg.select_option('#ol_city', 'PVG'); pg.fill('#ol_n', str(n)); pg.fill('#ol_z0', str(n)); pg.fill('#ol_tar', '0'); pg.click('[data-oa=ln]'); pg.wait_for_timeout(150)
+    pg.select_option('#ol_city', 'PVG'); pg.fill('#ol_n', str(n)); pg.fill('#ol_z0', str(n)); pg.evaluate("document.querySelectorAll('details[data-fold=ln-emp]').forEach(d=>d.open=true)"); pg.fill('#ol_tar', '0'); pg.click('[data-oa=ln]'); pg.wait_for_timeout(150)
 def pack_all(pg):  # todas las hieleras de la primera línea, categoría Blanco (= talla chica)
     pg.evaluate("go('empaque')"); pg.locator('[data-go^="empacar:"]').first.click()
     r = 0  # v1.60.0: solo salen la hielera que se llena y la siguiente; al completar una aparece la otra

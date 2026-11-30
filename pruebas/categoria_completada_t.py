@@ -21,7 +21,7 @@ with sync_playwright() as p:
         pg.fill('#le','admin@propesa.mx');pg.fill('#lp','admin123');pg.click('[data-a=lg]');pg.evaluate("syncShip(ST.OR[2],'HKG',0);save();go('empacar:3.1')")
         pg.click('[data-pk^="lot:"] >> nth=0')
         for r,(n,k) in enumerate([(10,'V'),(12,'R')]):
-            pg.click(f'#pk_c{r}')  # la hielera activa del teclado
+            pg.click('#pk_c0')  # v1.60.1: al guardarse una, la que sigue queda arriba (fila 0); se guardan en orden
             for d in str(n):pg.click(f'#kpad [data-kp="d:{d}"]')
             pg.click(f'#kpad [data-kp="k:{k}"]');pg.wait_for_timeout(200)
         chk(pg.locator('.pkx.kpo').count()==1,tag+' teclado abierto')

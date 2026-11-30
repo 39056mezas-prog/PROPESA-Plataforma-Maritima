@@ -20,7 +20,7 @@ with sync_playwright() as p:
         entrar(pg, 'admin@propesa.mx', 'admin123')
         # orden nueva con una línea
         pg.evaluate("go('ordenes')"); pg.fill('#no_etd', '2026-10-20'); pg.click('[data-oa=new]'); oid = pg.evaluate('+V.id')
-        pg.select_option('#ol_city', 'PVG'); pg.fill('#ol_n', '3'); pg.fill('#ol_z1', '3'); pg.fill('#ol_tar', '1'); pg.click('[data-oa=ln]'); pg.wait_for_timeout(100)
+        pg.select_option('#ol_city', 'PVG'); pg.fill('#ol_n', '3'); pg.fill('#ol_z1', '3'); pg.evaluate("document.querySelectorAll('details[data-fold=ln-emp]').forEach(d=>d.open=true)"); pg.fill('#ol_tar', '1'); pg.click('[data-oa=ln]'); pg.wait_for_timeout(100)
         lid = pg.evaluate(f"ST.OR.find(o=>o.id=={oid}).lines[0].id")
         si = pg.evaluate(f"ST.OR.find(o=>o.id=={oid}).sh[Object.keys(ST.OR.find(o=>o.id=={oid}).sh)[0]]")
         # 1. cambiar la fecha
@@ -31,7 +31,7 @@ with sync_playwright() as p:
         chk('22/10' in pg.evaluate(f"ST.P[{si}].n"), f'{vw} el nombre del embarque toma la fecha nueva: {pg.evaluate(f"ST.P[{si}].n")}')
         # 2. editar hieleras, tallas, producto y tarimas de la línea (v1.10.0: sin cliente final)
         pg.click(f'[data-oa="el:{lid}"]'); chk(pg.input_value('#le_n') == '3' and pg.input_value('#le_z1') == '3' and pg.input_value('#le_tar') == '1', f'{vw} «Editar» muestra hieleras, tallas y tarimas actuales')
-        pg.fill('#le_z1', '3'); pg.fill('#le_z2', '2'); pg.select_option('#le_kp', '15'); pg.fill('#le_tar', '2'); pg.click(f'[data-oa="sl:{lid}"]')
+        pg.fill('#le_z1', '3'); pg.fill('#le_z2', '2'); pg.evaluate("document.querySelectorAll('details[data-fold=ln-emp]').forEach(d=>d.open=true)"); pg.fill('#le_kp', str('15')); pg.evaluate("document.querySelectorAll('details[data-fold=ln-emp]').forEach(d=>d.open=true)"); pg.fill('#le_tar', '2'); pg.click(f'[data-oa="sl:{lid}"]')
         l = pg.evaluate(f"ST.OR.find(o=>o.id=={oid}).lines[0]")
         chk(l['boxes'] == 5 and l['z'] == [0, 3, 2, 0, 0] and l['kp'] == 15 and l['tar'] == 2 and 'cli' not in l, f'{vw} se guardan hieleras, tallas, kg de producto y tarimas: {l}')
         chk(pg.evaluate(f"ST.P[{si}].h") == 5 and pg.evaluate(f"ST.P[{si}].z") == [0, 3, 2, 0, 0], f'{vw} el embarque se actualiza a 5 hieleras y sus tallas')
