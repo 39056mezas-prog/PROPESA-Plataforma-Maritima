@@ -1,5 +1,47 @@
 # Cambios
 
+## 1.64.0 · 2 de diciembre de 2026 · Liquid Glass
+
+Pedidos del usuario: «quiero más liquid glass; se siente muy plano» y después «Liquid Glass Refinement» (materiales más reales, dock flotante, oscuro azul marino y carbón, tokens compartidos, sin perder legibilidad ni rendimiento). Plan `claude/PLAN_LIQUID_GLASS_v1.64.0.md`. No cambia la lógica ni el orden de las pantallas.
+
+- **Materiales en capas** (tokens `--g-*`, `docs/BRAND.md` §0b): fondo con luz suave de la marca · tarjetas de información (vidrio claro bastante opaco, brillo arriba, orilla fina y sombra corta) · pozos (hieleras, tinas, campos, botones secundarios) · flotantes (barra de arriba, dock, menú lateral, teclado, menús: el único con desenfoque real) · avisos (tinte rojo con su franja). No todo es igual de transparente.
+- **Dock de pestañas** (celular): flotante, separado del borde, con la pestaña elegida como «lente» (ícono y letra azul).
+- **Menú lateral:** la sección elegida es una lente con el ícono azul (ya no relleno azul).
+- **Oscuro:** azul marino y carbón (`#0B1220`, tarjetas `#1A2334`) en vez de negro; el azul PROPESA solo de acento. Contraste: texto 14.4:1, gris 7.3:1, azul 7.1:1 sobre tarjeta.
+- **Botón principal:** azul PROPESA sólido con brillo fino (sin resplandor). Los avisos y estados rojos, verdes y amarillos siguen igual de reconocibles.
+- **Hieleras y tinas debajo del teclado** (pedido del usuario: «no quiero ese espacio vacío debajo del teclado»): en iPad y computadora, con el teclado abierto a un lado, las columnas siguen a lo ancho por debajo del teclado; al pasar a la siguiente, el recuadro se desliza para que la activa no quede tapada (`scShow`).
+- **Rendimiento:** las tarjetas no desenfocan (detrás solo hay el fondo liso); solo lo que flota. En el iPad viejo (`lite`) nada desenfoca y lo flotante es casi opaco.
+
+## 1.63.0 · 2 de diciembre de 2026 · Diseño iOS
+
+Pedido del usuario: «que se vea como si la hubiera hecho Apple, con el lenguaje y los patrones de iOS». Se usó la skill `apple-design-skill` (guías de Apple). Plan `claude/PLAN_DISENO_IOS_v1.63.0.md`, aprobado con las 4 decisiones recomendadas. No cambia el flujo, los textos ni dónde está cada cosa.
+
+- **Colores y letra:** fondo gris agrupado de iOS (`#F2F2F7`) con secciones blancas sin marco y esquinas de 20 px; en oscuro, fondo negro y secciones `#1C1C1E`. Letra del sistema (SF Pro en iPad/iPhone), títulos grandes en negrita y los números grandes (kg, hieleras, piezas) en SF Rounded. El azul de la marca queda solo para la acción principal, lo elegido y los íconos del menú.
+- **Barra de arriba:** sin la línea azul; toma el vidrio y una línea fina solo al deslizar. Campana, Ajustes y perfil juntos en una cápsula de vidrio; buscador gris en cápsula; «‹ Atrás» azul.
+- **Menú lateral** como en iPadOS: panel claro de vidrio, íconos azules, renglón elegido relleno azul, logo azul marino. Ocupa lo mismo que antes (248 px; 184 px en iPad) para que el teclado siga a un lado.
+- **Celular:** barra de pestañas flotante abajo (Centro · Recepción · Órdenes · Empaque · Embarque). No sale en Empaque de una orden ni en Recepción por tinas (ahí va el teclado). El ☰ sigue para Control, Modo piso y Administración.
+- **Botones, campos y controles:** cápsulas (azul = principal, gris con letra azul = secundario, texto rojo = eliminar); campos con relleno gris y anillo azul al escribir; control segmentado de iOS (también Tema en Configuración); «Hoy»/«Ahora» y filtros en cápsula; tablas con separadores finos; plegables con la flechita › azul.
+- **Hieleras (Empaque y Modo piso) y tinas (Recepción):** tarjetas sin marco: gris = pendiente, verde suave con ✓ dentro de la esquina = completada, blanca con anillo azul = la que se llena, anillo rojo = incompleta. Encabezados de columna («1–12») en cápsula gris.
+- **Teclado de piezas / kg:** como el teclado numérico del iPhone (bandeja de vidrio, teclas blancas con sombrita; grises en oscuro), número redondeado con «piezas vivas» al lado, ✕ dentro del teclado, «‹ Anterior» / «Siguiente ›» como teclas en cápsula, categorías y tallas sin el circulito de arriba. El número ya no es un color fijo (en oscuro casi no se veía).
+- **Menús y avisos:** campana, perfil, maquila y calendario en paneles de vidrio; aviso flotante como cápsula oscura arriba; avisos rojos con su franja a la izquierda.
+- **Se quedan como estaban (decisión del usuario):** barra azul marino de Modo piso y pantallas de acceso y de carga con la marca.
+- Accesibilidad: contraste AA (gris `#6C6C70` 4.7:1, azul `#0472AB` 4.7:1, botón azul con letra blanca 4.5:1); con «Más contraste» los campos llevan borde; con «Menos transparencia» las barras son opacas. iPad viejo: sin `color-mix`, sin `:has` nuevos, `-webkit-backdrop-filter`.
+
+## 1.62.2 · 2 de diciembre de 2026 · Débil en planta en las otras maquilas
+
+Respuesta del usuario a la pregunta 9 del pizarrón: en las otras maquilas la langosta que se debilita o se muere en la planta es «solo del cliente».
+
+- En Abel, David y Luis Arce ya no dice «débil de PROPESA»: dice **«débil en planta»** (tinas del lote, «Se debilitó…», recuperada, leyenda del 3D).
+- **Mortalidad final** y su PDF: «Débil en planta (pérdida del cliente)», con la columna «Pérdida del cliente». En PROPESA sigue igual («Débil de PROPESA»).
+- Pruebas: `v162_t` (36 verificaciones).
+
+## 1.62.1 · 2 de diciembre de 2026 · Respuestas del pizarrón
+
+Respuestas del usuario a las 8 preguntas del pizarrón «PROPESA · Flujo completo de la app»: 1 rangos de temperatura bien y editables en Administración (ya lo son: Administración → Catálogos → «Rangos de temperatura», y desde Temperatura «Cambiar los rangos ›»); 2 con las tinas basta; 3 logo pendiente; 4 la app sigue en español; 5 la mortalidad es la que usan y el % y la temperatura de arribo por envío ya se capturan en Mortalidad final (y salen en la hoja de Envíos); 6 sí; 7 mismo precio; 8 está bien.
+
+- **Mortalidad final:** la débil de PROPESA va como renglón aparte (se debilitó, recuperada, muerta, merma, sigue débil y su % de pérdida), en pantalla y en el PDF. No cuenta en la mortalidad del proveedor.
+- Pruebas: `v162_t` (32 verificaciones).
+
 ## 1.62.0 · 30 de noviembre de 2026 · Débiles en tinas con seguimiento
 
 Plan `claude/PLAN_DEBILES_v1.62.0.md`. Respuestas del usuario: la débil sí cuenta en los kilos recibidos; al recuperarse se vuelve a pesar y lo que falte es merma; la muerta del proveedor va a la mortalidad del lote y la de PROPESA aparte; la campana avisa a los 2 días.

@@ -1311,6 +1311,540 @@ td .btn,td .lnk,.bar .btn,.bar .lnk{min-height:44px}
 @media(max-width:480px){.rtlnp{display:none}}
 .phx .lgh{min-height:44px;display:flex;align-items:center}
 .f6e small{font-size:max(12px,.75rem)}
+/* ==== v1.63.0 · capa iOS (inicio) ==== */
+/* ============================================================================================
+   v1.63.0 · Diseño iOS (pedido del usuario: «que se vea como si la hubiera hecho Apple, con el
+   lenguaje y los patrones de iOS»). Capa al final de la hoja: cambia colores, tipografía, barras,
+   tarjetas, botones, campos y menús; no cambia el flujo, los textos ni dónde está cada cosa.
+   Reglas de Apple (Human Interface Guidelines): fondo agrupado + secciones blancas, color de la marca
+   solo en la acción principal y lo seleccionado, material translúcido solo en barras y menús que
+   flotan (nunca en el contenido), cápsulas, letra del sistema (SF Pro) y números redondeados.
+   iPad viejo: sin color-mix, sin la propiedad «inset», -webkit-backdrop-filter junto a backdrop-filter.
+   ============================================================================================ */
+:root{
+ --ios-bg:#F2F2F7;--ios-cell:#FFFFFF;--ios-fill:rgba(118,118,128,.12);--ios-fill2:rgba(118,118,128,.2);
+ --ios-sep:rgba(60,60,67,.18);--ios-lab:#000000;--ios-lab2:#6C6C70;--ios-tint:#087DBA;--ios-tintx:#0472AB;
+ --ios-glass:rgba(255,255,255,.74);--ios-glass-b:rgba(255,255,255,.6);--ios-shadow:0 8px 32px rgba(0,0,0,.12),0 1px 3px rgba(0,0,0,.06);
+ --ios-r:20px;--ios-rs:14px;
+ --ios-round:ui-rounded,"SF Pro Rounded",-apple-system,BlinkMacSystemFont,system-ui,sans-serif;
+ --bg:#F2F2F7;--cd:#FFFFFF;--ink:#000000;--mut:#6C6C70;--ln:#D8D8DD;--in:#EEEEF0;--hl:#E4F1FA;--ac:#087DBA;--fr:#087DBA;
+ --cm-bg-94-t:rgba(242,242,247,0.94)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+ --ios-bg:#000000;--ios-cell:#1C1C1E;--ios-fill:rgba(118,118,128,.24);--ios-fill2:rgba(118,118,128,.32);
+ --ios-sep:rgba(84,84,88,.65);--ios-lab:#FFFFFF;--ios-lab2:#AEAEB2;--ios-tint:#087DBA;--ios-tintx:#45B0EA;
+ --ios-glass:rgba(30,30,32,.72);--ios-glass-b:rgba(255,255,255,.08);--ios-shadow:0 8px 32px rgba(0,0,0,.5);
+ --bg:#000000;--cd:#1C1C1E;--ink:#FFFFFF;--mut:#AEAEB2;--ln:#38383A;--in:#2C2C2E;--hl:#0E2A3D;--ac:#087DBA;--fr:#45B0EA;
+ --cm-bg-94-t:rgba(0,0,0,0.94)}}
+:root[data-theme="dark"]{
+ --ios-bg:#000000;--ios-cell:#1C1C1E;--ios-fill:rgba(118,118,128,.24);--ios-fill2:rgba(118,118,128,.32);
+ --ios-sep:rgba(84,84,88,.65);--ios-lab:#FFFFFF;--ios-lab2:#AEAEB2;--ios-tint:#087DBA;--ios-tintx:#45B0EA;
+ --ios-glass:rgba(30,30,32,.72);--ios-glass-b:rgba(255,255,255,.08);--ios-shadow:0 8px 32px rgba(0,0,0,.5);
+ --bg:#000000;--cd:#1C1C1E;--ink:#FFFFFF;--mut:#AEAEB2;--ln:#38383A;--in:#2C2C2E;--hl:#0E2A3D;--ac:#087DBA;--fr:#45B0EA;
+ --cm-bg-94-t:rgba(0,0,0,0.94)}
+
+/* --- Letra del sistema (SF Pro en iPhone, iPad y Mac) --- */
+body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,"Segoe UI",Roboto,sans-serif;letter-spacing:-.01em;-webkit-font-smoothing:antialiased}
+h1,h2,h3,b,strong{letter-spacing:-.015em}
+main h1{font-size:2.1333rem;font-size:max(1.7333rem,min(2.1333rem,32px));line-height:1.15;font-weight:700;letter-spacing:-.025em}
+h2{font-size:1.4667rem;font-weight:700;letter-spacing:-.02em}
+
+/* --- Barra de navegación: a la altura del fondo y sin línea mientras no hay nada debajo (como iOS) --- */
+.hd{background:var(--ios-bg);color:var(--ink);border-bottom:0;box-shadow:none;padding:8px 16px}
+.hd.mqa{border-bottom:0;box-shadow:inset 0 -3px 0 var(--mq)}
+.hd.ios-sc{background:var(--ios-glass);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);box-shadow:0 .5px 0 var(--ios-sep)}
+.hd b,.hdtt b{color:var(--ink)}
+.hdti{display:none}
+.hdtt b{font-size:1.1333rem;font-weight:600}
+.hdtt small{color:var(--mut)}
+.hbk{color:var(--ios-tintx);font-weight:400;font-size:1.1333rem;padding:0 10px 0 0}
+.hbk svg{width:26px;height:26px}
+/* botones de la barra: sin marco, en una cápsula de vidrio (iOS 26) */
+.hd .mb,.hd .sqb{border:0;background:var(--ios-glass);color:var(--ink);border-radius:999px;box-shadow:var(--ios-shadow);-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%)}
+.hd .usr{background:var(--ios-glass);border-radius:999px;padding:2px;gap:0;box-shadow:var(--ios-shadow);-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%)}
+.hd .ntb,.hd .setb{border:0;background:transparent;color:var(--ink);border-radius:999px;width:44px;height:44px;min-height:44px;padding:0;display:grid;place-items:center}
+.hd .ntb[aria-expanded=true],.hd .setb[aria-expanded=true]{background:var(--ios-fill)}
+.hd .setb span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.hd .avb{width:44px;height:44px;border:0}
+.avc{width:34px;height:34px;font-size:15px;font-weight:600;background:linear-gradient(180deg,#A2A2A7,#848489);box-shadow:none}
+.ntc{background:#FF3B30;color:#fff;border:2px solid var(--ios-cell)}
+#sq,.hd input#sq{background-color:#E5E5EA;border:0;border-radius:999px;padding-left:38px;min-height:40px;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238E8E93' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='6.5'/%3E%3Cpath d='M20 20l-4.2-4.2'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:12px 50%;background-size:18px}
+#sq::placeholder{color:#636366}
+:root[data-theme="dark"] #sq{background-color:#1C1C1E}:root[data-theme="dark"] #sq::placeholder{color:#AEAEB2}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #sq{background-color:#1C1C1E}:root:not([data-theme="light"]) #sq::placeholder{color:#AEAEB2}}
+
+/* --- Barra lateral como en iPadOS: panel de vidrio flotante, renglones con el ícono en el color de la app --- */
+.sb{background:var(--ios-glass);color:var(--ink);margin:8px 0 8px 8px;border-radius:24px;box-shadow:var(--ios-shadow);-webkit-backdrop-filter:saturate(180%) blur(30px);backdrop-filter:saturate(180%) blur(30px);border:.5px solid var(--ios-glass-b)}
+.sb.mqa{box-shadow:var(--ios-shadow),inset 0 4px 0 var(--mq)}
+.sb .lt{border-bottom:0;margin:18px 18px 6px;padding-bottom:6px;max-width:132px}
+.sb .lg.o path{fill:#0B1D59!important}.sb .lg.o .wm{stroke:#0B1D59!important}
+:root[data-theme="dark"] .sb .lg.o path{fill:#fff!important}:root[data-theme="dark"] .sb .lg.o .wm{stroke:#fff!important}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .sb .lg.o path{fill:#fff!important}:root:not([data-theme="light"]) .sb .lg.o .wm{stroke:#fff!important}}
+.sb h4{color:var(--ink);text-transform:none;letter-spacing:-.01em;font-size:1rem;font-weight:700;margin:16px 20px 4px}
+.fs{color:var(--ink);border-left:0;border-radius:12px;margin:1px 10px;width:calc(100% - 20px);min-height:44px;padding:7px 10px;gap:10px}
+.fs:hover{background:var(--ios-fill)}
+.fs b{font-weight:400;font-size:1.0667rem}
+.fs small{color:var(--mut)}
+.fs i,.fs i:not(:empty){background:transparent!important;color:var(--ios-tintx);width:30px;height:30px;border-radius:8px}
+.fs i svg{width:22px;height:22px}
+.fs.on{background:var(--ios-tint);color:#fff}
+.fs.on i{background:transparent!important;color:#fff}
+.fs.on small{color:rgba(255,255,255,.85)}
+.fs.pn small{color:#D70015}.fs.on.pn small{color:#fff}
+.fs em{background:#FF3B30;color:#fff}
+.fs.on i em{background:#fff;color:var(--ios-tint)}
+.sb .mqn,.sb .mqsw,.sb .mqb2{color:var(--ink)}
+/* Modo piso: renglón de Ajustes con su interruptor verde */
+.sb .iosrow{background:var(--ios-cell);color:var(--ink);border-radius:14px;margin:6px 10px 4px;width:calc(100% - 20px)}
+.sb .iosrow small{color:var(--mut)}
+.sb .iosic{background:var(--ios-tint);color:#fff}
+
+/* --- Contenido: fondo agrupado y secciones blancas sin marco --- */
+main{background:var(--ios-bg)}
+.cd,details.fold{background:var(--ios-cell);border:0;border-radius:var(--ios-r);box-shadow:none}
+.cd details.fold,.lnb details.fold{background:none;border-top:.5px solid var(--ios-sep);border-radius:0}
+details:not(.fold){background:var(--ios-fill);border-radius:var(--ios-rs)}
+details.fold>summary{border-radius:var(--ios-r)}
+.fsum b{font-weight:600;font-size:1.0667rem}
+.fchev{border-color:var(--ios-tintx);transform:rotate(-45deg);width:9px;height:9px}
+details.fold[open]>summary .fchev{transform:rotate(45deg) translate(-2px,-2px)}
+.kc,.kd,.panel{background:var(--ios-fill);border:0}
+.kd{background:var(--ios-cell)}
+button.ctk{border:0;background:var(--ios-cell);border-radius:var(--ios-r);box-shadow:none}
+.bp,.bt,.pt{border-color:transparent}
+.bp{border-radius:var(--ios-r);border-top:0;border-right:0;border-bottom:0}
+/* números grandes en letra redondeada, como en Salud y Actividad */
+.kp b,.bp .big,.ctk b,.ph,.tcel b{font-family:var(--ios-round);font-weight:700;letter-spacing:-.01em}
+.pb{background:var(--ios-fill);height:5px}.pb i{background:var(--ios-tint)}
+.mut{color:var(--mut)}
+
+/* --- Tablas: renglones con separador fino, encabezados discretos --- */
+th{color:var(--mut);font-weight:500;font-size:.8667rem;border-bottom:.5px solid var(--ios-sep)}
+td{border-bottom:.5px solid var(--ios-sep)}
+tr:last-child>td{border-bottom:0}
+tr[data-row]:hover>td{background:transparent}
+tr[data-row]:active>td{background:var(--ios-fill)}
+
+/* --- Botones: cápsulas. Azul relleno = acción principal; gris = secundaria; texto rojo = eliminar --- */
+.btn{border-radius:999px;font-weight:600;padding:10px 20px;letter-spacing:-.01em}
+.btn:active{opacity:.7}
+.btn.s,.btn.q{background:var(--ios-fill);color:var(--ios-tintx);box-shadow:none;font-weight:600}
+.btn.d{border-radius:999px}
+.btn.dq{background:transparent;color:#D70015;box-shadow:none}
+:root[data-theme="dark"] .btn.dq{color:#FF6961}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .btn.dq{color:#FF6961}}
+.btn.thumb{border-radius:999px;box-shadow:0 10px 30px rgba(8,125,186,.35),0 2px 6px rgba(0,0,0,.12)}
+.lnk{border:0;background:var(--ios-fill);color:var(--ios-tintx);font-weight:600;min-height:36px;padding:6px 14px}
+.hd .lnk.w{color:var(--ios-tintx)}
+.chip{background:var(--ios-fill);border-radius:999px}
+
+/* --- Campos: relleno gris, sin marco, esquinas redondas --- */
+input,select,textarea{background:var(--ios-fill);color:var(--ink);border:1px solid transparent;border-radius:12px}
+input:focus,select:focus,textarea:focus{outline:0;border-color:var(--ios-tint);box-shadow:0 0 0 3px rgba(8,125,186,.25);background:var(--ios-cell)}
+input[type=checkbox],input[type=radio]{accent-color:var(--ios-tint)}
+.f label{color:var(--mut);font-size:.8667rem}
+
+/* --- Control segmentado (cápsula gris con la opción elegida en blanco) --- */
+.seg{background:var(--ios-fill);border-radius:999px;padding:2px}
+.seg button{border-radius:999px;color:var(--ink);font-weight:500}
+.seg button[aria-pressed=true]{background:var(--ios-cell);color:var(--ink);font-weight:600;box-shadow:0 3px 8px rgba(0,0,0,.12),0 3px 1px rgba(0,0,0,.04)}
+:root[data-theme="dark"] .seg button[aria-pressed=true]{background:#636366}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .seg button[aria-pressed=true]{background:#636366}}
+.sw{background:var(--ios-fill2)}.sw[aria-checked=true]{background:#34C759}
+.sw::after{box-shadow:0 3px 8px rgba(0,0,0,.15),0 3px 1px rgba(0,0,0,.06)}
+
+/* --- Aviso flotante: cápsula arriba, como la isla dinámica --- */
+#toast{top:calc(env(safe-area-inset-top,0px) + 10px);bottom:auto;border-radius:999px;padding:12px 22px;background:rgba(28,28,30,.88);-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);box-shadow:0 10px 30px rgba(0,0,0,.25);font-weight:600}
+
+/* --- Menús y paneles que flotan: vidrio, esquinas grandes, sombra suave --- */
+.pmbox,#ntmenu>div,.mqm{background:var(--ios-glass);border:.5px solid var(--ios-glass-b);border-radius:22px;box-shadow:0 16px 48px rgba(0,0,0,.2);-webkit-backdrop-filter:saturate(180%) blur(30px);backdrop-filter:saturate(180%) blur(30px)}
+.setpanel{background:var(--ios-bg);border-left:0;box-shadow:-10px 0 40px rgba(0,0,0,.15)}
+
+/* --- Avisos rojos: tarjeta blanca con su color a la izquierda (siguen llevando a donde se resuelven) --- */
+.alb{border:0;border-radius:var(--ios-r);box-shadow:inset 4px 0 0 var(--alr)}
+.alb b{text-transform:none;letter-spacing:-.01em}
+
+/* --- Menos transparencia / más contraste: barras opacas --- */
+@media (prefers-reduced-transparency:reduce){.hd.ios-sc,.hd .usr,.hd .mb,.hd .sqb,.sb,.pmbox,#ntmenu>div,#toast{background:var(--ios-cell);-webkit-backdrop-filter:none;backdrop-filter:none}}
+@media (prefers-contrast:more){:root{--ios-sep:#8E8E93;--ios-glass:var(--ios-cell)}input,select,textarea{border-color:#8E8E93}}
+
+/* --- Hieleras (Empaque): tarjetas de iOS. Gris suave = pendiente, verde suave con ✓ = completada,
+       blanca con anillo azul = la que se está llenando, anillo rojo = incompleta. Número grande redondeado. --- */
+:root{--ios-tile:#F2F2F7;--ios-done:#E8F6EC;--ios-ok:#248A3D;--ios-kbd:rgba(210,212,218,.92);--ios-key:#FFFFFF;--ios-keyon:#B9BDC4;--ios-keysh:rgba(0,0,0,.3)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ios-tile:#2C2C2E;--ios-done:#12301C;--ios-ok:#30D158;--ios-kbd:rgba(38,38,40,.94);--ios-key:#5A5A5E;--ios-keyon:#7C7C80;--ios-keysh:rgba(0,0,0,.6)}}
+:root[data-theme="dark"]{--ios-tile:#2C2C2E;--ios-done:#12301C;--ios-ok:#30D158;--ios-kbd:rgba(38,38,40,.94);--ios-key:#5A5A5E;--ios-keyon:#7C7C80;--ios-keysh:rgba(0,0,0,.6)}
+.pkx .pktw .pkt tr:not(.pkcolh):not(.pkear){background:var(--ios-tile);border:0;border-radius:18px;box-shadow:none;padding:10px 12px 12px;gap:4px;transition:background .2s,box-shadow .2s}
+.pkx .pktw .pkt tbody.pkv10 tr:not(.pkcolh):not(.pkear){border-radius:18px;padding:10px 12px 12px}
+.pkx .pktw .pkt tr:last-child{border-bottom:0}
+.pkx .pktw .pkt .pkcj,.pkx.pkws .pktw .pkt tbody.pkv10 .pkcj{font-size:.8667rem;font-weight:600;color:var(--mut);letter-spacing:0;text-align:left;padding-right:26px}
+.pkx .pktw .pkt .pkvb .pkv,.pkx .pktw .pkt tbody.pkv10 .pkvb .pkv,
+.pkx .pktw .pkt .pkf input:is(.pkc,.pke):not(.vh):not([type=range]):not([type=file]),
+.pkx .pktw .pkt tbody.pkv10 .pkf input:is(.pkc,.pke):not(.vh):not([type=range]):not([type=file]){font-family:var(--ios-round);font-weight:700;font-size:2.1333rem;line-height:1.05;color:var(--ink);letter-spacing:-.02em}
+.pkx .pktw .pkt .pkf input::placeholder{color:#C7C7CC}
+.pkx .pktw .pkt .pkf,.pkx .pktw .pkt .pkvb{border:0!important;box-shadow:none!important;background:transparent!important;border-radius:12px}
+.pkx .pktw .pkt .pku{font-size:.8rem;font-weight:500;color:var(--mut);padding-bottom:2px}
+/* estado: renglón chico abajo; en la completada el ✓ verde va en la esquina, dentro de la tarjeta */
+.pkx .pktw .pkt .pkst{font-size:.8rem;font-weight:600}
+.pkx .pktw .pkt tr.is-done{background:var(--ios-done)!important;border:0}
+.pkx .pktw .pkt tr.is-done::after{content:"";top:9px;right:9px;width:22px;height:22px;background:var(--ios-ok) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4L18 8'/%3E%3C/svg%3E") center/15px no-repeat}
+.pkx .pktw .pkt tr.is-done .pkst.s-done{color:var(--ios-ok)}
+.pkx .pktw .pkt tr.is-done .pkst.s-done .gi{display:none}
+/* la categoría elegida: cápsula blanca con su punto de color */
+.pkx .pktw .pkt .pkcv{align-self:center;background:var(--ios-cell);border-radius:999px;padding:3px 10px 3px 8px;font-size:.8667rem;font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.pkx .seg .dot,.pkcv .dot{width:10px;height:10px}
+/* la que se está llenando */
+.pkx .pktw .pkt tr.kpon,.pkx .pktw .pkt tr.is-prog,.pkx .pktw .pkt tr.is-edit{background:var(--ios-cell)!important;box-shadow:0 0 0 2px var(--ios-tint),0 8px 24px rgba(8,125,186,.18)!important}
+.pkx .pktw .pkt tr.kpon .pkcj,.pkx .pktw .pkt tr.is-edit .pkcj{color:var(--ios-tintx)}
+.pkx .pktw .pkt tr.is-prog:not(.kpon){box-shadow:0 0 0 1.5px var(--ios-tint)!important}
+.pkst.s-prog::before,.pkst.s-edit::before{border-color:var(--ios-tint);background:var(--ios-tint)}
+.pkst.s-prog,.pkst.s-edit{color:var(--ios-tintx)}
+.pkx .pktw .pkt tr.is-bad{box-shadow:0 0 0 2px #FF3B30!important;background:var(--ios-cell)!important}
+/* encabezado de cada columna de 10 */
+.pkx .pktw .pkt tr.pkcolh,.pkvl .pkcolh{background:var(--ios-fill);color:var(--ink);border-radius:999px;font-weight:600;font-size:.8667rem;padding:5px 10px}
+.pkx .pktw .pkt tr.pkcolh td{color:var(--ink)}
+/* categorías dentro de la tarjeta (teclado cerrado): cápsulas */
+.pkx .pktw .pkt .seg{background:transparent;padding:0;gap:4px}
+.pkx .pktw .pkt .seg .chip{background:var(--ios-cell);border:0;border-radius:999px;box-shadow:0 1px 2px rgba(0,0,0,.08);color:var(--ink);font-weight:600}
+.pkx .pktw .pkt .seg .chip[aria-pressed=true]{box-shadow:0 0 0 2px var(--ios-tint)}
+
+/* --- Teclado de piezas: como el teclado numérico del iPhone (bandeja gris, teclas blancas con sombrita) --- */
+.kpad{background:var(--ios-kbd);border:0;border-radius:26px;box-shadow:0 12px 40px rgba(0,0,0,.18);-webkit-backdrop-filter:saturate(180%) blur(30px);backdrop-filter:saturate(180%) blur(30px)}
+.kpk button{background:var(--ios-key);border:0;border-radius:12px;box-shadow:0 1px 0 var(--ios-keysh);font-family:-apple-system,BlinkMacSystemFont,system-ui,sans-serif;font-weight:500;color:var(--ink)}
+.kpk button.f{background:transparent;box-shadow:none;color:var(--ink);font-weight:500}
+.kpk button:active:not(:disabled){transform:none;background:var(--ios-keyon);box-shadow:0 1px 0 var(--ios-keysh)}
+.kpk button.f:active:not(:disabled){background:var(--ios-key)}
+.kpd{background:var(--ios-cell);border:0;border-radius:16px;box-shadow:inset 0 0 0 2px var(--ios-tint)}
+.kpv{font-family:var(--ios-round);font-weight:700;letter-spacing:-.02em}
+.kpdt{color:var(--mut)}
+.kph b{font-weight:700;letter-spacing:-.015em}
+/* categorías: siguen siendo Rojo/Verde/Blanco/Amarillo; sin el circulito, con sombra de tecla */
+.kpc button{border:0;border-radius:12px;box-shadow:0 1px 0 var(--ios-keysh);font-weight:700}
+.kpc button::before{display:none}
+.kpc .kcR{background:#E5484D}.kpc .kcV{background:#2A9A63}
+.kpc .kcB{background:#FFFFFF;color:#000;box-shadow:inset 0 0 0 1.5px #C7C7CC,0 1px 0 var(--ios-keysh)}
+.kpc button[aria-pressed=true]{box-shadow:0 0 0 3px var(--ios-kbd),0 0 0 5.5px var(--ink)}
+.kpcl{color:var(--mut);font-weight:600}
+.kpclose{background:var(--ios-glass);border:0;color:var(--mut);box-shadow:0 4px 14px rgba(0,0,0,.16);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
+.kpn>button{color:var(--ios-tintx);font-weight:600}
+.pkx .pktw .pkt tr.kpon .pkf,.pkx .pktw .pkt tr.is-edit .pkf{outline:0!important}
+
+/* --- Tinas (Recepción): mismas tarjetas que las hieleras --- */
+.tnt{background:var(--ios-tile);border:0;border-radius:18px;padding:10px 12px 12px;gap:4px;box-shadow:none}
+.tnt.kpon{background:var(--ios-cell);box-shadow:0 0 0 2px var(--ios-tint),0 8px 24px rgba(8,125,186,.18)}
+.tnt.is-done{background:var(--ios-done);box-shadow:none}
+.tnt.is-done .tnst{color:var(--ios-ok)}
+.tnt.is-bad{background:var(--ios-cell);box-shadow:0 0 0 2px #FF3B30}
+.tnh b{font-size:.8667rem;font-weight:600;color:var(--mut)}
+.tnt.kpon .tnh b{color:var(--ios-tintx)}
+.tnst{font-weight:600}
+.tnf{background:transparent;border:0;padding:0;min-height:44px;justify-content:center}
+.tnf:focus-within{outline:0}
+.tnf input.tnc:not(.vh):not([type=range]):not([type=file]),.tnf input.tnc:not(.vh):not([type=range]):not([type=file]):focus{font-family:var(--ios-round);font-size:1.8667rem;font-weight:700;text-align:center;color:var(--ink);letter-spacing:-.02em}
+.tnf input.tnc::placeholder{color:#C7C7CC}
+.tnz{text-align:center;font-size:.8667rem}
+.tnhd{background:var(--ios-fill);color:var(--ink);border-radius:999px;font-weight:600}
+.tnhd.act{background:var(--ios-tint);color:#fff}
+.tntk{border:0;background:var(--ios-tile);border-radius:14px}
+.tntk[aria-pressed=true]{background:var(--ios-cell);box-shadow:0 0 0 2px var(--ios-tint)}
+/* el panel lateral (con su orilla de 8 px) ocupa lo mismo que antes: 248 px, y 184 px en iPad; así el teclado de Empaque y Recepción sigue a un lado */
+.sb{width:240px}
+@media(min-width:701px) and (max-width:1100px){.sb{width:176px}.sb .lt{max-width:120px;margin:16px 14px 4px}.sb h4{margin:14px 14px 4px}.fs{margin:1px 6px;width:calc(100% - 12px);padding:7px 8px}}
+
+/* --- Teclado, segunda vuelta (pedido del usuario: «also tap into the keypad») ---
+   Pantallita: campo blanco con el número grande redondeado y «piezas vivas» junto al número (ya no encimado).
+   ✕: círculo gris dentro del teclado (no colgando afuera). Anterior/Siguiente: teclas en cápsula, como la barra
+   de arriba del teclado del iPhone. Categorías: teclas de color con brillo suave arriba. */
+.kph b{font-size:1.0667rem}
+.kph span{font-size:.8667rem;font-weight:500}
+.kpd{display:flex;align-items:baseline;justify-content:center;gap:0;box-shadow:inset 0 0 0 2px var(--ios-tint),0 1px 0 var(--ios-keysh)}
+.kpd .kpv,.kpv{color:var(--ink);font-family:var(--ios-round);font-weight:700;letter-spacing:-.02em;line-height:1.1;align-self:center}
+.kpd.e .kpv{color:#C7C7CC}
+.kpd.fr .kpv{background:rgba(8,125,186,.2);border-radius:10px;padding:0 8px}
+.kpd .kpu{position:static;align-self:center;margin-left:6px;color:var(--mut);font-weight:600;font-size:.8667rem;white-space:nowrap}
+.pkws .kpd .kpu{display:inline!important}
+.kpdt{color:var(--mut);font-weight:600;font-size:.8667rem}
+.kpclose{top:8px;right:8px;width:44px;height:44px;background:var(--ios-fill2);color:var(--ink);box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+.kpclose svg{width:18px;height:18px}
+.kpclose:hover{background:var(--ios-fill2);filter:brightness(.95)}
+.pkws .kpclose{top:8px;right:8px}
+.kpad .kpclose~.kpd{margin-right:52px}
+.kpad .kpclose~.kph~.kpd{margin-right:0}
+@container kpw (max-width:33.99rem){.kpad .kpclose~.kph~.kpd{margin-right:52px}}
+@media (min-width:641px){.pkws .kpad .kpclose~.kph~.kpd{margin-right:0}}
+.kpk button{font-weight:400;border-radius:12px}
+.kpc button{font-weight:700;background-image:linear-gradient(180deg,rgba(255,255,255,.2),rgba(255,255,255,0) 60%);text-shadow:0 1px 1px rgba(0,0,0,.12)}
+.kpc .kcB,.kpc .kcA{text-shadow:none}
+.kpc .kcB{background-image:none}
+.kpc button[data-kl]:not([data-kl=''])::after{border:0;background:rgba(255,255,255,.28);border-radius:6px;opacity:1}
+.kpc .kcB[data-kl]::after,.kpc .kcA[data-kl]::after{background:rgba(0,0,0,.08)}
+.kpc button[aria-pressed=true]{box-shadow:0 0 0 3px var(--ios-kbd),0 0 0 6px var(--ink)}
+.kpcl{font-size:.8667rem;font-weight:500;margin:0}
+.kpn>button,.pkws .kpn>button{min-height:44px;padding:0 18px;border-radius:999px;background:var(--ios-key);box-shadow:0 1px 0 var(--ios-keysh);color:var(--ios-tintx);font-weight:600;font-size:.9333rem}
+.kpn>button:active:not(:disabled){background:var(--ios-keyon)}
+.kpn>button:disabled{opacity:.45;box-shadow:none}
+[data-theme="dark"] .kpn>button{color:var(--ios-tintx)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .kpn>button{color:var(--ios-tintx)}}
+
+/* --- Hieleras de Modo piso: las mismas tarjetas de iOS --- */
+.pbx{background:var(--ios-tile);border-color:transparent;border-radius:18px}
+.pbx.sv{background:var(--ios-done);border-color:transparent}
+.pbx.sv input.psc,.kpp .pbx.sv input.psc{background:transparent!important;color:var(--ink)}
+.pbx.ip{background:var(--ios-cell);border-color:var(--ios-tint)}
+.kpp .pbx.kpon,.pbx.sv:focus-within{background:var(--ios-cell);border-color:var(--ios-tint);box-shadow:0 8px 24px rgba(8,125,186,.18)}
+.kpp .pbx .pbn,.pbn{font-weight:600;color:var(--mut)}
+.kpp .pbx .pbn{font-size:.8667rem}
+.kpp .pbx.kpon .pbn{color:var(--ios-tintx)}
+.kpp .pbx input:is(.ppc,.psc):not(.vh):not([type=range]):not([type=file]):not([type=checkbox]):not([type=radio]),.pbx input.psc,.pbx input.ppc{font-family:var(--ios-round);font-weight:700;color:var(--ink);letter-spacing:-.02em}
+.kpp .pbx input::placeholder{color:#C7C7CC}
+.pok,.kpp .pok{top:9px;right:9px;width:22px;height:22px;background:var(--ios-ok);color:#fff;box-shadow:none;font-size:.8rem}
+.pok .gi{width:14px;height:14px;stroke-width:3.2}
+.kpp .pbx.sv .pcv{align-self:center;background:var(--ios-cell);border-radius:999px;padding:3px 10px 3px 8px;font-weight:600;font-size:.8667rem;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.pft,.pft .pdc{color:var(--ios-ok);font-weight:600}
+.pdc .gi{display:none}
+/* teclado angosto (Empaque en iPad, vista completa): Anterior y Siguiente lado a lado */
+.kpn>button{flex:1 1 0;white-space:nowrap}
+.pkws .kpn{flex-wrap:nowrap;gap:6px}
+.pkws .kpn>button{padding:0 8px;font-size:.8667rem}
+
+/* --- Barra de pestañas (solo celular): cápsula de vidrio flotante abajo; la elegida en azul con su «lente» --- */
+.tabb{display:none}
+@media(max-width:700px){
+ .tabb{display:flex;position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:14;min-height:62px;padding:4px;gap:2px;border-radius:999px;background:var(--ios-glass);-webkit-backdrop-filter:saturate(180%) blur(24px);backdrop-filter:saturate(180%) blur(24px);box-shadow:0 10px 30px rgba(0,0,0,.16),0 1px 3px rgba(0,0,0,.08);border:.5px solid var(--ios-glass-b)}
+ .tbi{flex:1 1 0;min-width:0;min-height:54px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:4px 2px;border:0;border-radius:999px;background:transparent;color:var(--ink);font:inherit;font-size:max(11px,min(.7333rem,12px));font-weight:600;letter-spacing:-.01em;line-height:1.1;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+ .tbi .tbic{display:grid;place-items:center;width:26px;height:26px}
+ .tbi .tbic svg{width:24px;height:24px}
+ .tbi .tbl{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ .tbi.on{color:var(--ios-tintx);background:var(--ios-fill)}
+ .tbi:active{background:var(--ios-fill2)}
+ .tbi:focus-visible{outline:2px solid var(--ios-tint);outline-offset:-2px}
+ .tabb~main .wrap{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+ .tabb~main .btn.thumb{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+}
+@media (prefers-reduced-transparency:reduce){.tabb{background:var(--ios-cell);-webkit-backdrop-filter:none;backdrop-filter:none}}
+
+/* --- Campos (regla general de la app, misma fuerza): relleno gris de iOS, sin marco; al escribir, blanco con anillo azul --- */
+input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=range]):not(.vh),select,textarea{border:1.5px solid transparent;background-color:var(--ios-fill);color:var(--ink);border-radius:12px}
+input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=range]):not(.vh):focus,select:focus,textarea:focus{border-color:var(--ios-tint);background-color:var(--ios-cell);box-shadow:0 0 0 3px rgba(8,125,186,.22);outline:0}
+input[aria-invalid=true],select[aria-invalid=true],textarea[aria-invalid=true]{background-color:var(--ios-cell);box-shadow:0 0 0 3px rgba(217,63,69,.25)}
+input::placeholder,textarea::placeholder{color:#6C6C70;opacity:1}
+:root[data-theme="dark"] input::placeholder,:root[data-theme="dark"] textarea::placeholder{color:#98989F}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) input::placeholder,:root:not([data-theme="light"]) textarea::placeholder{color:#98989F}}
+@media (prefers-contrast:more){input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=range]):not(.vh),select,textarea{border-color:#8E8E93}}
+/* calendario de las fechas: ventanita flotante de iOS */
+.flatpickr-calendar{border-radius:22px!important;border:0!important;box-shadow:0 16px 48px rgba(0,0,0,.22)!important;background:var(--ios-cell)!important;overflow:hidden}
+.flatpickr-day.selected,.flatpickr-day.selected:hover{background:var(--ios-tint)!important;border-color:var(--ios-tint)!important}
+.flatpickr-day.today{border-color:var(--ios-tint)!important}
+/* «Hoy» / «Ahora» junto a las fechas: cápsula gris con letra azul */
+.dtb{border:0!important;background:var(--ios-fill)!important;color:var(--ios-tintx)!important;border-radius:999px}
+/* filtros (Todos, T1…): cápsulas; la elegida rellena */
+.chipb{border-radius:999px;background:var(--ios-fill);color:var(--ink);font-weight:600}
+.chipb.on{background:var(--ios-tint);color:#fff}
+/* Configuración: control segmentado de iOS (opción elegida en blanco), secciones sin marco */
+.seg2{background:var(--ios-fill);border-radius:999px;padding:2px}
+.seg2 button{border-radius:999px;font-weight:500}
+.seg2 button[aria-checked=true]{background:var(--ios-cell);color:var(--ink);font-weight:600;box-shadow:0 3px 8px rgba(0,0,0,.12),0 3px 1px rgba(0,0,0,.04)}
+:root[data-theme="dark"] .seg2 button[aria-checked=true]{background:#636366}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .seg2 button[aria-checked=true]{background:#636366}}
+.setg{border:0;border-radius:var(--ios-r)}
+.setx{background:var(--ios-fill2)}
+/* Acceso: ✕ del cajón como el botón de cerrar de iOS */
+.auc{border:0;border-radius:50%;background:var(--ios-fill2);color:#1c1c1e;width:44px;height:44px;font-size:1.0667rem}
+/* logotipo de las otras maquilas en el menú claro: el nombre en el color del texto; «Abel ▾» en cápsula gris */
+.sb .mqw b{color:var(--ink)!important}
+.sb .mqn{background:var(--ios-fill)!important;color:var(--ink)!important;border:0!important;border-radius:999px}
+/* el cajón de acceso es blanco también en tema oscuro: sus campos usan siempre los colores claros */
+.aup input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=range]):not(.vh){background-color:#EEEEF0;color:#000}
+.aup input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=range]):not(.vh):focus{background-color:#fff}
+.aup input::placeholder{color:#6C6C70}
+
+/* ============================================================================================
+   v1.64.0 · Liquid Glass (pedido del usuario: «se ve muy plano» → «Liquid Glass Refinement»).
+   Un solo juego de materiales (--g-*), en capas, que se reusa en toda la app:
+     0 · Fondo        luz suave de la marca, fija (lo que el vidrio refleja)
+     1 · Tarjeta      información: vidrio claro y bastante opaco, sin desenfoque (detrás solo hay fondo liso:
+                      desenfocarlo no se nota y cuesta; así no se alenta con muchas tarjetas)
+     2 · Pozo         lo que va dentro de una tarjeta: hieleras, tinas, campos, botones secundarios, teclas
+     3 · Flotante     lo que flota sobre contenido que se mueve: barra de arriba, dock de pestañas, menú lateral,
+                      teclado, menús. Es el único con desenfoque real (30 px).
+     A · Aviso        tarjeta con tinte rojo y franja roja: el rojo de advertencia no se pierde.
+   Cada material: relleno + orilla fina (más clara arriba, más oscura abajo) + brillo arriba + sombra según su capa.
+   Equipo viejo (html.lite, el iPad mini de la planta): mismo material sin desenfoque y un poco más opaco.
+   ============================================================================================ */
+:root{
+ /* 0 · fondo */
+ --g-bg:radial-gradient(70% 50% at 0% 0%,rgba(8,125,186,.16),transparent 70%),radial-gradient(60% 50% at 100% 30%,rgba(22,166,209,.12),transparent 70%),radial-gradient(80% 60% at 50% 110%,rgba(11,29,89,.08),transparent 70%),linear-gradient(180deg,#F1F4F8,#E9EEF4);
+ --g-base:#EDF1F6;
+ /* 1 · tarjeta */
+ --g-card:rgba(255,255,255,.72);
+ --g-card-rim:inset 0 1px 0 rgba(255,255,255,.95),inset 0 0 0 .5px rgba(255,255,255,.7),inset 0 -1px 0 rgba(16,32,64,.05);
+ --g-card-drop:0 0 0 .5px rgba(16,32,64,.06),0 1px 2px rgba(16,32,64,.04),0 8px 24px rgba(16,32,64,.06);
+ --g-sheen:linear-gradient(180deg,rgba(255,255,255,.45),rgba(255,255,255,0) 42%);
+ /* 2 · pozo */
+ --g-well:rgba(255,255,255,.55);
+ --g-well-rim:inset 0 1px 0 rgba(255,255,255,.9),inset 0 0 0 .5px rgba(16,32,64,.07),inset 0 -1px 0 rgba(16,32,64,.04);
+ --g-well-in:inset 0 1px 2px rgba(16,32,64,.07),inset 0 0 0 .5px rgba(16,32,64,.08);
+ --g-key:rgba(255,255,255,.88);
+ /* 3 · flotante */
+ --g-float:rgba(248,250,252,.66);
+ --g-float-rim:inset 0 1px 0 rgba(255,255,255,.9),inset 0 0 0 .5px rgba(255,255,255,.55),inset 0 -1px 0 rgba(16,32,64,.06);
+ --g-float-drop:0 0 0 .5px rgba(16,32,64,.08),0 2px 8px rgba(16,32,64,.06),0 14px 40px rgba(16,32,64,.14);
+ --g-blur:saturate(180%) blur(30px);
+ --g-lens:rgba(255,255,255,.92);
+ /* A · aviso / estados */
+ --g-alert:rgba(255,236,234,.78);
+ --g-ok:rgba(52,199,89,.13);
+ --g-accent:#087DBA;
+ --ios-glass:var(--g-float);--ios-tile:var(--g-well);--ios-cell:rgba(255,255,255,.94);--ios-ok:#1F7A4D;
+ --ios-kbd:rgba(226,230,236,.72)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+ --g-bg:radial-gradient(70% 50% at 0% 0%,rgba(8,125,186,.22),transparent 70%),radial-gradient(60% 50% at 100% 30%,rgba(11,29,89,.55),transparent 70%),radial-gradient(80% 60% at 50% 110%,rgba(22,166,209,.08),transparent 70%),linear-gradient(180deg,#0B1220,#0E1626);
+ --g-base:#0B1220;
+ --g-card:rgba(30,40,58,.78);
+ --g-card-rim:inset 0 1px 0 rgba(255,255,255,.10),inset 0 0 0 .5px rgba(255,255,255,.07),inset 0 -1px 0 rgba(0,0,0,.25);
+ --g-card-drop:0 0 0 .5px rgba(0,0,0,.35),0 1px 2px rgba(0,0,0,.25),0 10px 28px rgba(0,0,0,.30);
+ --g-sheen:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,0) 42%);
+ --g-well:rgba(255,255,255,.055);
+ --g-well-rim:inset 0 1px 0 rgba(255,255,255,.08),inset 0 0 0 .5px rgba(255,255,255,.06),inset 0 -1px 0 rgba(0,0,0,.2);
+ --g-well-in:inset 0 1px 2px rgba(0,0,0,.35),inset 0 0 0 .5px rgba(255,255,255,.08);
+ --g-key:rgba(255,255,255,.14);
+ --g-float:rgba(36,46,66,.62);
+ --g-float-rim:inset 0 1px 0 rgba(255,255,255,.14),inset 0 0 0 .5px rgba(255,255,255,.08),inset 0 -1px 0 rgba(0,0,0,.3);
+ --g-float-drop:0 0 0 .5px rgba(0,0,0,.4),0 2px 8px rgba(0,0,0,.3),0 16px 44px rgba(0,0,0,.45);
+ --g-lens:rgba(255,255,255,.16);
+ --g-alert:rgba(80,30,36,.78);
+ --g-ok:rgba(48,209,88,.14);
+ --bg:#0B1220;--ios-bg:#0B1220;--cd:#1A2334;--in:#243046;--ln:#2E3A50;--mut:#A6B1C4;--ink:#F2F5FA;
+ --ios-glass:var(--g-float);--ios-tile:var(--g-well);--ios-cell:rgba(40,52,74,.96);--ios-ok:#30D158;--ios-tintx:#5BB8E8;
+ --ios-fill:rgba(255,255,255,.08);--ios-fill2:rgba(255,255,255,.14);--ios-sep:rgba(255,255,255,.10);
+ --ios-kbd:rgba(30,40,58,.72);--ios-key:rgba(255,255,255,.14);--ios-keyon:rgba(255,255,255,.26)}}
+:root[data-theme="dark"]{
+ --g-bg:radial-gradient(70% 50% at 0% 0%,rgba(8,125,186,.22),transparent 70%),radial-gradient(60% 50% at 100% 30%,rgba(11,29,89,.55),transparent 70%),radial-gradient(80% 60% at 50% 110%,rgba(22,166,209,.08),transparent 70%),linear-gradient(180deg,#0B1220,#0E1626);
+ --g-base:#0B1220;
+ --g-card:rgba(30,40,58,.78);
+ --g-card-rim:inset 0 1px 0 rgba(255,255,255,.10),inset 0 0 0 .5px rgba(255,255,255,.07),inset 0 -1px 0 rgba(0,0,0,.25);
+ --g-card-drop:0 0 0 .5px rgba(0,0,0,.35),0 1px 2px rgba(0,0,0,.25),0 10px 28px rgba(0,0,0,.30);
+ --g-sheen:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,0) 42%);
+ --g-well:rgba(255,255,255,.055);
+ --g-well-rim:inset 0 1px 0 rgba(255,255,255,.08),inset 0 0 0 .5px rgba(255,255,255,.06),inset 0 -1px 0 rgba(0,0,0,.2);
+ --g-well-in:inset 0 1px 2px rgba(0,0,0,.35),inset 0 0 0 .5px rgba(255,255,255,.08);
+ --g-key:rgba(255,255,255,.14);
+ --g-float:rgba(36,46,66,.62);
+ --g-float-rim:inset 0 1px 0 rgba(255,255,255,.14),inset 0 0 0 .5px rgba(255,255,255,.08),inset 0 -1px 0 rgba(0,0,0,.3);
+ --g-float-drop:0 0 0 .5px rgba(0,0,0,.4),0 2px 8px rgba(0,0,0,.3),0 16px 44px rgba(0,0,0,.45);
+ --g-lens:rgba(255,255,255,.16);
+ --g-alert:rgba(80,30,36,.78);
+ --g-ok:rgba(48,209,88,.14);
+ --bg:#0B1220;--ios-bg:#0B1220;--cd:#1A2334;--in:#243046;--ln:#2E3A50;--mut:#A6B1C4;--ink:#F2F5FA;
+ --ios-glass:var(--g-float);--ios-tile:var(--g-well);--ios-cell:rgba(40,52,74,.96);--ios-ok:#30D158;--ios-tintx:#5BB8E8;
+ --ios-fill:rgba(255,255,255,.08);--ios-fill2:rgba(255,255,255,.14);--ios-sep:rgba(255,255,255,.10);
+ --ios-kbd:rgba(30,40,58,.72);--ios-key:rgba(255,255,255,.14);--ios-keyon:rgba(255,255,255,.26)}
+
+/* ---------- 0 · Fondo (fijo: la pantalla que se desliza va encima) ---------- */
+body,.shell,.pshell{background-color:var(--g-base);background-image:var(--g-bg)}
+main{background:transparent}
+.hd{background-color:rgba(237,241,246,0)}
+:root[data-theme="dark"] .hd{background-color:rgba(11,18,32,0)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .hd{background-color:rgba(11,18,32,0)}}
+.hd.ios-sc{background-color:var(--g-float);box-shadow:inset 0 -.5px 0 var(--ios-sep)}
+
+/* ---------- 1 · Tarjetas de información ---------- */
+.cd,details.fold,button.ctk,.setg,.bp,.pt{background-color:var(--g-card);background-image:var(--g-sheen);box-shadow:var(--g-card-rim),var(--g-card-drop);-webkit-backdrop-filter:none;backdrop-filter:none;border-color:transparent}
+.cd .cd,.cd details.fold,.lnb details.fold,.fbody>.cd{background:none;box-shadow:none}
+.cd details.fold,.lnb details.fold{box-shadow:inset 0 .5px 0 var(--ios-sep)}
+.kc,.kd,.panel,details:not(.fold){background-color:var(--g-well);background-image:none;box-shadow:var(--g-well-rim)}
+
+/* ---------- A · Avisos: el rojo se reconoce (tinte, franja y texto rojo de siempre) ---------- */
+.alb{background-color:var(--g-alert);background-image:var(--g-sheen);box-shadow:var(--g-card-rim),var(--g-card-drop),inset 4px 0 0 var(--alr);-webkit-backdrop-filter:none;backdrop-filter:none}
+
+/* ---------- 3 · Flotante: el único con desenfoque ---------- */
+.sb,.tabb,.hd .usr,.hd .mb,.hd .sqb,.pmbox,#ntmenu>div,.mqm,.kpad,.setpanel,.kpclose{background-color:var(--g-float);background-image:var(--g-sheen);box-shadow:var(--g-float-rim),var(--g-float-drop);-webkit-backdrop-filter:var(--g-blur);backdrop-filter:var(--g-blur)}
+.kpad{background-color:var(--ios-kbd)}
+.setpanel{background-color:var(--g-float)}
+.kpclose{color:var(--ink)}
+#toast{background:rgba(20,28,44,.86);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 0 0 .5px rgba(0,0,0,.2),0 12px 32px rgba(0,0,0,.28)}
+
+/* Dock de pestañas (celular): rectángulo redondeado flotante, separado del borde; la pestaña elegida es una lente con su ícono en azul */
+@media(max-width:700px){
+ .tabb{left:14px;right:14px;bottom:calc(12px + env(safe-area-inset-bottom,0px));border-radius:28px;padding:5px;min-height:64px;border:0}
+ .tbi{border-radius:22px;color:var(--ink)}
+ .tbi .tbl{font-weight:600}
+ .tbi.on{background:var(--g-lens);color:var(--ios-tintx);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 0 0 .5px rgba(16,32,64,.08),0 1px 3px rgba(16,32,64,.10)}
+ .tbi.on .tbl{font-weight:700}
+ .tbi:active{background:var(--ios-fill)}
+}
+:root[data-theme="dark"] .tbi.on{box-shadow:inset 0 1px 0 rgba(255,255,255,.18),inset 0 0 0 .5px rgba(255,255,255,.1),0 1px 3px rgba(0,0,0,.3)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .tbi.on{box-shadow:inset 0 1px 0 rgba(255,255,255,.18),inset 0 0 0 .5px rgba(255,255,255,.1),0 1px 3px rgba(0,0,0,.3)}}
+
+/* Menú lateral: la sección elegida es una lente (ícono y letra en azul, sin inundar de azul) */
+.fs.on{background:var(--g-lens);color:var(--ink);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 0 0 .5px rgba(16,32,64,.08),0 1px 3px rgba(16,32,64,.08)}
+.fs.on i{color:var(--ios-tintx)}
+.fs.on b{font-weight:600}
+.fs.on small{color:var(--mut)}
+.fs.on.pn small{color:#D70015}
+:root[data-theme="dark"] .fs.on.pn small{color:#FF6961}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .fs.on.pn small{color:#FF6961}}
+.fs.on i em{background:var(--g-accent);color:#fff}
+.sb .iosrow,.sb .mqn{background-color:var(--g-well)!important;box-shadow:var(--g-well-rim)}
+
+/* ---------- Botones: la principal en azul PROPESA sólido; las demás, pozos de vidrio ---------- */
+.btn{background:var(--g-accent);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -1px 0 rgba(0,0,0,.12),0 2px 6px rgba(8,125,186,.22)}
+.btn.thumb{box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 10px 26px rgba(8,125,186,.30),0 2px 6px rgba(0,0,0,.12)}
+.btn.s,.btn.q,.lnk,.dtb,.tqfil .chipb:not(.on){background:var(--g-well)!important;box-shadow:var(--g-well-rim)!important;color:var(--ios-tintx)!important}
+.btn.dq{background:transparent!important;box-shadow:none!important}
+.btn.d{box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 2px 6px rgba(194,48,42,.25)}
+.tqfil .chipb.on{background:var(--g-accent)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.22)!important}
+
+/* ---------- Campos y control segmentado: pozo hundido; la opción elegida es una lente ---------- */
+.seg,.seg2{background:var(--g-well);box-shadow:var(--g-well-in)}
+.seg button[aria-pressed=true],.seg2 button[aria-checked=true]{background:var(--g-lens);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 0 0 .5px rgba(16,32,64,.06),0 2px 6px rgba(16,32,64,.12)}
+input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=range]):not(.vh),select,textarea{background-color:var(--g-well);box-shadow:var(--g-well-in)}
+input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=range]):not(.vh):focus,select:focus,textarea:focus{background-color:var(--ios-cell);box-shadow:0 0 0 3px rgba(8,125,186,.22)}
+#sq,.hd input#sq{box-shadow:var(--g-well-in)}
+
+/* ---------- 2 · Hieleras y tinas: pozos; completada con tinte verde; la que se llena, lente con anillo azul ---------- */
+.pkx .pktw .pkt tr:not(.pkcolh):not(.pkear),.tnt,.pbx,.kpp .pbx{background:var(--g-well)!important;box-shadow:var(--g-well-rim)!important}
+.pkx .pktw .pkt tr.is-done:not(.pkcolh):not(.pkear),.tnt.is-done,.pbx.sv{background:var(--g-ok)!important}
+.pkx .pktw .pkt tr.kpon:not(.pkcolh):not(.pkear),.pkx .pktw .pkt tr.is-prog:not(.pkcolh):not(.pkear),.pkx .pktw .pkt tr.is-edit:not(.pkcolh):not(.pkear),.tnt.kpon,.kpp .pbx.kpon,.pbx.ip{background:var(--ios-cell)!important;box-shadow:0 0 0 2px var(--g-accent),0 6px 18px rgba(8,125,186,.18)!important}
+.pkx .pktw .pkt tr.is-prog:not(.kpon):not(.pkcolh):not(.pkear){box-shadow:0 0 0 1.5px var(--g-accent)!important}
+.pkx .pktw .pkt tr.is-bad:not(.pkcolh):not(.pkear),.tnt.is-bad{background:var(--g-alert)!important;box-shadow:0 0 0 2px #FF3B30!important}
+.pkx .pktw .pkt .pkcv,.kpp .pbx.sv .pcv{background:var(--g-lens);box-shadow:inset 0 0 0 .5px rgba(16,32,64,.08)}
+.pkx .pktw .pkt tr.pkcolh,.tnhd,.tntk{background:var(--g-well);box-shadow:var(--g-well-rim)}
+.tnhd.act{background:var(--g-accent)}
+
+/* ---------- Teclado: bandeja flotante con teclas sólidas (los números se leen como en papel) ---------- */
+.kpk button,.kpn>button,.pkws .kpn>button{background:var(--g-key);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 1px 0 var(--ios-keysh)}
+.kpk button.f{background:transparent;box-shadow:none}
+.kpk button:active:not(:disabled),.kpn>button:active:not(:disabled){background:var(--ios-keyon)}
+.kpd{background:var(--ios-cell);box-shadow:inset 0 0 0 2px var(--g-accent)}
+.kpc button{box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 1px 0 var(--ios-keysh)}
+.kpc .kcB{box-shadow:inset 0 0 0 1.5px #C7C7CC,0 1px 0 var(--ios-keysh)}
+.kpc button[aria-pressed=true]{box-shadow:0 0 0 3px var(--ios-kbd),0 0 0 6px var(--ink)}
+
+/* ---------- Modo piso: tarjetas grandes de vidrio; las dos de color conservan su color; la barra sigue azul marino ---------- */
+.pt.p1,.pt.p2{background-image:var(--g-sheen);box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 0 0 .5px rgba(0,0,0,.08),0 8px 24px rgba(11,29,89,.18)}
+.phd{box-shadow:inset 0 1px 0 rgba(255,255,255,.14),inset 0 -.5px 0 rgba(255,255,255,.12),0 8px 24px rgba(11,29,89,.22)}
+
+/* ---------- Equipo viejo (html.lite): sin desenfoque y un poco más opaco ---------- */
+.lite .sb,.lite .tabb,.lite .hd .usr,.lite .hd .mb,.lite .hd .sqb,.lite .pmbox,.lite #ntmenu>div,.lite .mqm,.lite .kpad,.lite .setpanel,.lite .kpclose,.lite .hd.ios-sc,.lite #toast{-webkit-backdrop-filter:none;backdrop-filter:none}
+.lite{--g-float:rgba(248,250,252,.95);--ios-kbd:rgba(226,230,236,.97)}
+:root.lite[data-theme="dark"]{--g-float:rgba(36,46,66,.97);--ios-kbd:rgba(30,40,58,.97)}
+
+/* ---------- Menos transparencia / más contraste ---------- */
+@media (prefers-reduced-transparency:reduce){:root{--g-card:var(--cd);--g-float:var(--cd);--ios-kbd:var(--in)}}
+@media (prefers-contrast:more){:root{--g-card:var(--cd);--g-well:var(--in)}.cd,details.fold,button.ctk{box-shadow:inset 0 0 0 1px #8E8E93}}
+
+/* ---------- Hieleras y tinas también debajo del teclado (pedido del usuario: «no quiero ese espacio vacío debajo del
+   teclado»). Con el teclado abierto a un lado, el recuadro de columnas sigue a lo ancho por debajo; el teclado queda
+   encima, fijo arriba, y scShow desliza el recuadro para que la activa no quede tapada. Teclado cerrado: sin cambio. ---------- */
+@container kpw (min-width:34rem){
+ .kpw:not(.kpoff)>.kpmain>.scbox{margin-right:calc(-16px - min(26rem,max(14rem,44cqw)))}
+ .kpw:not(.kpoff)>.kpdock{z-index:5}
+}
+@media (prefers-color-scheme:dark){:root.lite:not([data-theme="light"]){--g-float:rgba(36,46,66,.97);--ios-kbd:rgba(30,40,58,.97)}}
+/* aviso rojo del menú lateral legible en oscuro */
+:root[data-theme="dark"] .fs.pn small{color:#FF6961}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .fs.pn small{color:#FF6961}}
+/* ==== v1.63.0 · capa iOS (fin) ==== */
 </style>
 <script>/* v1.37.0 · iPad viejo (iPad mini 2/3 con iOS 12 en adelante). Todo esto solo trabaja si el navegador NO conoce algo;
    en uno nuevo (Chrome, Safari 16.4+) solo mide y se apaga. Ver docs/ARQUITECTURA.md → «iPad viejo».
@@ -1596,7 +2130,7 @@ const E=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','
 const H15=15000,h15=g=>{g=Math.max(0,Math.round(g));const n=Math.floor(g/H15),r=g-n*H15;return{n,r}},h15t=g=>{const{n,r}=h15(g);return `${n} ${n==1?'hielera':'hieleras'}${r>0?' + '+(r/1000).toFixed(1)+' kg':''}`};
 const f=(m,d=2)=>(m/1000).toFixed(d),cj=m=>(m/16000).toFixed(1),now=()=>new Date().toLocaleString('es-MX',DTS);
 const DTS={day:'2-digit',month:'2-digit',year:'2-digit',hour:'numeric',minute:'2-digit'};/* = dateStyle/timeStyle short; Safari de iOS 12-14 no conoce dateStyle */
-const TK=['T1','T2','T3','T4','T5','T6'],APPV='1.62.0';/* versión de la app: menú del perfil y Administración */
+const TK=['T1','T2','T3','T4','T5','T6'],APPV='1.64.0';/* versión de la app: menú del perfil y Administración */
 const LGP=[['M37 232C300 440 650 510 1000 497C1150 490 1260 455 1342 424L1272 411C900 480 500 450 195 323C140 290 80 262 37 232ZM195 323C450 380 750 385 1100 357C750 405 450 400 195 323Z','#0a2373'],['M1272 411L1250 400C1215 385 1205 370 1212 335C1218 315 1245 308 1290 288C1360 268 1430 262 1470 265C1480 270 1478 295 1470 330C1462 400 1450 470 1420 495C1395 525 1355 545 1327 555C1365 520 1390 495 1405 435C1415 380 1420 340 1420 302C1360 310 1305 325 1268 347C1258 355 1262 380 1270 388C1290 400 1320 412 1342 424Z','#0a2373'],['M160 405C450 600 900 620 1235 523C1000 565 700 570 480 535C330 505 230 465 160 405Z','#0583c3'],['M758 634C950 640 1150 600 1282 561C1250 590 1200 600 1100 618C1000 640 900 650 758 634Z','#0583c3']],LGW='M240 700Q255 700 266 704Q277 707 283 714Q289 720 291 727Q294 733 294 740Q294 749 291 758Q289 767 283 777Q278 787 270 794Q262 802 249 807Q236 812 221 812H173L159 875H120L160 700ZM220 782Q230 782 237 779Q245 776 248 771Q252 765 253 760Q255 754 255 749Q255 740 249 735Q242 730 232 730H192L180 782ZM411 865Q411 857 416 840Q421 822 421 819Q421 806 399 806H355L339 875H300L340 700H438Q451 700 460 703Q469 707 474 713Q479 719 481 725Q483 730 483 736Q483 746 479 754Q476 763 471 768Q467 774 460 779Q453 784 449 786Q445 788 439 790Q460 797 460 810Q460 818 456 837Q452 856 452 860Q452 865 456 869L455 875H414Q411 869 411 865ZM444 747Q444 730 416 730H372L362 775H409Q419 775 426 772Q434 769 437 765Q441 760 443 755Q444 751 444 747ZM612 697Q648 697 667 715Q687 733 687 766Q687 781 683 796Q679 812 669 827Q660 842 647 854Q634 866 616 873Q597 881 575 881Q540 881 520 862Q500 844 500 812Q500 798 505 782Q509 767 518 752Q527 736 540 724Q553 712 572 704Q591 697 612 697ZM581 850Q595 850 606 845Q617 840 624 833Q631 825 636 816Q641 807 644 798Q646 788 647 781Q649 775 649 770Q649 750 638 739Q627 728 607 728Q594 728 582 732Q571 737 564 745Q557 752 552 761Q547 770 544 779Q541 789 540 796Q539 802 539 807Q539 827 550 838Q562 850 581 850ZM820 700Q835 700 847 704Q858 707 863 714Q869 720 872 727Q874 733 874 740Q874 749 872 758Q869 767 864 777Q858 787 850 794Q842 802 829 807Q817 812 802 812H753L739 875H700L740 700ZM800 782Q810 782 817 779Q825 776 828 771Q832 765 834 760Q835 754 835 749Q835 740 829 735Q823 730 812 730H772L760 782ZM936 800 926 845H1028L1021 875H880L920 700H1057L1050 730H952L943 769H1033L1027 800ZM1078 762Q1078 734 1101 715Q1124 697 1161 697Q1192 697 1209 708Q1227 719 1227 738Q1227 744 1225 753H1188Q1189 749 1189 748Q1189 728 1155 728Q1137 728 1127 734Q1117 741 1117 753Q1117 759 1123 763Q1130 767 1148 770L1176 775Q1196 779 1206 788Q1217 797 1217 811Q1217 820 1214 829Q1212 837 1206 847Q1200 856 1190 864Q1180 871 1164 876Q1148 881 1128 881Q1108 881 1094 876Q1080 872 1072 864Q1065 857 1062 849Q1059 842 1059 833Q1059 829 1060 823H1097Q1097 827 1097 828Q1097 838 1107 844Q1116 850 1134 850Q1154 850 1166 842Q1178 835 1178 823Q1178 815 1171 810Q1165 806 1147 803L1122 798Q1099 794 1088 785Q1078 776 1078 762ZM1356 840H1285L1264 875H1225L1330 700H1375L1400 875H1360ZM1352 810 1343 742 1303 810Z';
 const LG=(o)=>{return `<svg class="lg${o?' o':''}" viewBox="0 205 1500 690" role="img" aria-label="PROPESA">${LGP.map(([d,c])=>`<path d="${d}" fill="${c}"/>`).join('')}<path class="wm" d="${LGW}" fill="#0a2373" stroke="#0a2373" stroke-width="10" stroke-linejoin="round"/></svg>`};
 const IC={tq:'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="8" height="16" rx="1.5"/><rect x="13" y="4" width="8" height="16" rx="1.5"/><path d="M3 12c1.5-1 3-1 4 0s2.5 1 4 0M13 12c1.5-1 3-1 4 0s2.5 1 4 0"/></svg>',sem:'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M7 14h4M7 17.5h7"/></svg>',ord:'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>',warn:'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9L1.8 18a2 2 0 001.7 3h17a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0zM12 9v4M12 17h.01"/></svg>',cam:'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h4l2-3h6l2 3h4v12H3z"/><circle cx="12" cy="13.5" r="3.5"/></svg>',img:'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.8"/><path d="M21 16l-5-5-8 9"/></svg>',note:'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h10l4 4v14H5zM14 3v5h5M8 13h8M8 17h5"/></svg>',inicio:'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>',recepcion:'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 6h12v10h-12zM13.5 9h4l3 3v4h-7"/><circle cx="6" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg>',cajas:'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8l-9-5-9 5v8l9 5 9-5zM3 8l9 5 9-5M12 13v8"/></svg>',embarques:'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13h18l-2 5H5zM6 13V8h12v5M12 8V3M2 21c2 0 2-1 5-1s3 1 5 1 3-1 5-1 3 1 5 1"/></svg>',cierre:'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 3h6v3H9zM9 14l2 2 4-4"/></svg>',temperatura:'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 14.8V5a2 2 0 10-4 0v9.8a4 4 0 104 0z"/></svg>',admin:'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-4 3-6 7-6s7 2 7 6M17 4.5a3.5 3.5 0 010 7M19.5 14c1.5.8 2.5 2.6 2.5 6"/></svg>'};
@@ -3063,7 +3597,7 @@ const SCL={},SCK={};
 function scEdge(s){const b=s&&s.parentNode;if(!b)return;const ov=s.scrollWidth>s.clientWidth+2;b.classList.toggle('sc-ov',ov);b.classList.toggle('sc-l',ov&&s.scrollLeft>2);b.classList.toggle('sc-r',ov&&s.scrollLeft+s.clientWidth<s.scrollWidth-2)}
 /* id = el recuadro; key = la pantalla (si cambia, empieza desde la izquierda); el = lo que tiene que quedar a la vista */
 function scShow(id,key,el){const s=document.getElementById(id);if(!s)return;if(SCK[id]!==key){SCK[id]=key;SCL[id]=0}s.scrollLeft=SCL[id]||0;
- if(el&&s.contains(el)){const sr=s.getBoundingClientRect(),r=el.getBoundingClientRect(),pd=34;if(r.left<sr.left+pd)s.scrollLeft-=sr.left+pd-r.left;else if(r.right>sr.right-pd)s.scrollLeft+=r.right-(sr.right-pd)}
+ if(el&&s.contains(el)){const sr=s.getBoundingClientRect(),r=el.getBoundingClientRect(),pd=34;let rl=sr.right-pd;/* v1.64.0: si el teclado está encima del recuadro, la hielera activa queda a su izquierda */const kd=document.querySelector('.kpw:not(.kpoff)>.kpdock');if(kd){const k=kd.getBoundingClientRect();if(k.width&&k.left>sr.left+pd&&k.left<sr.right&&r.bottom>k.top&&r.top<k.bottom)rl=Math.min(rl,k.left-12)}if(r.left<sr.left+pd)s.scrollLeft-=sr.left+pd-r.left;else if(r.right>rl)s.scrollLeft+=r.right-rl}
  SCL[id]=s.scrollLeft;scEdge(s)}
 function tnScrShow(){if(!RT)return;const s=document.getElementById('tnscr');if(!s)return;const a=RT.act!=null&&tnTk(RT.act)===RT.tk?document.getElementById('tnt'+RT.act):null;scShow('tnscr',RT.key,a||s.querySelector('.tnhd.act'))}
 function hlScrShow(){const s=document.getElementById('hlscr');if(!s)return;let a=null;try{const e=kpEl();a=e&&e.closest('tr,.pbx')}catch(z){}scShow('hlscr',V.v+':'+V.id,a)}
@@ -3189,10 +3723,10 @@ const debOf=r=>[...tnNow(r).values()].filter(s=>s.z===DEB&&s.g>0).sort((a,b)=>tn
  debNewIn=(t,occ)=>tnBase(t).find(n=>!occ.has(n))||tnOf(t).slice(TNT).find(n=>!occ.has(n)),
  tsQue=x=>x.k==='d'?`Se debilitó: pasó a ${tnNm(x.a)}`:x.k==='r'?`Débil recuperada: a ${tnNm(x.a)} (${E(zNm(x.z))})`:x.k==='m'?'Débil muerta':x.k==='x'?'Débil: merma al volver a pesar':x.k==='v'?'Débil revisada: sigue débil':x.a?`Pasó a ${tnNm(x.a)}`:'Salió';
 function debCard(r,ed){const L=debOf(r),occ=tnOcc(),l=r.lot,op=DBR&&DBR.lot===l,os=DBS&&DBS.lot===l;
- const rows=L.map(x=>{const p=debPn(r,x.n),d=debDays(r,x.n);return `<div class="dbt"><span><span class="dbmk" aria-hidden="true"><i></i>${p?'<i></i>':''}</span><b>${tnNm(x.n)}</b> · ${kg2(x.g)} kg · ${p?'débil de PROPESA':'débil del proveedor'}<br><small class="${d>=DBDAYS?'dbold':'mut'}">${d==0?'Revisada hoy':d==1?'Hace 1 día':'Hace '+d+' días'}${d>=DBDAYS?' · toca revisarla':''}</small></span>${ed?`<button type="button" class="btn s" data-dbr="open:${x.n}">Revisar</button>`:''}</div>`}).join('');
+ const rows=L.map(x=>{const p=debPn(r,x.n),d=debDays(r,x.n);return `<div class="dbt"><span><span class="dbmk" aria-hidden="true"><i></i>${p?'<i></i>':''}</span><b>${tnNm(x.n)}</b> · ${kg2(x.g)} kg · ${p?'débil '+dbPL():'débil del proveedor'}<br><small class="${d>=DBDAYS?'dbold':'mut'}">${d==0?'Revisada hoy':d==1?'Hace 1 día':'Hace '+d+' días'}${d>=DBDAYS?' · toca revisarla':''}</small></span>${ed?`<button type="button" class="btn s" data-dbr="open:${x.n}">Revisar</button>`:''}</div>`}).join('');
  const lost0=debSum(l,['m','x'],0),lost1=debSum(l,['m','x'],1),rec=debSum(l,['r']);
  if(!L.length&&!ed&&!rec&&!lost0&&!lost1)return '';
- return `<div class="cd debcard" id="debcard"><h3 class="h4" style="margin:0 0 4px">Débiles</h3><p class="mut" style="margin:0 0 6px">${L.length?`${L.length} ${L.length==1?'tina':'tinas'} · ${kg2(L.reduce((a,x)=>a+x.g,0))} kg recuperándose. No se empacan hasta que se recuperan.`:'No hay tinas de débil.'}${rec?` Recuperadas: ${kg2(rec)} kg.`:''}${lost0?` Muerta o merma del proveedor (va a la mortalidad del lote): ${kg2(lost0)} kg.`:''}${lost1?` Muerta o merma de PROPESA (aparte): ${kg2(lost1)} kg.`:''}</p>
+ return `<div class="cd debcard" id="debcard"><h3 class="h4" style="margin:0 0 4px">Débiles</h3><p class="mut" style="margin:0 0 6px">${L.length?`${L.length} ${L.length==1?'tina':'tinas'} · ${kg2(L.reduce((a,x)=>a+x.g,0))} kg recuperándose. No se empacan hasta que se recuperan.`:'No hay tinas de débil.'}${rec?` Recuperadas: ${kg2(rec)} kg.`:''}${lost0?` Muerta o merma del proveedor (va a la mortalidad del lote): ${kg2(lost0)} kg.`:''}${lost1?` Muerta o merma ${dbPM()?'de PROPESA (aparte)':'en planta (pérdida del cliente)'}: ${kg2(lost1)} kg.`:''}</p>
  ${rows}${op?debRevForm(r,occ):''}${os?debSeForm(r,occ):''}
  ${ed&&!os?`<div class="bar" style="margin:8px 0 0"><button type="button" class="btn s" data-dbs="open">Se debilitó…</button></div>`:''}</div>`}
 function debRevForm(r,occ){const x=tnNow(r).get(+DBR.n);if(!x||x.z!==DEB)return '';const t=tnTk(x.n),nw=debNewIn(t,occ),zs=rtZs().filter(i=>i!==DBI);
@@ -3204,7 +3738,7 @@ function debRevForm(r,occ){const x=tnNow(r).get(+DBR.n);if(!x||x.z!==DEB)return 
  <p class="mut" style="margin:6px 0 0">La recuperada va a ${nw?tnNm(nw)+' (tina nueva)':'una tina nueva de '+t} y ya se puede empacar. Si dejas vacío «Kg que sacas», se saca toda la tina.</p>
  <div class="bar"><button class="btn" data-dbr="sv">Guardar revisión</button><button class="btn s" data-dbr="same">Sigue débil (sin cambios)</button><button class="btn q" data-dbr="close">Cancelar</button></div><p class="er">${MSGAT=='dbr'?E(msg):''}</p></div>`}
 function debSeForm(r,occ){const L=[...tnNow(r).values()].filter(s=>s.g>0&&s.z!==DEB).sort((a,b)=>tnCmp(a.n,b.n));
- return `<div class="cd tnsac" id="dbsf"><h3 class="h4" style="margin:0 0 4px">Se debilitó (débil de PROPESA)</h3><p class="mut" style="margin:0 0 8px">Pasa los kg débiles a una tina de débil con <b>doble listón morado</b> en el mismo tanque. No se empacan hasta que se recuperan.</p>
+ return `<div class="cd tnsac" id="dbsf"><h3 class="h4" style="margin:0 0 4px">Se debilitó (débil ${dbPL()})</h3><p class="mut" style="margin:0 0 8px">Pasa los kg débiles a una tina de débil con <b>doble listón morado</b> en el mismo tanque. No se empacan hasta que se recuperan.</p>
  <div class="f"><label>De la tina<select id="dbs_n"><option value="">Elige la tina</option>${L.map(s=>`<option value="${s.n}"${String(DBS.n)===String(s.n)?' selected':''}>${tnNm(s.n)} · ${kg2(s.g)} kg ${E(zNm(s.z))}</option>`).join('')}</select></label>
  <label>Kg débiles<input id="dbs_g" type="text" inputmode="decimal" autocomplete="off" value="${E(DBS.g||'')}" placeholder="Ej. 5" style="width:110px"></label></div>
  <div class="bar"><button class="btn" data-dbs="sv">Pasar a tina de débil</button><button class="btn q" data-dbs="close">Cancelar</button></div><p class="er">${MSGAT=='dbs'?E(msg):''}</p></div>`}
@@ -3217,8 +3751,8 @@ document.addEventListener('click',e=>{const x=e.target.closest('[data-dbr],[data
   if(a=='sv'){MSGAT='dbs';const n=+((document.getElementById('dbs_n')||{}).value||0),src=tnNow(r).get(n),g=kgIn('dbs_g');
    if(!src||!(src.g>0)||src.z===DEB)return fail('Elige la tina de donde salen los débiles.','dbs_n');if(!(g>0))return fail('Escribe los kg débiles.','dbs_g');if(g>src.g+5)return fail(`${tnNm(n)} solo tiene ${kg2(src.g)} kg.`,'dbs_g');
    const dst=debNewIn(tnTk(n),tnOcc());if(!dst)return fail(`${tnTk(n)} ya no tiene tinas libres.`,'dbs_n');const q=Math.min(g,src.g);
-   tnFix(r);tsL().push({id:uidN(),t:now(),lot:l,n,g:q,a:dst,k:'d',z:DEB,p:1,by:me?me.name:''});post('DEBIL',l,src.z,-q/1000,undefined,undefined,'Se debilitó (débil de PROPESA, '+tnNm(dst)+')');
-   DBS=null;msg='';MSGAT='';save();toast(`✔ ${kg2(q)} kg pasaron a ${tnNm(dst)} (débil de PROPESA)`);return render()}return}
+   tnFix(r);tsL().push({id:uidN(),t:now(),lot:l,n,g:q,a:dst,k:'d',z:DEB,p:1,by:me?me.name:''});post('DEBIL',l,src.z,-q/1000,undefined,undefined,'Se debilitó (débil '+dbPL()+', '+tnNm(dst)+')');
+   DBS=null;msg='';MSGAT='';save();toast(`✔ ${kg2(q)} kg pasaron a ${tnNm(dst)} (débil ${dbPL()})`);return render()}return}
  const[a,v]=x.dataset.dbr.split(':');MSGAT='';msg='';
  if(a=='open'){DBR={lot:l,n:+v};DBS=null;FOLD['lot-tn:'+l]=true;render();const f=document.getElementById('dbrf');if(f)f.scrollIntoView({block:'center'});return}if(a=='close'){DBR=null;return render()}
  if(!DBR||DBR.lot!==l)return;const n=+DBR.n,c=tnNow(r).get(n);if(!c||c.z!==DEB||!(c.g>0)){DBR=null;return render()}const p=debPn(r,n)?1:0,by=me?me.name:'';MSGAT='dbr';
@@ -3230,7 +3764,7 @@ document.addEventListener('click',e=>{const x=e.target.closest('[data-dbr],[data
  const Z=zi!==''&&S[+zi]?S[+zi]:null;if(rc>0&&!Z)return fail('Elige la talla de la recuperada.','dbr_z');
  const occ=tnOcc(),dst=rc>0?debNewIn(tnTk(n),occ):null;if(rc>0&&!dst)return fail(`${tnTk(n)} ya no tiene tinas libres para la recuperada.`,'dbr_s');
  const t=now(),P=p?{p:1}:{},mer=Math.max(0,Math.min(q,c.g)-rc-mu);tnFix(r);
- if(rc>0){tsL().push({id:uidN(),t,lot:l,n,g:rc,a:dst,k:'r',z:Z,...P,by});if(p)post('DEBIL',l,Z,rc/1000,undefined,undefined,'Débil de PROPESA recuperada ('+tnNm(dst)+')');else post('RECEPCION',l,Z,rc/1000,0,r.id,'Débil recuperada ('+tnNm(dst)+')')}
+ if(rc>0){tsL().push({id:uidN(),t,lot:l,n,g:rc,a:dst,k:'r',z:Z,...P,by});if(p)post('DEBIL',l,Z,rc/1000,undefined,undefined,'Débil '+dbPL()+' recuperada ('+tnNm(dst)+')');else post('RECEPCION',l,Z,rc/1000,0,r.id,'Débil recuperada ('+tnNm(dst)+')')}
  if(mu>0)tsL().push({id:uidN(),t,lot:l,n,g:mu,k:'m',...P,by});if(mer>0)tsL().push({id:uidN(),t,lot:l,n,g:mer,k:'x',...P,by});
  DBR=null;msg='';MSGAT='';save();toast(`✔ ${tnNm(n)} revisada${rc?` · ${kg2(rc)} kg recuperados a ${tnNm(dst)}`:''}${mu?` · ${kg2(mu)} kg muerta`:''}${mer?` · ${kg2(mer)} kg de merma`:''}`);return render()});
 function tnCard(r){const l=r.lot,now=[...tnNow(r).values()].sort((a,b)=>tnCmp(a.n,b.n)),au=tnAuto(r),ed=can('ent')&&!r.closed,live=now.filter(s=>s.g>0),occ=tnOcc();
@@ -3754,11 +4288,19 @@ function emb(i){const p=ST.P[i];if(!p)return `<div class="wrap"><button class="b
   ${dif?`<div class="bar"><span class="chip al">Este embarque tiene pesos distintos a los de su orden</span>${ad?'<button class="btn s" data-a="pwfix:'+i+'">Recalcular con la orden</button>':''}</div>`:''}</div>`,EWP||!!dif)})()}
  ${fold('emb-obs:'+p.u,`<b>Indicaciones para la carga</b><span class="mut obsum">${shipObs(p)?E(shipObs(p)):'Ninguna'}</span>`,`<div id="emb_obsc"><p class="mut" style="margin:0 0 8px">Lo que no se puede olvidar al cargar este embarque (ej. «ECHAR 2 TARIMAS VACÍAS Y FLEJE»). Sale en grande arriba, en el plan del camión, en Modo piso y al principio del PDF.</p><div class="f" style="align-items:stretch"><label style="flex:1;min-width:min(100%,18rem)">Indicaciones<textarea id="emb_obs" rows="2" maxlength="500" placeholder="Ej. ECHAR 2 TARIMAS VACÍAS Y FLEJE" ${can('box')&&!p.closed?'':'disabled'}>${E(p.ob||'')}</textarea></label></div>${can('box')&&!p.closed?`<div class="bar"><button class="btn" data-obs="${E(p.u)}">Guardar indicaciones</button></div>`:''}</div>`)}
 ${evid('emb:'+i,'Fotos y notas del embarque')}</div>`}
+/* v1.62.1 (usuario, 2/dic: «sí», pregunta 6 del pizarrón): la débil de PROPESA (se debilitó en los tanques) va en Mortalidad final como renglón
+   aparte: no es mortalidad del proveedor. Un renglón por lote con débil de PROPESA. */
+/* v1.62.2 (usuario, 2/dic, pregunta 9 del pizarrón: «solo del cliente»): en las otras maquilas (Abel, David, Luis Arce) la débil que se
+   debilitó en la planta es pérdida del cliente de esa maquila, no de PROPESA: se llama «débil en planta» y el reporte lo dice. */
+const dbPM=()=>MQ===1,dbPL=()=>dbPM()?'de PROPESA':'en planta',dbPH=()=>dbPM()?'Débil de PROPESA (aparte)':'Débil en planta (pérdida del cliente)';
+const debPRows=()=>ST.R.filter(r=>!r.ne&&debSum(r.lot,['d'],1)>0).map(r=>{const l=r.lot,d=debSum(l,['d'],1),rc=debSum(l,['r'],1),m=debSum(l,['m'],1),x=debSum(l,['x'],1);return{r,d,rc,m,x,s:Math.max(0,d-rc-m-x)}});
+function debPCard(){const L=debPRows();if(!L.length)return '';const T=k=>L.reduce((a,o)=>a+o[k],0);
+ return `<div class="cd" id="debpm"><h2 class="h3">${dbPH()}</h2><p class="mut" style="margin:0 0 8px">Langosta que se debilitó en los tanques (doble listón morado). ${dbPM()?'Su muerta y su merma son de PROPESA: no cuentan en la mortalidad del proveedor.':'Su muerta y su merma son pérdida del cliente de esta maquila; van aparte de la mortalidad que llegó del proveedor.'}</p><div class="tbl"><table><thead><tr><th>Lote</th><th>Proveedor</th><th>Se debilitó kg</th><th>Recuperada kg</th><th>Muerta kg</th><th>Merma kg</th><th>Sigue débil kg</th><th>Pérdida ${dbPM()?'PROPESA':'del cliente'}</th></tr></thead><tbody>${L.map(o=>`<tr><td><b><button type="button" class="lnk" data-go="lote:${E(o.r.lot)}">${E(o.r.lot)}</button></b></td><td style="text-align:left">${E(o.r.origin||'')}</td><td>${kg2(o.d)}</td><td>${kg2(o.rc)}</td><td>${kg2(o.m)}</td><td>${kg2(o.x)}</td><td>${kg2(o.s)}</td><td><b>${pct(o.m+o.x,o.d).toFixed(2)}%</b></td></tr>`).join('')}</tbody>${L.length>1?`<tfoot><tr><td colspan="2">Total</td><td>${kg2(T('d'))}</td><td>${kg2(T('rc'))}</td><td>${kg2(T('m'))}</td><td>${kg2(T('x'))}</td><td>${kg2(T('s'))}</td><td>${pct(T('m')+T('x'),T('d')).toFixed(2)}%</td></tr></tfoot>`:''}</table></div></div>`}
 function cierre(){const HC=histList('cie',ST.R.filter(r=>!r.ne).reverse(),lotActive),ls=ST.R.filter(r=>!r.ne).map(r=>({r,c:calc(r.lot)})),done=ls.filter(x=>x.c),D=done.reduce((a,x)=>a+x.c.mer,0),D0=done.reduce((a,x)=>a+x.c.dead,0),DP=done.reduce((a,x)=>a+x.c.desp,0),Rc=done.reduce((a,x)=>a+x.c.rec,0),srcs=[...new Set(done.map(x=>x.r.origin))];
  const bySrc=srcs.map(o=>{const z=done.filter(x=>x.r.origin==o),d=z.reduce((a,x)=>a+x.c.mer,0),r=z.reduce((a,x)=>a+x.c.rec,0);return[o,pct(d,r),pct(d,r).toFixed(2)+'%']}),byLot=done.slice(-20).map(x=>[x.r.lot,x.c.pm,x.c.pm.toFixed(2)+'%']),byShip=ST.P.map((p,i)=>[p,i]).filter(([p,i])=>p.alive!=null||p.mc!=null).slice(-20).map(([p,i])=>{const v=p.alive!=null&&sent(i)?pct(sent(i)-p.alive,sent(i)):p.mc!=null?p.mc:0;return[p.n,v,v.toFixed(2)+'%'+(p.alive==null&&p.mc!=null?' (cliente)':'')]});
  return `<div class="wrap">${guide('Lotes y envíos','Mortalidad final','Captura el conteo final de cada lote y las vivas al llegar de cada envío.','','',ST.R.length?pdfBar('mort'):'')}
  <div class="cd"><h2 class="h3">Mortalidad final por lote</h2><div class="tbl"><table><thead><tr><th>Lote</th><th>Proveedor</th><th>Esperado kg<br><small>sin despatada</small></th><th>Conteo final kg</th><th>Mortalidad</th><th>Despatada kg<br><small>merma</small></th><th>Merma total</th><th>Estado</th><th ><span class="srt">Acciones</span></th></tr></thead><tbody>${HC.items.map(r=>({r,c:calc(r.lot)})).map(({r,c})=>`<tr><td><b>${E(r.lot)}</b></td><td style="text-align:left">${E(r.origin)}</td><td>${f(espK(r.lot))}</td><td><input type="number" inputmode="decimal" min="0" step="0.01" value="${(r.final!=null?r.final:'')}" data-fin="${E(r.lot)}" aria-label="Kg final del lote ${E(r.lot)}" ${can('fin')&&!r.closed?'':'disabled'}></td><td>${c?`${f(c.dead)} kg · <b>${c.p.toFixed(2)}%</b>`:'—'}</td><td>${(d=>d?f(d):'—')(Math.max(0,despRec(r.lot)))}</td><td>${c?`${f(c.mer)} kg · <b>${c.pm.toFixed(2)}%</b>`:'—'}</td><td><span class="chip ${r.closed?'ok':''}">${r.closed?'Cerrado':c?'Calculado (abierto)':'Por contar al final'}</span></td><td>${can('lot')&&!r.closed?`<button class="lnk" data-a="cl" data-lot="${E(r.lot)}" ${c?'':'disabled'}>Cerrar lote</button>`:''}</td></tr>`).join('')}</tbody></table></div>${HC.bar}</div>
- ${envCli()}
+ ${debPCard()}${envCli()}
  ${done.length||ST.P.some(p=>p.alive!=null||p.mc!=null)?`<div class="cols"><div class="cd" style="text-align:center"><h2 class="h3">Merma de los lotes con conteo</h2>${done.length?donut(pct(D,Rc),'#3dd6c6')+`<p class="mut">${f(D)} kg de ${f(Rc)} kg recibidos<br>mortalidad ${f(D0)} kg · despatada ${f(DP)} kg</p>`:'<p class="mut">Sin datos</p>'}</div><div class="cd"><h2 class="h3">Por proveedor</h2>${hbars(bySrc)}</div></div>
  <div class="cols"><div class="cd"><h2 class="h3">Por lote${done.length>20?' · últimos 20':''}</h2>${hbars(byLot)}</div><div class="cd"><h2 class="h3">Por envío aéreo${ST.P.filter(p=>p.alive!=null||p.mc!=null).length>20?' · últimos 20':''}</h2>${hbars(byShip)}</div></div>`:''}
  ${salCard()}
@@ -4379,6 +4921,7 @@ async function pdfMort(){const R=PdfRep({title:'Mortalidad final',sub:'Lotes y e
  R.h2('Por lote');
  R.table([{h:'Lote',w:2},{h:'Proveedor',w:2},{h:'Esperado kg (sin despatada)',w:1.1,al:'r'},{h:'Conteo final kg',w:1,al:'r'},{h:'Mortalidad kg',w:1,al:'r'},{h:'%',w:.6,al:'r'},{h:'Despatada kg',w:.9,al:'r'},{h:'Merma kg',w:.9,al:'r'},{h:'% merma',w:.7,al:'r'},{h:'Estado',w:1}],ls.map(({r,c})=>[{t:r.lot,b:1},r.origin,kgs(espK(r.lot)),r.final!=null?r.final.toFixed(2):'—',c?kgs(c.dead):'—',c?{t:c.p.toFixed(2)+'%',b:1}:'—',kgs(Math.max(0,despRec(r.lot))),c?kgs(c.mer):'—',c?{t:c.pm.toFixed(2)+'%',b:1}:'—',r.closed?'Cerrado':c?'Calculado':'Por contar al final']));
  const srcs=[...new Set(done.map(x=>x.r.origin))];if(srcs.length){R.h2('Por proveedor');R.table([{h:'Proveedor',w:3},{h:'Recibido kg',w:1,al:'r'},{h:'Mortalidad kg',w:1,al:'r'},{h:'%',w:.8,al:'r'}],srcs.map(o=>{const z=done.filter(x=>x.r.origin==o),d=z.reduce((a,x)=>a+x.c.dead,0),r=z.reduce((a,x)=>a+x.c.rec,0);return[{t:o,b:1},kgs(r),kgs(d),{t:pct(d,r).toFixed(2)+'%',b:1}]}))}
+ {const L=debPRows();if(L.length){R.h2(dbPM()?'Débil de PROPESA (aparte: no es mortalidad del proveedor)':'Débil en planta (pérdida del cliente, aparte de la mortalidad del proveedor)');R.table([{h:'Lote',w:2},{h:'Proveedor',w:2},{h:'Se debilitó kg',w:1,al:'r'},{h:'Recuperada kg',w:1,al:'r'},{h:'Muerta kg',w:.9,al:'r'},{h:'Merma kg',w:.9,al:'r'},{h:'Sigue débil kg',w:1,al:'r'},{h:'Pérdida',w:.8,al:'r'}],L.map(o=>[{t:o.r.lot,b:1},o.r.origin||'',kgs(o.d),kgs(o.rc),kgs(o.m),kgs(o.x),kgs(o.s),{t:pct(o.m+o.x,o.d).toFixed(2)+'%',b:1}]))}}
  R.h2('Por envío');
  R.table([{h:'Embarque',w:3},{h:'Langostas enviadas',w:1.1,al:'r'},{h:'Vivas al llegar',w:1,al:'r'},{h:'%',w:.8,al:'r'},{h:'% cliente',w:.9,al:'r'},{h:'Temp. arribo',w:1}],ST.P.map((p,i)=>{const sn=sent(i),ok=p.alive!=null&&sn;return[{t:p.n,b:1},sn,dash(p.alive),ok?{t:pct(sn-p.alive,sn).toFixed(2)+'%',b:1}:'—',p.mc!=null?p.mc.toFixed(2)+'%':'—',p.ta||'—']}));
  {const rv=rvd(),xs=ST.L.filter(x=>MVX.includes(x.type)&&!rv.has(x.id));if(xs.length){R.h2('Salidas que no son embarque');R.stats(MVX.map(t=>[mvL(t),kgs(xs.filter(x=>x.type===t).reduce((a,x)=>a-x.m,0))]));
@@ -5488,7 +6031,7 @@ function t3View(all){const pg=all?'gen':'rec';if(T3.pg!==pg){T3.pg=pg;T3.zoom=fa
  <div class="t3ctl" role="group" aria-label="Cámara"><button type="button" data-t3a="l" aria-label="Girar a la izquierda" title="Girar"><svg class="t3i" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4.5h4.5"/></svg></button><button type="button" data-t3a="r" aria-label="Girar a la derecha" title="Girar"><svg class="t3i" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.4-5.7"/><path d="M20 4v4.5h-4.5"/></svg></button><button type="button" data-t3a="in" aria-label="Acercar" title="Acercar"><svg class="t3i" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><button type="button" data-t3a="out" aria-label="Alejar" title="Alejar"><svg class="t3i" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/></svg></button><button type="button" data-t3a="fit" aria-label="Volver a centrar" title="Centrar"><svg class="t3i" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7"/><path d="M6 10v10h12V10"/></svg></button></div>
  ${pn?`<div class="t3pick" role="status"><button type="button" class="t3x" data-t3a="unpick" aria-label="Cerrar">✕</button><b>${tnNm(pn)}</b>${pk?`<br><span class="szd" style="background:${pk.col}" aria-hidden="true"></span> <b>${kg2(pk.g)} kg</b> · ${E(pk.zn)}${pk.zr&&pk.zr!==pk.zn?' '+E(pk.zr):''}<br>${E(pk.lot)} · ${E(pk.mqn)}<br><span class="mut">${pk.pv?`<span class="t3sw" style="background:${pk.pvc}" aria-hidden="true"></span> ${E(pk.pv)} · `:''}${pk.d==null?'sin fecha':pk.d==1?'1 día en tanque':pk.d+' días en tanque'}${pk.u&&pk.u.dm?' · aguanta '+pk.u.dm:''}</span><br><button type="button" class="alk" data-go="${E('lote:'+pk.lot+(pk.mq!==MQ?'@'+pk.mq:''))}">Abrir lote ›</button>`:'<br><span class="mut">Vacía</span>'}</div>`:''}</div>`;
  /* v1.60.0: leyenda de los listones (proveedores y tallas que hay en las tinas que se ven) */
- const lg=(()=>{const cs=M.O.flatMap(o=>o.C||[]).filter(c=>c.o&&c.mine);if(!cs.length)return'';const pv={},zz={};let ch='';cs.forEach(c=>{if(c.o.pv)pv[c.o.pv]=c.o.pvc;if(c.o.deb===2)zz['Débil PROPESA (doble)']=c.o.col;else if(t3Rib(c.o.col))zz[c.o.zn]=c.o.col;else ch=c.o.zn});
+ const lg=(()=>{const cs=M.O.flatMap(o=>o.C||[]).filter(c=>c.o&&c.mine);if(!cs.length)return'';const pv={},zz={};let ch='';cs.forEach(c=>{if(c.o.pv)pv[c.o.pv]=c.o.pvc;if(c.o.deb===2)zz[dbPM()?'Débil PROPESA (doble)':'Débil en planta (doble)']=c.o.col;else if(t3Rib(c.o.col))zz[c.o.zn]=c.o.col;else ch=c.o.zn});
   return `<div class="t3leg" aria-label="Listones de las tinas"><span class="t3lh">Proveedor</span>${Object.keys(pv).map(n=>`<span class="t3li"><i class="t3sw" style="background:${pv[n]}"></i>${E(n)}</span>`).join('')}<span class="t3lh">Talla</span>${Object.keys(zz).map(n=>`<span class="t3li"><i class="t3sw" style="background:${zz[n]}"></i>${E(n)}</span>`).join('')}${ch?`<span class="t3li"><i class="t3sw t3no"></i>${E(ch)} sin listón</span>`:''}</div>`})();
  if(T3.node&&T3.html===V3&&T3.sig===sig)return bar+(c=>`<div id="t3slot" style="height:${T3.node.offsetHeight||0}px;margin:${c.marginTop} 0 ${c.marginBottom}"></div>`)(getComputedStyle(T3.node))+lg;/* v1.46.5: el lugar guarda el alto del 3D; vacío, la página se encogía un instante y la pantalla brincaba al redibujar */
  T3.html=V3;T3.sig=sig;T3.node=null;return bar+V3+lg}
@@ -5634,6 +6177,14 @@ window.addEventListener('resize',()=>{if(PMOPEN)placePmenu()});
 
 /* ---------- NÚCLEO ---------- */
 /* Nombre de la sección actual en la barra de arriba del celular (el menú lateral está escondido ahí). Mismo ícono y nombre que en el menú. */
+/* v1.63.0 · Diseño iOS (pedido del usuario): en celular, barra de pestañas abajo, flotante, como en las apps del iPhone
+   (Centro · Recepción · Órdenes · Empaque · Embarque). El ☰ sigue para Control, Modo piso y Administración. No sale en las
+   pantallas de captura con teclado (Empaque de una orden, Recepción por tinas): ahí el teclado ocupa ese lugar, como en iOS. */
+const TABNO={empacar:1,rtin:1};
+function tabBar(steps,s){if(TABNO[V.v])return '';const it=[['inicio','Centro',IC.inicio,V.v=='inicio'||V.v=='general']].concat(steps.map(z=>[z[0],z[0]=='embarques'?'Embarque':z[2],IC[z[0]],s==z[1]]));
+ return `<nav class="tabb" aria-label="Secciones">${it.map(([k,t,ic,on])=>`<button type="button" class="tbi${on?' on':''}" data-go="${k}"${on?' aria-current="page"':''}><span class="tbic" aria-hidden="true">${ic}</span><span class="tbl">${t}</span></button>`).join('')}</nav>`}
+/* v1.63.0 · la barra de arriba toma el vidrio y su línea fina solo cuando hay contenido debajo (como iOS) */
+document.addEventListener('scroll',e=>{const m=e.target;if(!m||m.id!=='main')return;const h=document.querySelector('.hd');if(h)h.classList.toggle('ios-sc',m.scrollTop>4)},true);
 function hdTitle(steps,s){const x=s?steps.find(z=>z[1]==s):null,O={general:['inicio','Panel general'],colores:['ordenes','Colores'],hojas:['cierre','Hojas para imprimir'],semanas:['sem','Semanas'],inicio:['inicio','Centro'],cierre:['cierre','Mortalidad final'],temperatura:['temperatura','Temperatura'],admin:['admin','Administración'],buscar:['','Buscar']}[V.v],
  ic=x?IC[x[0]]:O&&O[0]?IC[O[0]]:'',t=x?x[2]:O?O[1]:'';if(!t)return'';let sub='';
  if(V.v=='empacar'){const[oid,lid]=String(V.id).split('.').map(Number),o=ST.OR.find(z=>z.id===oid),l=o&&o.lines.find(z=>z.id===lid);
@@ -5754,8 +6305,8 @@ function render0(){const A=document.getElementById('app');if(me)AUO=false;if(!me
  if((V.v=='admin'||V.v=='general')&&me.role!='admin')V={v:'inicio'};if(!mqBy(MQ)||mqBy(MQ).off)mqSet((mqOn()[0]||mqAll()[0]).id);const o=document.querySelector('main'),sc=o?o.scrollTop:0,s=STEP[V.v]||0,T=orderedAll(),PA=packedAll();
  const steps=[['recepcion',1,'Recepción',`${ST.R.length} lotes`],['ordenes',2,'Órdenes',ST.OR.length?`${ST.OR.length} ${ST.OR.length==1?'orden':'órdenes'}`:'Sin órdenes'],['empaque',3,'Empaque',T?`${PA}/${T} hieleras`:'Sin hieleras pedidas',T>PA],['embarques',4,'Embarque',`${ST.P.filter(p=>p.closed).length}/${ST.P.length} cerrados`,ST.P.some(p=>!p.closed)]];
  if(!PISO&&(V.v=='pcer'||V.v=='pcon'))V={v:V.v=='pcer'?'embarques':'cierre',id:null};if(!PISO&&V.v=='ptq')V={v:'inicio',id:null};/* v1.53.0 */
- if(PISO)A.innerHTML=pisoShell(topBanners()+PG[V.v](V.id));else A.innerHTML=`<div class="shell"><a class="skip" href="#main">Saltar al contenido</a><aside class="sb${MQ!==1&&V.v!='general'?' mqa':''}" style="--mq:${mqCol(MQ)}" aria-label="Menú principal">${mqLogo('lt lgb')}<h4>General</h4><button class="fs ${V.v=='inicio'||V.v=='general'?'on':''}" data-go="inicio" ${V.v=='inicio'?'aria-current="page"':''}><i>${IC.inicio}</i><span><b>Centro de operaciones</b></span></button><h4>Operación</h4>${steps.map(([k,n,t,sub,pn])=>`<button class="fs ${s==n?'on':''}${pn?' pn':''}" data-go="${k}" ${s==n?'aria-current="page"':''}><i>${IC[k]}</i><span><b>${t}</b><small>${pn?'⚠ ':''}${sub}</small></span></button>`).join('')}<h4>Control</h4><button class="fs ${V.v=='temperatura'?'on':''}" data-go="temperatura" ${V.v=='temperatura'?'aria-current="page"':''}><i>${IC.temperatura}</i><span><b>Temperatura</b></span></button><button class="fs ${V.v=='cierre'?'on':''}" data-go="cierre" ${V.v=='cierre'?'aria-current="page"':''}><i>${IC.cierre}</i><span><b>Mortalidad final</b><small>${ST.R.filter(r=>r.closed).length}/${ST.R.filter(r=>!r.ne).length} lotes cerrados</small></span></button><button class="fs ${V.v=='hojas'?'on':''}" data-go="hojas" ${V.v=='hojas'?'aria-current="page"':''}><i>${IC.pdf}</i><span><b>Hojas para imprimir</b></span></button><button class="fs ${V.v=='semanas'?'on':''}" data-go="semanas" ${V.v=='semanas'?'aria-current="page"':''}><i>${IC.sem}</i><span><b>Semanas</b><small>Lo de cada semana y sus correos</small></span></button><h4>Modo</h4><button class="iosrow" role="switch" aria-checked="false" data-mode="piso"><span class="iosic">${IC.cajas}</span><span class="iostx"><b>Modo piso</b><small>Botones grandes</small></span><span class="iossw" aria-hidden="true"><i></i></span></button><div style="height:12px"></div></aside><div class="scr" data-sb="0"></div><div class="ct"><header class="hd${SQO||V.v=='buscar'?' sqo':''}${MQ!==1&&V.v!='general'?' mqa':''}" style="--mq:${mqCol(MQ)}">${MQ!==1&&V.v!='general'?`<button class="hmq" data-mq="1" aria-haspopup="menu" aria-expanded="${MQOPEN}" aria-controls="mqmenu" aria-label="Maquila: ${E(mqName(MQ))}. Cambiar de maquila">${mqBadge(MQ)}</button>`:''}${V.v!='inicio'?bkBtn():''}<button class="mb" data-sb="1" aria-label="Menú"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>${hdTitle(steps,s)}<input id="sq" type="search" placeholder="Buscar lote o envío" aria-label="Buscar"><span class="hbr" aria-hidden="true"></span><button type="button" class="sqb" data-sqo="1" aria-label="Buscar lote o envío" aria-expanded="${SQO||V.v=='buscar'}"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg></button><div class="usr">${ntBtn(false)}${setBtn(false)}${avatarBtn(false)}</div></header><main id="main" tabindex="-1">${topBanners()}${PG[V.v](V.id)}</main></div></div>`;
- document.querySelector('main').scrollTop=sc;if(V.v=='empacar'||V.v=='pemp'){pkCnt();pkAnim();kpSync();pkFinFx()}const q=document.getElementById('sq');if(q&&V.v=='buscar')q.value=V.id||''}
+ if(PISO)A.innerHTML=pisoShell(topBanners()+PG[V.v](V.id));else A.innerHTML=`<div class="shell"><a class="skip" href="#main">Saltar al contenido</a><aside class="sb${MQ!==1&&V.v!='general'?' mqa':''}" style="--mq:${mqCol(MQ)}" aria-label="Menú principal">${mqLogo('lt lgb')}<h4>General</h4><button class="fs ${V.v=='inicio'||V.v=='general'?'on':''}" data-go="inicio" ${V.v=='inicio'?'aria-current="page"':''}><i>${IC.inicio}</i><span><b>Centro de operaciones</b></span></button><h4>Operación</h4>${steps.map(([k,n,t,sub,pn])=>`<button class="fs ${s==n?'on':''}${pn?' pn':''}" data-go="${k}" ${s==n?'aria-current="page"':''}><i>${IC[k]}</i><span><b>${t}</b><small>${pn?'⚠ ':''}${sub}</small></span></button>`).join('')}<h4>Control</h4><button class="fs ${V.v=='temperatura'?'on':''}" data-go="temperatura" ${V.v=='temperatura'?'aria-current="page"':''}><i>${IC.temperatura}</i><span><b>Temperatura</b></span></button><button class="fs ${V.v=='cierre'?'on':''}" data-go="cierre" ${V.v=='cierre'?'aria-current="page"':''}><i>${IC.cierre}</i><span><b>Mortalidad final</b><small>${ST.R.filter(r=>r.closed).length}/${ST.R.filter(r=>!r.ne).length} lotes cerrados</small></span></button><button class="fs ${V.v=='hojas'?'on':''}" data-go="hojas" ${V.v=='hojas'?'aria-current="page"':''}><i>${IC.pdf}</i><span><b>Hojas para imprimir</b></span></button><button class="fs ${V.v=='semanas'?'on':''}" data-go="semanas" ${V.v=='semanas'?'aria-current="page"':''}><i>${IC.sem}</i><span><b>Semanas</b><small>Lo de cada semana y sus correos</small></span></button><h4>Modo</h4><button class="iosrow" role="switch" aria-checked="false" data-mode="piso"><span class="iosic">${IC.cajas}</span><span class="iostx"><b>Modo piso</b><small>Botones grandes</small></span><span class="iossw" aria-hidden="true"><i></i></span></button><div style="height:12px"></div></aside><div class="scr" data-sb="0"></div><div class="ct"><header class="hd${SQO||V.v=='buscar'?' sqo':''}${MQ!==1&&V.v!='general'?' mqa':''}" style="--mq:${mqCol(MQ)}">${MQ!==1&&V.v!='general'?`<button class="hmq" data-mq="1" aria-haspopup="menu" aria-expanded="${MQOPEN}" aria-controls="mqmenu" aria-label="Maquila: ${E(mqName(MQ))}. Cambiar de maquila">${mqBadge(MQ)}</button>`:''}${V.v!='inicio'?bkBtn():''}<button class="mb" data-sb="1" aria-label="Menú"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>${hdTitle(steps,s)}<input id="sq" type="search" placeholder="Buscar lote o envío" aria-label="Buscar"><span class="hbr" aria-hidden="true"></span><button type="button" class="sqb" data-sqo="1" aria-label="Buscar lote o envío" aria-expanded="${SQO||V.v=='buscar'}"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg></button><div class="usr">${ntBtn(false)}${setBtn(false)}${avatarBtn(false)}</div></header>${tabBar(steps,s)}<main id="main" tabindex="-1">${topBanners()}${PG[V.v](V.id)}</main></div></div>`;
+ document.querySelector('main').scrollTop=sc;{const h=document.querySelector('.hd'),m=document.querySelector('main');if(h&&m)h.classList.toggle('ios-sc',m.scrollTop>4)}if(V.v=='empacar'||V.v=='pemp'){pkCnt();pkAnim();kpSync();pkFinFx()}const q=document.getElementById('sq');if(q&&V.v=='buscar')q.value=V.id||''}
 /* v1.58.0 (auditoría L1): en celular el buscador es un botón con lupa; el nombre de la sección usa el renglón de abajo completo */
 let SQO=false;
 document.addEventListener('click',e=>{const b=e.target.closest('[data-sqo]');if(!b)return;SQO=!SQO;const h=b.closest('.hd');if(h)h.classList.toggle('sqo',SQO);b.setAttribute('aria-expanded',String(SQO));if(SQO){const q=document.getElementById('sq');if(q)try{q.focus()}catch(z){}}});
