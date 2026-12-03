@@ -174,3 +174,20 @@ Estilo iOS: tarjetas con degradado, cuadros de ícono y flecha ›, buena vista 
 ## Empaque: la pantalla es para llenar hieleras (v1.48.0, diseño del usuario)
 
 Arriba: avance y lotes a la izquierda y la tarima actual chica a la derecha, **encima del teclado y de su mismo ancho** (3D, estado, conteo por color, «Ver detalle»; v1.57.0, dibujo del usuario); los lotes como tarjetitas de 2 líneas y «+ Lote sin recepción» / «Empacar sin lote» como enlaces discretos junto a «Lote»; **debajo, todas las hieleras a todo lo ancho hasta el teclado** (v1.57.0, dibujo del usuario: «quiero que se llene la pantalla»). Antes las hieleras iban solo en la columna de la derecha (¾) y la de la tarima quedaba vacía. Las hieleras van en columnas fijas de 10 numeradas de arriba abajo (pantalla y PDF, como las tinas). Si las columnas no caben (celular, o muchas hieleras), van en un recuadro que se desliza de lado con flechitas ‹ › en la orilla y se mueve solo a la hielera activa; lo mismo las tinas de Recepción (v1.57.0). El teclado es una herramienta: se abre a un lado de las hieleras (en celular, abajo) sin tapar nada y se cierra con ✕; «Guardar hieleras» en la barra fija de abajo, con el teclado como botón redondo solo con ícono y sin texto de instrucción (v1.57.0, el usuario lo pidió). La barra lateral es la misma en toda la app: no se cambia por pantalla.
+
+## Diseño iOS (v1.63.0, pedido del usuario)
+
+- **Se siente como iOS:** barra de arriba que se funde con el fondo y toma vidrio al deslizar; botones de la barra en cápsula de vidrio; títulos grandes; secciones blancas sobre fondo gris; plegables con › que gira.
+- **Celular:** barra de pestañas flotante abajo (Centro · Recepción · Órdenes · Empaque · Embarque), donde está el pulgar. No sale en las pantallas de captura con teclado (Empaque de una orden, Recepción por tinas), como el teclado del iPhone tapa las pestañas. La acción principal fija (`.btn.thumb`) sube arriba de las pestañas. El ☰ sigue para lo demás.
+- **iPad y computadora:** menú lateral claro de iPadOS, mismo ancho de antes (el teclado de Empaque y Recepción sigue a un lado).
+- **Hieleras y tinas:** gris = pendiente, verde con ✓ en la esquina = completada, blanca con anillo azul = la que se llena, anillo rojo = incompleta. El número grande en letra redondeada.
+- **Teclado:** como el numérico del iPhone; «‹ Anterior» / «Siguiente ›» son teclas; ✕ dentro del teclado. No cambia de lugar ni de tamaño.
+- **No cambiar sin preguntar:** la barra azul marino de Modo piso y las pantallas de acceso y carga con la marca (el usuario las dejó así en la v1.63.0).
+
+## Liquid Glass (v1.64.0, pedido del usuario)
+
+- **Capas que se distinguen:** fondo → tarjetas de información → pozos → lo que flota. No todo es igual de transparente; lo que se lee (pesos, avance, fechas, avisos) va en la capa más opaca.
+- **Dock de pestañas** en celular con la pestaña elegida como lente; menú lateral con la sección elegida como lente.
+- **Oscuro azul marino y carbón**, el azul PROPESA solo de acento.
+- **Hieleras debajo del teclado:** con el teclado abierto a un lado (iPad y computadora), las columnas siguen por debajo del teclado en vez de dejar un hueco vacío; la activa nunca queda tapada.
+

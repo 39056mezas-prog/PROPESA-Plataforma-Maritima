@@ -17,16 +17,16 @@ Estado: **v1.62.0** (30/nov/2026), con base compartida en Supabase desde la v1.4
 | 5 | ~~Varios tanques por lote~~ **Resuelto 26/oct (v1.19.0)** | Entrada |
 | 6 | ~~Lotes mezclados en un envío~~ **Resuelto 26/oct (v1.21.0):** cada envío dice cuánto lleva de cada lote, en pantalla, PDF y correo | Embarque |
 | 7 | **Resuelto 17/oct: se dicen «hieleras»** en toda la app. | Embarque |
-| 8 | **Mortalidad:** ¿la definición actual es la que usan? El papel reporta % mortalidad y temperatura de arribo por envío | Mortalidad |
+| 8 | ~~Mortalidad~~ **Resuelto 2/dic:** la definición es la que usan; el % y la temperatura de arribo por envío ya van digitales (Mortalidad final y hoja de Envíos) | Mortalidad |
 | 9 | **Resuelto 17/oct (v1.9.0): hoja de empaque (Formato 06) en cada orden.** 26/oct: cerrar con la hoja incompleta solo preguntaba; **29/nov (v1.61.0): cerrar pide la hoja completa** (decisión del usuario) | Órdenes/Embarque, PDF |
 | 10 | ~~Color de tape~~ **Resuelto 23/oct (v1.15.0):** color por consignatario (26/oct: sin tape por envío, decisión del usuario) | Embarque |
-| 11 | **Abierta (17/oct, v1.10.1; 26/oct: sigue sin rango por decisión del usuario).** Falta el rango normal en °F y si es el mismo para flotante, superficie y producto, para volver a marcar en rojo (`TRNG`). Referencia del papel: almacenaje 57.7–62.2 °F; transporte 48–49 °F | Temperatura |
+| 11 | ~~Rango de temperatura~~ **Resuelto 2/dic:** el usuario confirma las zonas de v1.47.0 (agua 57/60/62/64 °F, producto 60/63/66/68 °F), editables en Administración → Catálogos. Antes: **Abierta (17/oct, v1.10.1; 26/oct: sigue sin rango por decisión del usuario).** Falta el rango normal en °F y si es el mismo para flotante, superficie y producto, para volver a marcar en rojo (`TRNG`). Referencia del papel: almacenaje 57.7–62.2 °F; transporte 48–49 °F | Temperatura |
 | 12 | ~~Órdenes de fechas distintas en un embarque~~ **Resuelto 26/oct:** se permiten, sin aviso. Falta solo cómo se factura, si llega a importar | Embarque |
-| 13 | ¿Versión en inglés o chino para los socios? **22/oct: la pantalla del comprador (rol Cliente) va en inglés.** Falta: acceso y ventana de instalar en inglés, y si se quiere chino | Todo |
+| 13 | ~~Idiomas~~ **Resuelto 2/dic: la app sigue en español** (la pantalla del comprador ya estaba en inglés y se queda). Antes: ¿Versión en inglés o chino para los socios? **22/oct: la pantalla del comprador (rol Cliente) va en inglés.** Falta: acceso y ventana de instalar en inglés, y si se quiere chino | Todo |
 | 14 | **Logo oficial:** subir el archivo para reemplazar la recreación | Marca |
 | 15 | ~~Paso a paso en Modo piso~~ **Resuelto 26/oct (v1.21.0):** «Cerrar embarque» y «Conteo final» van paso a paso | Modo piso |
 | 16 | ~~Correo con PDF~~ **Resuelto (v1.49.0–v1.61.0):** Resend gratis (100 correos al día; cada destinatario cuenta), remitente `PROPESA <informes@propesa.org>`, dominio verificado, copia al archivo de Gmail | Base compartida |
-| 17 | **Capacidad de cada tanque** (kg o hieleras, T1–T6): para mostrar en el tablero de Entrada qué tan lleno está cada uno | Entrada |
+| 17 | ~~Capacidad de cada tanque~~ **Resuelto 2/dic: con las tinas basta** (30 base, hasta 47 por tanque). Antes: **Capacidad de cada tanque** (kg o hieleras, T1–T6): para mostrar en el tablero de Entrada qué tan lleno está cada uno | Entrada |
 | 19 | ~~Precios en la base~~ **Resuelto 26/oct:** solo el Administrador, también en la base (`20261026_precios.sql`) | Seguridad |
 | 20 | ~~PDF de otras maquilas~~ **Resuelto 26/oct:** conservan el logo de PROPESA | PDF |
 | 21 | ~~Balance de Luis Arce~~ **Resuelto 26/oct:** la fórmula del balance de PROPESA (cuenta despatada y congelados); el Excel de Luis Arce tenía el error | Hojas |

@@ -48,8 +48,11 @@ with sync_playwright() as p:
         pg.set_viewport_size({'width': W, 'height': H})
         oid = pg.evaluate(NUEVA, 6); O = f"ST.OR.find(o=>o.id=={oid})"; BX = f"ordPk({O},{O}.lines[0]).map(x=>x.b.c+x.b.k).join(',')"
         pg.evaluate(f"go('empacar:{oid}.1')"); pg.evaluate("PKD.lot=openLots()[0];render()"); pg.wait_for_timeout(300)
-        k = pg.evaluate("(()=>{const a=document.getElementById('kpad').getBoundingClientRect(),g=document.querySelector('.pktw').getBoundingClientRect();return{side:a.left>=g.right-1,gw:g.width}})()")
-        chk(k['side'] and k['gw'] > 240, f'iPad {W}×{H}: el teclado va a un lado y las hieleras se ven ({k})')
+        # v1.64.0 (pedido del usuario: «no quiero ese espacio vacío debajo del teclado»): el teclado sigue a un lado, pero el
+        # recuadro de hieleras ya sigue por debajo de él. Se revisa que quede a un lado (no abajo) y que a su izquierda se vean
+        # más de 240 px de hieleras.
+        k = pg.evaluate("(()=>{const a=document.getElementById('kpad').getBoundingClientRect(),g=document.querySelector('.pktw').getBoundingClientRect();return{side:a.top<g.bottom&&a.left>g.left+240,gw:Math.round(a.left-g.left),under:g.right>a.left}})()")
+        chk(k['side'] and k['gw'] > 240 and k['under'], f'iPad {W}×{H}: el teclado va a un lado, las hieleras se ven y siguen por debajo del teclado ({k})')
         for d in '27': pg.tap(f'.kpk [data-kp="d:{d}"]')
         chk(pg.evaluate("document.getElementById('kpv').textContent") == '27', f'iPad {W}×{H}: cada toque escribe una sola vez')
         pg.tap('.kpc [data-kp="k:R"]'); pg.wait_for_timeout(150)

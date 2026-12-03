@@ -1168,3 +1168,32 @@ El usuario pidió quitar las tarjetas por talla (`.zrows`, `zCells`) y dejar la 
 - **Hecho:** botón «Débil» (morado) en Recepción con su tina (clave `deb`, fuera del catálogo de tallas y del saldo por talla); Formato 02 con su columna; Lote → Tinas → «Débiles» (`debCard`) con «Revisar» (recuperada pesada otra vez a una tina nueva de su talla, muerta, merma) y «Se debilitó…» (débil de PROPESA, doble morado); `ST.TS` con `k`, `z`, `p`; `calc` con la débil del proveedor; campana a los 2 días; «Planta y tanques» con la débil aparte.
 - **Pruebas:** nueva `v162_t` (29); `tinas_t` y `v136_t` al día (casilla vieja de débil, botón Débil). Corrida completa TODO BIEN, 100 grupos.
 - **También:** la hoja de existencia trae la débil aparte; el precio de compra cuenta la débil como se pesó en la recepción (mismo precio por kg).
+
+---
+
+### Ronda v1.62.1 · 2 de diciembre de 2026 · Respuestas del pizarrón
+
+- **Pedido:** se hizo un pizarrón con el flujo completo y 8 preguntas. El usuario contestó: 1 rangos bien y editables en Administración; 2 con las tinas basta; 3 logo pendiente; 4 sigue en español; 5 sí, y el % y la temperatura de arribo del papel en digital; 6 sí (débil de PROPESA aparte en Mortalidad final); 7 mismo precio; 8 está bien. Pidió borrar las diapositivas que se habían empezado.
+- **Revisado:** 1 y 5 ya estaban hechos (rangos editables desde la v1.47.0 en Administración → Catálogos; % del cliente, vivas al llegar y temperatura de arribo por envío en Mortalidad final y en la hoja de Envíos desde la v1.19.0).
+- **Hecho:** Mortalidad final con «Débil de PROPESA (aparte)» en pantalla y PDF (`debPRows`, `debPCard`). Documentos al día (ROADMAP 8, 11, 13 y 17 resueltas).
+- **Pendiente:** logo oficial (pregunta 14).
+
+### Ronda v1.62.2 · 2 de diciembre de 2026 · Débil en planta en las otras maquilas
+
+- **Pedido:** el usuario preguntó si lo de la débil de PROPESA también aplica a las otras maquilas. Sí aplica (cada maquila guarda sus datos), pero el nombre no cuadraba. Pregunta 9 del pizarrón: la pérdida de la débil que se debilita en la planta, en las otras maquilas, es «solo del cliente».
+- **Hecho:** en Abel, David y Luis Arce se llama «débil en planta» y Mortalidad final (pantalla y PDF) dice «Débil en planta (pérdida del cliente)» (`dbPM`, `dbPL`, `dbPH`). En PROPESA no cambia. Pizarrón del flujo al día (v1.62.1 y pregunta 9).
+
+### Ronda v1.63.0 · 2 de diciembre de 2026 · Diseño iOS
+
+- **Pedido:** «usa la apple-design-skill de mis archivos para que la app de PROPESA se vea como si la hubiera hecho Apple; todo el lenguaje y los patrones de iOS, como si fuera parte del iPhone». A media ronda: «también hazlas más bonitas» (tarjetas de las hieleras) y «also tap into the keypad».
+- **Plan:** `claude/PLAN_DISENO_IOS_v1.63.0.md`, con vista previa sobre la app real (antes y después). El usuario aprobó todo con las 4 recomendaciones: barra de pestañas en celular, menú lateral claro de iPadOS, barra azul marino de Modo piso se queda, acceso y pantalla de carga se quedan con la marca.
+- **Hecho:** capa iOS al final del `<style>` (entre las marcas «v1.63.0 · capa iOS»): fondo agrupado, secciones blancas sin marco, SF Pro / SF Rounded, cápsulas, campos con relleno gris, control segmentado, tablas finas, plegables con ›, vidrio solo en lo que flota, barra de arriba que toma el vidrio al deslizar (`ios-sc`), menú lateral claro del mismo ancho, barra de pestañas en celular (`tabBar`, `TABNO`), hieleras/tinas en tarjetas de iOS, teclado como el del iPhone, Configuración, campana, perfil, maquila y calendario en paneles de vidrio.
+- **Encontrado y arreglado en el camino:** el menú claro más ancho empujaba el teclado de Empaque debajo de las hieleras en iPad (se dejó del mismo ancho); el número del teclado era un color fijo y en oscuro casi no se veía; el nombre de las otras maquilas era blanco y desaparecía en el menú claro; el buscador translúcido no daba 4.5:1 en oscuro (ahora sólido).
+- **Pruebas:** suite completa en TODO BIEN; `ipad_viejo_t` igual que en un navegador nuevo (sin `:has` ni `gap` nuevos en el teclado).
+
+### Ronda v1.64.0 · 2 de diciembre de 2026 · Liquid Glass
+
+- **Pedido:** «quiero más liquid glass; se siente muy plano, que todo sea liquid glass» (imagen de WWDC25). Vista previa «Vidrio». A media ronda: «no quiero ese espacio vacío debajo del teclado; que se vean ahí las demás hieleras» (no tiene que ser vidrio). Después, el brief «PROPESA — Liquid Glass Refinement»: materiales más reales en capas, dock flotante, oscuro azul marino y carbón, tokens compartidos, sin sacrificar legibilidad ni rendimiento.
+- **Hecho:** tokens `--g-*` y cinco capas; solo lo flotante desenfoca; dock de pestañas y menú lateral con lente; oscuro `#0B1220`; botón principal sólido; hieleras y tinas siguen por debajo del teclado (`scShow` evita taparlas).
+- **Pruebas:** suite completa en TODO BIEN.
+

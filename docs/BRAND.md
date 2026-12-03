@@ -4,6 +4,41 @@ La marca es **marina e industrial**: azul marino profundo como ancla, azul océa
 
 Todos los valores viven como variables CSS en `:root` al inicio de `index.html`. **Reutiliza los tokens; no metas colores sueltos.**
 
+## 0. Diseño iOS · desde la v1.63.0 (pedido del usuario)
+
+La app se ve como una app de Apple (guías de Apple de la skill `apple-design-skill`). La capa vive al final del `<style>` de `index.html`, entre las marcas «v1.63.0 · capa iOS». Lo nuevo va con esos tokens:
+
+| Token | Claro | Oscuro | Uso |
+|---|---|---|---|
+| `--ios-bg` / `--bg` | `#F2F2F7` | `#000000` | Fondo agrupado |
+| `--ios-cell` / `--cd` | `#FFFFFF` | `#1C1C1E` | Secciones y tarjetas (sin marco, esquinas `--ios-r` 20 px) |
+| `--ios-fill` | `rgba(118,118,128,.12)` | `.24` | Campos, botones secundarios, cápsulas, control segmentado |
+| `--ios-tile` | `#F2F2F7` | `#2C2C2E` | Hielera / tina pendiente |
+| `--ios-done` / `--ios-ok` | `#E8F6EC` / `#248A3D` | `#12301C` / `#30D158` | Hielera / tina completada y su ✓ |
+| `--mut` | `#6C6C70` | `#AEAEB2` | Texto secundario (4.7:1 / 7.7:1) |
+| `--ios-tint` | `#087DBA` | `#087DBA` | Relleno de la acción principal y lo elegido |
+| `--ios-tintx` | `#0472AB` | `#45B0EA` | Texto azul (enlaces, «‹ Atrás», botones grises) |
+| `--ios-glass` | blanco 74 % + desenfoque | negro 72 % | Solo lo que flota: barras, menú lateral, menús, teclado, pestañas |
+| `--ios-round` | SF Rounded | | Números grandes (kg, piezas, hieleras) |
+
+Reglas: el azul de la marca solo en la acción principal, lo elegido y los íconos del menú; vidrio nunca en el contenido; botones en cápsula (azul relleno = principal, gris con letra azul = secundario, texto rojo = eliminar). Se quedan con la marca: barra azul marino de Modo piso, acceso y pantalla de carga (decisión del usuario).
+
+## 0b. Liquid Glass · desde la v1.64.0 (pedido del usuario)
+
+Materiales compartidos (tokens `--g-*` al final de la capa iOS de `index.html`). Úsalos según la capa; no inventes vidrios sueltos.
+
+| Capa | Token | Claro | Oscuro | Para |
+|---|---|---|---|---|
+| 0 Fondo | `--g-bg`, `--g-base` | `#EDF1F6` con luz azul/cian suave | `#0B1220` con luz azul marino | Detrás de todo, fijo |
+| 1 Tarjeta | `--g-card` + `--g-sheen` + `--g-card-rim` + `--g-card-drop` | blanco 72 % | `rgba(30,40,58,.78)` | Secciones, plegables, números del Centro, tarjetas de Modo piso. **Sin desenfoque** |
+| 2 Pozo | `--g-well`, `--g-well-rim`, `--g-well-in` | blanco 55 % | blanco 5.5 % | Hieleras, tinas, campos, botones secundarios, control segmentado |
+| Lente | `--g-lens` | blanco 92 % | blanco 16 % | Lo elegido: pestaña, sección del menú, opción del segmentado |
+| 3 Flotante | `--g-float`, `--g-float-rim`, `--g-float-drop`, `--g-blur` | `rgba(248,250,252,.66)` + 30 px | `rgba(36,46,66,.62)` + 30 px | Barra de arriba, dock, menú lateral, teclado, menús. **El único con desenfoque** |
+| A Aviso | `--g-alert` | rosa 78 % + franja roja | `rgba(80,30,36,.78)` + franja | Avisos rojos |
+| Acento | `--g-accent` | `#087DBA` | `#087DBA` | Botón principal, anillo de la hielera activa |
+
+Equipo viejo (`html.lite`): sin desenfoque, flotantes casi opacos. Sin resplandores ni degradados de color en botones.
+
 ## 1. Logo
 
 | Cosa | Regla |
