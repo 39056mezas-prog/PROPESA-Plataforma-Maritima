@@ -177,34 +177,96 @@ input:focus,select:focus{outline:2px solid var(--ac);outline-offset:1px}
  --t3flr:color-mix(in srgb,var(--ink) 20%,var(--bg));--t3zn:color-mix(in srgb,var(--ink) 26%,var(--bg));--t3wl:color-mix(in srgb,var(--ink) 7%,var(--bg));--t3wl2:color-mix(in srgb,var(--ink) 13%,var(--bg));background:linear-gradient(var(--bg),var(--cm-ink-12-bg));background:linear-gradient(var(--bg),color-mix(in srgb,var(--ink) 12%,var(--bg)));--cm-bg-94-t:rgba(242,244,246,0.94);--cm-brand-cyan-10-cd:#e8f6fa;--cm-brand-cyan-55-ln:#6ec0da;--cm-brand-cyan-8-cd:#ecf8fb;--cm-brand-cyan-9-cd:#eaf7fb;--cm-ink-10-t:rgba(28,39,51,0.1);--cm-ink-12-bg:#d8dbdf;--cm-ink-13-bg:#d6d9dd;--cm-ink-20-bg:#c7cbcf;--cm-ink-26-bg:#babfc3;--cm-ink-5-t:rgba(28,39,51,0.05);--cm-ink-7-bg:#e3e6e8;--cm-ok-12-cd:#e4efea;--cm-ok-14-cd:#e0ece6;--cm-okb-60-ln:#69a38a}@supports not (color:color-mix(in srgb,red,red)){.mkp{--t3flr:var(--cm-ink-20-bg);--t3zn:var(--cm-ink-26-bg);--t3wl:var(--cm-ink-7-bg);--t3wl2:var(--cm-ink-13-bg)}}
 .mk *,.mkp .t3c{pointer-events:none!important}.mkp .t3tag{font-size:1em;padding:.35em .8em;border-radius:.8em}.mkp .t3tag small{font-size:.85em}.mkp .t3sign{font-size:.62em;padding:.3em .5em}.mkp .t3sign b{font-size:1.6em}
 .mkx{position:absolute;right:1.2em;top:1.2em;display:flex;flex-direction:column;gap:.7em}.mkx i{width:3.4em;height:3.4em;border-radius:.8em;background:#fff;box-shadow:0 .2em .6em #0002;display:grid;place-items:center;font-style:normal;font-weight:700;color:#0a2147}
-/* v1.64.2 · la vista previa del acceso (mk*) al estilo iOS / Liquid Glass de la app (v1.63.0–v1.64.0), en su tema oscuro (azul marino
-   y carbón), pedidos del usuario: «esta pantalla tiene que verse como el nuevo estilo iOS» y «que la vista previa sea oscura, no clara».
-   Es un dibujo fijo: colores fijos (no var(--ios-*)) para que no cambie con el tema del equipo. Mismos textos, lugar y tamaño; la planta
-   (acceso-planta.png) se volvió a dibujar en oscuro. Sin desenfoque (detrás no hay nada que se mueva). */
-.mk{background-color:#0B1220;background-image:radial-gradient(70% 50% at 0% 0%,rgba(8,125,186,.22),transparent 70%),radial-gradient(60% 50% at 100% 30%,rgba(11,29,89,.55),transparent 70%),radial-gradient(80% 60% at 50% 110%,rgba(22,166,209,.08),transparent 70%),linear-gradient(180deg,#0B1220,#0E1626);color:#F2F5FA;border-radius:2em 0 0 0;box-shadow:0 2.4em 6em #0009,0 0 0 .6em #ffffff14;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,"Segoe UI",Roboto,sans-serif;letter-spacing:-.01em;-webkit-font-smoothing:antialiased}
-.mks{background:rgba(36,46,66,.78);background-image:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,0) 42%);color:#F2F5FA;margin:.7em 0 .7em .7em;border-radius:2em;padding:1.4em 0;box-shadow:inset 0 1px 0 rgba(255,255,255,.14),inset 0 0 0 .5px rgba(255,255,255,.08),inset 0 -1px 0 rgba(0,0,0,.3),0 0 0 .5px rgba(0,0,0,.4),0 .2em .7em rgba(0,0,0,.3),0 1.2em 3.4em rgba(0,0,0,.45)}
-.mks .lg{margin:0 0 .8em 1.5em}
-.mks h6{margin:1.3em 1.6em .35em;font-size:1.05em;letter-spacing:-.01em;color:#F2F5FA;text-transform:none;font-weight:700}
+/* v1.64.2 · la vista previa del acceso (mk*) al estilo iOS / Liquid Glass de la app (v1.63.0–v1.64.0), pedido del usuario:
+   «esta pantalla tiene que verse como el nuevo estilo iOS». Colores fijos (no var(--ios-*)); en tema oscuro
+   lo cambia el bloque de abajo. Mismos textos, mismo lugar y tamaño; sin desenfoque (detrás no hay nada que se mueva). */
+.mk{background-color:#EDF1F6;background-image:radial-gradient(70% 50% at 0% 0%,rgba(8,125,186,.16),transparent 70%),radial-gradient(60% 50% at 100% 30%,rgba(22,166,209,.12),transparent 70%),radial-gradient(80% 60% at 50% 110%,rgba(11,29,89,.08),transparent 70%),linear-gradient(180deg,#F1F4F8,#E9EEF4);color:#000;border-radius:2em 0 0 0;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,"Segoe UI",Roboto,sans-serif;letter-spacing:-.01em;-webkit-font-smoothing:antialiased}
+.mks{background:rgba(248,250,252,.78);background-image:linear-gradient(180deg,rgba(255,255,255,.45),rgba(255,255,255,0) 42%);color:#000;margin:.7em 0 .7em .7em;border-radius:2em;padding:1.4em 0;box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 0 0 .5px rgba(255,255,255,.55),inset 0 -1px 0 rgba(16,32,64,.06),0 0 0 .5px rgba(16,32,64,.08),0 .2em .7em rgba(16,32,64,.06),0 1.2em 3.2em rgba(16,32,64,.14)}
+.mks .lg{margin:0 0 .8em 1.5em}.mks .lg.o path{fill:#0B1D59!important}.mks .lg.o .wm{stroke:#0B1D59!important}
+.mks h6{margin:1.3em 1.6em .35em;font-size:1.05em;letter-spacing:-.01em;color:#000;text-transform:none;font-weight:700}
 .mki{gap:.8em;padding:.5em .8em;margin:.1em .8em;border-radius:1em;border-left:0}
-.mki i{width:2.4em;height:2.4em;border-radius:.6em;background:transparent;color:#5BB8E8}
-.mki b{color:#F2F5FA;font-weight:400;font-size:1.1em}.mki small{color:#A6B1C4}
-.mki.on{background:rgba(255,255,255,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),inset 0 0 0 .5px rgba(255,255,255,.08),0 1px 3px rgba(0,0,0,.3)}
-.mki.on i{background:transparent;color:#5BB8E8}.mki.on b{font-weight:600}
+.mki i{width:2.4em;height:2.4em;border-radius:.6em;background:transparent;color:#0472AB}
+.mki b{color:#000;font-weight:400;font-size:1.1em}.mki small{color:#6C6C70}
+.mki.on{background:rgba(255,255,255,.92);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 0 0 .5px rgba(16,32,64,.08),0 1px 3px rgba(16,32,64,.08)}
+.mki.on i{background:transparent;color:#0472AB}.mki.on b{font-weight:600}
 .mkh{background:transparent;border-bottom:0;padding:1em 1.6em .4em}
-.mkq{flex:0 0 24em;border:0;border-radius:99em;background:#1A2334 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23A6B1C4' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='6.5'/%3E%3Cpath d='M20 20l-4.2-4.2'/%3E%3C/svg%3E") no-repeat 1em 50%/1.4em;padding:.7em 1em .7em 3em;color:#A6B1C4;box-shadow:inset 0 1px 2px rgba(0,0,0,.35),inset 0 0 0 .5px rgba(255,255,255,.08)}
-.mkti{color:#F2F5FA;font-weight:600}.mkti i{display:none}
-.mku{gap:0;padding:.2em;border-radius:99em;background:rgba(36,46,66,.78);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),inset 0 0 0 .5px rgba(255,255,255,.08),0 0 0 .5px rgba(0,0,0,.4),0 .2em .7em rgba(0,0,0,.3),0 1em 2.6em rgba(0,0,0,.4)}
-.mku i{background:transparent;border-radius:50%;color:#F2F5FA}
-.mku i em{background:#FF453A;border:.15em solid #243046;right:-.1em;top:-.1em}
-.mku u{width:2.7em;height:2.7em;margin:0 .25em;background:linear-gradient(180deg,#8E8E93,#636366)}
+.mkq{flex:0 0 24em;border:0;border-radius:99em;background:#E5E5EA url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238E8E93' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='6.5'/%3E%3Cpath d='M20 20l-4.2-4.2'/%3E%3C/svg%3E") no-repeat 1em 50%/1.4em;padding:.7em 1em .7em 3em;color:#636366}
+.mkti{color:#000;font-weight:600}.mkti i{display:none}
+.mku{gap:0;padding:.2em;border-radius:99em;background:rgba(248,250,252,.78);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 0 0 .5px rgba(255,255,255,.55),0 0 0 .5px rgba(16,32,64,.08),0 .2em .7em rgba(16,32,64,.06),0 1em 2.6em rgba(16,32,64,.12)}
+.mku i{background:transparent;border-radius:50%;color:#000}
+.mku i em{background:#FF3B30;border:.15em solid #fff;right:-.1em;top:-.1em}
+.mku u{width:2.7em;height:2.7em;margin:0 .25em;background:linear-gradient(180deg,#A2A2A7,#848489)}
 .mkw{padding:1em 1.6em 1.6em}
-.mkc,.mkp{border:0;border-radius:1.6em;background-color:rgba(30,40,58,.78);background-image:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,0) 42%);box-shadow:inset 0 1px 0 rgba(255,255,255,.10),inset 0 0 0 .5px rgba(255,255,255,.07),inset 0 -1px 0 rgba(0,0,0,.25),0 0 0 .5px rgba(0,0,0,.35),0 1px 2px rgba(0,0,0,.25),0 .8em 2.2em rgba(0,0,0,.30)}
-.mkc h5{color:#F2F5FA;font-weight:700;letter-spacing:-.025em;font-size:1.9em}.mkc>small,.mkr small,.mkk small,.mkk span{color:#A6B1C4}
+.mkc,.mkp{border:0;border-radius:1.6em;background-color:rgba(255,255,255,.72);background-image:linear-gradient(180deg,rgba(255,255,255,.45),rgba(255,255,255,0) 42%);box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 0 0 .5px rgba(255,255,255,.7),inset 0 -1px 0 rgba(16,32,64,.05),0 0 0 .5px rgba(16,32,64,.06),0 1px 2px rgba(16,32,64,.04),0 .7em 2em rgba(16,32,64,.06)}
+.mkc h5{color:#000;font-weight:700;letter-spacing:-.025em;font-size:1.9em}.mkc>small,.mkr small,.mkk small,.mkk span{color:#6C6C70}
 .mkr b{font-weight:700;letter-spacing:-.015em}
-.mkk b{color:#F2F5FA;font-family:ui-rounded,"SF Pro Rounded",-apple-system,BlinkMacSystemFont,system-ui,sans-serif;font-weight:700;letter-spacing:-.01em}
-.mkp{--bg:#0B1220;--ink:#F2F5FA;--cd:#243046;--ln:#2E3A50;--mut:#A6B1C4;--cor:#FF6961}
-.mkx i{border-radius:50%;background:rgba(36,46,66,.85);color:#F2F5FA;font-weight:600;box-shadow:inset 0 1px 0 rgba(255,255,255,.14),inset 0 0 0 .5px rgba(255,255,255,.08),0 0 0 .5px rgba(0,0,0,.4),0 .2em .6em rgba(0,0,0,.3)}
-.mkp .t3tag{border-radius:1em;box-shadow:0 .2em .8em rgba(0,0,0,.35)}
+.mkk b{color:#000;font-family:ui-rounded,"SF Pro Rounded",-apple-system,BlinkMacSystemFont,system-ui,sans-serif;font-weight:700;letter-spacing:-.01em}
+.mkp{--mut:#6C6C70}
+.mkx i{border-radius:50%;background:rgba(248,250,252,.82);color:#000;font-weight:600;box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 0 0 .5px rgba(255,255,255,.55),0 0 0 .5px rgba(16,32,64,.08),0 .2em .6em rgba(16,32,64,.08)}
+.mkp .t3tag{border-radius:1em}
+/* v1.64.2 · la vista previa del acceso sigue el tema (pedido del usuario: «oscuro solo si el sistema ya está en oscuro; si está en claro,
+   que empiece en claro»): mismas reglas que arriba con los colores oscuros de la app (azul marino y carbón), con el tema del sistema o el
+   elegido en Ajustes. La planta oscura es acceso-planta-oscuro.png (mkMount elige la imagen). */
+:root[data-theme="dark"] .mk{background-color:#0B1220;background-image:radial-gradient(70% 50% at 0% 0%,rgba(8,125,186,.22),transparent 70%),radial-gradient(60% 50% at 100% 30%,rgba(11,29,89,.55),transparent 70%),radial-gradient(80% 60% at 50% 110%,rgba(22,166,209,.08),transparent 70%),linear-gradient(180deg,#0B1220,#0E1626);color:#F2F5FA;border-radius:2em 0 0 0;box-shadow:0 2.4em 6em #0009,0 0 0 .6em #ffffff14;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,"Segoe UI",Roboto,sans-serif;letter-spacing:-.01em;-webkit-font-smoothing:antialiased}
+:root[data-theme="dark"] .mks{background:rgba(36,46,66,.78);background-image:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,0) 42%);color:#F2F5FA;margin:.7em 0 .7em .7em;border-radius:2em;padding:1.4em 0;box-shadow:inset 0 1px 0 rgba(255,255,255,.14),inset 0 0 0 .5px rgba(255,255,255,.08),inset 0 -1px 0 rgba(0,0,0,.3),0 0 0 .5px rgba(0,0,0,.4),0 .2em .7em rgba(0,0,0,.3),0 1.2em 3.4em rgba(0,0,0,.45)}
+:root[data-theme="dark"] .mks .lg{margin:0 0 .8em 1.5em}
+:root[data-theme="dark"] .mks h6{margin:1.3em 1.6em .35em;font-size:1.05em;letter-spacing:-.01em;color:#F2F5FA;text-transform:none;font-weight:700}
+:root[data-theme="dark"] .mki{gap:.8em;padding:.5em .8em;margin:.1em .8em;border-radius:1em;border-left:0}
+:root[data-theme="dark"] .mki i{width:2.4em;height:2.4em;border-radius:.6em;background:transparent;color:#5BB8E8}
+:root[data-theme="dark"] .mki b{color:#F2F5FA;font-weight:400;font-size:1.1em}
+:root[data-theme="dark"] .mki small{color:#A6B1C4}
+:root[data-theme="dark"] .mki.on{background:rgba(255,255,255,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),inset 0 0 0 .5px rgba(255,255,255,.08),0 1px 3px rgba(0,0,0,.3)}
+:root[data-theme="dark"] .mki.on i{background:transparent;color:#5BB8E8}
+:root[data-theme="dark"] .mki.on b{font-weight:600}
+:root[data-theme="dark"] .mkh{background:transparent;border-bottom:0;padding:1em 1.6em .4em}
+:root[data-theme="dark"] .mkq{flex:0 0 24em;border:0;border-radius:99em;background:#1A2334 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23A6B1C4' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='6.5'/%3E%3Cpath d='M20 20l-4.2-4.2'/%3E%3C/svg%3E") no-repeat 1em 50%/1.4em;padding:.7em 1em .7em 3em;color:#A6B1C4;box-shadow:inset 0 1px 2px rgba(0,0,0,.35),inset 0 0 0 .5px rgba(255,255,255,.08)}
+:root[data-theme="dark"] .mkti{color:#F2F5FA;font-weight:600}
+:root[data-theme="dark"] .mkti i{display:none}
+:root[data-theme="dark"] .mku{gap:0;padding:.2em;border-radius:99em;background:rgba(36,46,66,.78);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),inset 0 0 0 .5px rgba(255,255,255,.08),0 0 0 .5px rgba(0,0,0,.4),0 .2em .7em rgba(0,0,0,.3),0 1em 2.6em rgba(0,0,0,.4)}
+:root[data-theme="dark"] .mku i{background:transparent;border-radius:50%;color:#F2F5FA}
+:root[data-theme="dark"] .mku i em{background:#FF453A;border:.15em solid #243046;right:-.1em;top:-.1em}
+:root[data-theme="dark"] .mku u{width:2.7em;height:2.7em;margin:0 .25em;background:linear-gradient(180deg,#8E8E93,#636366)}
+:root[data-theme="dark"] .mkw{padding:1em 1.6em 1.6em}
+:root[data-theme="dark"] .mkc,:root[data-theme="dark"] .mkp{border:0;border-radius:1.6em;background-color:rgba(30,40,58,.78);background-image:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,0) 42%);box-shadow:inset 0 1px 0 rgba(255,255,255,.10),inset 0 0 0 .5px rgba(255,255,255,.07),inset 0 -1px 0 rgba(0,0,0,.25),0 0 0 .5px rgba(0,0,0,.35),0 1px 2px rgba(0,0,0,.25),0 .8em 2.2em rgba(0,0,0,.30)}
+:root[data-theme="dark"] .mkc h5{color:#F2F5FA;font-weight:700;letter-spacing:-.025em;font-size:1.9em}
+:root[data-theme="dark"] .mkc>small,:root[data-theme="dark"] .mkr small,:root[data-theme="dark"] .mkk small,:root[data-theme="dark"] .mkk span{color:#A6B1C4}
+:root[data-theme="dark"] .mkr b{font-weight:700;letter-spacing:-.015em}
+:root[data-theme="dark"] .mkk b{color:#F2F5FA;font-family:ui-rounded,"SF Pro Rounded",-apple-system,BlinkMacSystemFont,system-ui,sans-serif;font-weight:700;letter-spacing:-.01em}
+:root[data-theme="dark"] .mkp{--bg:#0B1220;--ink:#F2F5FA;--cd:#243046;--ln:#2E3A50;--mut:#A6B1C4;--cor:#FF6961}
+:root[data-theme="dark"] .mkx i{border-radius:50%;background:rgba(36,46,66,.85);color:#F2F5FA;font-weight:600;box-shadow:inset 0 1px 0 rgba(255,255,255,.14),inset 0 0 0 .5px rgba(255,255,255,.08),0 0 0 .5px rgba(0,0,0,.4),0 .2em .6em rgba(0,0,0,.3)}
+:root[data-theme="dark"] .mkp .t3tag{border-radius:1em;box-shadow:0 .2em .8em rgba(0,0,0,.35)}
+:root[data-theme="dark"] .mks .lg.o path{fill:#fff!important}:root[data-theme="dark"] .mks .lg.o .wm{stroke:#fff!important}
+@media (prefers-color-scheme:dark){
+:root:not([data-theme="light"]) .mk{background-color:#0B1220;background-image:radial-gradient(70% 50% at 0% 0%,rgba(8,125,186,.22),transparent 70%),radial-gradient(60% 50% at 100% 30%,rgba(11,29,89,.55),transparent 70%),radial-gradient(80% 60% at 50% 110%,rgba(22,166,209,.08),transparent 70%),linear-gradient(180deg,#0B1220,#0E1626);color:#F2F5FA;border-radius:2em 0 0 0;box-shadow:0 2.4em 6em #0009,0 0 0 .6em #ffffff14;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,"Segoe UI",Roboto,sans-serif;letter-spacing:-.01em;-webkit-font-smoothing:antialiased}
+:root:not([data-theme="light"]) .mks{background:rgba(36,46,66,.78);background-image:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,0) 42%);color:#F2F5FA;margin:.7em 0 .7em .7em;border-radius:2em;padding:1.4em 0;box-shadow:inset 0 1px 0 rgba(255,255,255,.14),inset 0 0 0 .5px rgba(255,255,255,.08),inset 0 -1px 0 rgba(0,0,0,.3),0 0 0 .5px rgba(0,0,0,.4),0 .2em .7em rgba(0,0,0,.3),0 1.2em 3.4em rgba(0,0,0,.45)}
+:root:not([data-theme="light"]) .mks .lg{margin:0 0 .8em 1.5em}
+:root:not([data-theme="light"]) .mks h6{margin:1.3em 1.6em .35em;font-size:1.05em;letter-spacing:-.01em;color:#F2F5FA;text-transform:none;font-weight:700}
+:root:not([data-theme="light"]) .mki{gap:.8em;padding:.5em .8em;margin:.1em .8em;border-radius:1em;border-left:0}
+:root:not([data-theme="light"]) .mki i{width:2.4em;height:2.4em;border-radius:.6em;background:transparent;color:#5BB8E8}
+:root:not([data-theme="light"]) .mki b{color:#F2F5FA;font-weight:400;font-size:1.1em}
+:root:not([data-theme="light"]) .mki small{color:#A6B1C4}
+:root:not([data-theme="light"]) .mki.on{background:rgba(255,255,255,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),inset 0 0 0 .5px rgba(255,255,255,.08),0 1px 3px rgba(0,0,0,.3)}
+:root:not([data-theme="light"]) .mki.on i{background:transparent;color:#5BB8E8}
+:root:not([data-theme="light"]) .mki.on b{font-weight:600}
+:root:not([data-theme="light"]) .mkh{background:transparent;border-bottom:0;padding:1em 1.6em .4em}
+:root:not([data-theme="light"]) .mkq{flex:0 0 24em;border:0;border-radius:99em;background:#1A2334 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23A6B1C4' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='6.5'/%3E%3Cpath d='M20 20l-4.2-4.2'/%3E%3C/svg%3E") no-repeat 1em 50%/1.4em;padding:.7em 1em .7em 3em;color:#A6B1C4;box-shadow:inset 0 1px 2px rgba(0,0,0,.35),inset 0 0 0 .5px rgba(255,255,255,.08)}
+:root:not([data-theme="light"]) .mkti{color:#F2F5FA;font-weight:600}
+:root:not([data-theme="light"]) .mkti i{display:none}
+:root:not([data-theme="light"]) .mku{gap:0;padding:.2em;border-radius:99em;background:rgba(36,46,66,.78);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),inset 0 0 0 .5px rgba(255,255,255,.08),0 0 0 .5px rgba(0,0,0,.4),0 .2em .7em rgba(0,0,0,.3),0 1em 2.6em rgba(0,0,0,.4)}
+:root:not([data-theme="light"]) .mku i{background:transparent;border-radius:50%;color:#F2F5FA}
+:root:not([data-theme="light"]) .mku i em{background:#FF453A;border:.15em solid #243046;right:-.1em;top:-.1em}
+:root:not([data-theme="light"]) .mku u{width:2.7em;height:2.7em;margin:0 .25em;background:linear-gradient(180deg,#8E8E93,#636366)}
+:root:not([data-theme="light"]) .mkw{padding:1em 1.6em 1.6em}
+:root:not([data-theme="light"]) .mkc,:root:not([data-theme="light"]) .mkp{border:0;border-radius:1.6em;background-color:rgba(30,40,58,.78);background-image:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,0) 42%);box-shadow:inset 0 1px 0 rgba(255,255,255,.10),inset 0 0 0 .5px rgba(255,255,255,.07),inset 0 -1px 0 rgba(0,0,0,.25),0 0 0 .5px rgba(0,0,0,.35),0 1px 2px rgba(0,0,0,.25),0 .8em 2.2em rgba(0,0,0,.30)}
+:root:not([data-theme="light"]) .mkc h5{color:#F2F5FA;font-weight:700;letter-spacing:-.025em;font-size:1.9em}
+:root:not([data-theme="light"]) .mkc>small,:root:not([data-theme="light"]) .mkr small,:root:not([data-theme="light"]) .mkk small,:root:not([data-theme="light"]) .mkk span{color:#A6B1C4}
+:root:not([data-theme="light"]) .mkr b{font-weight:700;letter-spacing:-.015em}
+:root:not([data-theme="light"]) .mkk b{color:#F2F5FA;font-family:ui-rounded,"SF Pro Rounded",-apple-system,BlinkMacSystemFont,system-ui,sans-serif;font-weight:700;letter-spacing:-.01em}
+:root:not([data-theme="light"]) .mkp{--bg:#0B1220;--ink:#F2F5FA;--cd:#243046;--ln:#2E3A50;--mut:#A6B1C4;--cor:#FF6961}
+:root:not([data-theme="light"]) .mkx i{border-radius:50%;background:rgba(36,46,66,.85);color:#F2F5FA;font-weight:600;box-shadow:inset 0 1px 0 rgba(255,255,255,.14),inset 0 0 0 .5px rgba(255,255,255,.08),0 0 0 .5px rgba(0,0,0,.4),0 .2em .6em rgba(0,0,0,.3)}
+:root:not([data-theme="light"]) .mkp .t3tag{border-radius:1em;box-shadow:0 .2em .8em rgba(0,0,0,.35)}
+:root:not([data-theme="light"]) .mks .lg.o path{fill:#fff!important}:root:not([data-theme="light"]) .mks .lg.o .wm{stroke:#fff!important}
+}
 /* v1.13.0 · pantalla de la cuenta Cliente (cliView) */
 div.cli{min-height:100%;box-sizing:border-box;padding:max(16px,env(safe-area-inset-top,0px)) 16px 24px;background:radial-gradient(circle at 50% 0,#087DBA,#0B1D59 55%,#07123a)}.cli .cd{max-width:560px;margin:0 auto}.cli h1{margin:4px 0}.cli h2{font-size:1.1rem;margin:18px 0 4px}
 .clih{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:6px}.clilg{width:150px;max-width:50%}
@@ -4693,7 +4755,7 @@ let MKS=null;function mkScene(){if(MKS)return MKS;const out={},K=['D','all','zoo
    en CSS 3D eran ~300 capas de la tarjeta gráfica y en celulares con poca memoria Chrome dejaba gris el resto de la pantalla
    hasta moverla. MKI = cómo se tomó: recorte (x, y, w, h) dentro de un cuadro W×H con escala s. Las etiquetas siguen siendo texto. */
 const MKI={"x":35.0,"y":20.0,"w":934.0,"h":540.0,"W":1000,"H":560,"s":0.325683};
-function mkMount(){const v=document.querySelector('.mkp'),w=v&&v.querySelector('.mkimg');if(!w||!MKS)return;const r0=v.getBoundingClientRect(),pb=(v.closest('.aub')||v).getBoundingClientRect();if(!r0.width)return;/* encuadra solo la parte que se ve (el panel corta la orilla) */
+function mkMount(){const v=document.querySelector('.mkp'),w=v&&v.querySelector('.mkimg');if(!w||!MKS)return;/* v1.64.2: la vista previa sigue el tema (el del sistema, o el que se eligió en Ajustes): oscuro → planta dibujada en oscuro */const dk=PREF&&PREF.theme?PREF.theme=='dark':sysDark(),src=dk?'acceso-planta-oscuro.png':'acceso-planta.png';if(w.getAttribute('src')!==src)w.setAttribute('src',src);const r0=v.getBoundingClientRect(),pb=(v.closest('.aub')||v).getBoundingClientRect();if(!r0.width)return;/* encuadra solo la parte que se ve (el panel corta la orilla) */
  const r={width:Math.max(120,Math.min(r0.right,pb.right-8)-r0.left),height:Math.max(120,Math.min(r0.bottom,pb.bottom-8)-r0.top)},g=t3Fit(0,0,T3P.W,T3P.D,300,.97,r,35,57),PP=Math.round(9000*g.s+3000),A=g.az*Math.PI/180,B=g.ax*Math.PI/180;v.querySelector('.t3st').style.perspective=PP+'px';
  w.style.width=MKI.w+'px';w.style.height=MKI.h+'px';w.style.transform=`translate(${r.width/2}px,${r.height/2}px) scale(${g.s/MKI.s}) translate(${MKI.x-MKI.W/2}px,${MKI.y-MKI.H/2}px)`;
  v.querySelectorAll('.t3l').forEach(el=>{const l=MKS.labs[+el.dataset.i];if(!l)return;const dx=l.x-g.px,dy=l.y-g.py,x1=dx*Math.cos(A)-dy*Math.sin(A),y1=dx*Math.sin(A)+dy*Math.cos(A),
@@ -5747,7 +5809,7 @@ document.addEventListener('keydown',e=>{if(!SETOPEN)return;const p=document.quer
  if(e.key=='Tab'){const f=[...p.querySelectorAll('button,input,[tabindex="0"]')].filter(x=>!x.disabled&&x.offsetParent!==null&&x.tabIndex>=0);if(!f.length)return;const a=f[0],z=f[f.length-1];
   if(e.shiftKey&&(document.activeElement===a||!p.contains(document.activeElement))){e.preventDefault();z.focus()}else if(!e.shiftKey&&(document.activeElement===z||!p.contains(document.activeElement))){e.preventDefault();a.focus()}}
  const r=e.target.closest&&e.target.closest('[role=radio][data-set-theme]');if(r&&/^Arrow/.test(e.key)){e.preventDefault();const o=r.dataset.setTheme=='dark'?'light':'dark';PREF.theme=o;applyPrefs();savePrefs();paintSettings();const n=document.querySelector(`#setp [data-set-theme="${o}"]`);if(n)n.focus()}});
-try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{applyPrefs();if(SETOPEN)paintSettings()})}catch(e){}
+try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{applyPrefs();if(SETOPEN)paintSettings();if(document.querySelector('.mkp'))mkMount()})}catch(e){}
 
 /* ===== Menú de perfil: círculo con la inicial; dentro, Usuarios (admin), Ajustes y Cerrar sesión ===== */
 IC.dl='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>';

@@ -3,18 +3,19 @@ En la pantalla de acceso la planta es solo un dibujo de muestra (aria-hidden, no
 celular. Se dibuja con el mismo lienzo de la app (t3Inner + t3Draw) y las tinas de ejemplo de mkScene; las etiquetas
 «T1 · 9 tinas» siguen siendo texto encima (mkMount). Si cambia el dibujo de la planta (t3Inner, t3Draw, T3P, MKT),
 corre esto otra vez y copia la línea MKI que imprime en index.html.
-Uso: python3 -m http.server 8765 en la carpeta del proyecto y luego python3 -I pruebas/generar_planta_acceso.py"""
+Uso: python3 -m http.server 8765 en la carpeta del proyecto y luego python3 -I pruebas/generar_planta_acceso.py
+v1.64.2: la vista previa sigue el tema del equipo; TEMA=oscuro dibuja acceso-planta-oscuro.png (corre las dos)."""
 import os, json
 from playwright.sync_api import sync_playwright
 from PIL import Image
 BASE = os.environ.get('BASE', 'http://localhost:8765/index.html?modo=local')
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-R0 = (1000, 560); DPR = 2
+R0 = (1000, 560); DPR = 2; OSC = os.environ.get('TEMA') == 'oscuro'; NOM = 'acceso-planta-oscuro.png' if OSC else 'acceso-planta.png'
 with sync_playwright() as p:
     b = p.chromium.launch()
     pg = b.new_page(viewport={'width': 1400, 'height': 900}, device_scale_factor=DPR)
-    # v1.64.2: la vista previa del acceso va en tema oscuro (pedido del usuario), así que la planta se dibuja en oscuro
-    pg.goto(BASE); pg.evaluate('localStorage.setItem("propesa-theme","dark")'); pg.reload()
+    pg.goto(BASE)
+    if OSC: pg.evaluate('localStorage.setItem("propesa-theme","dark")'); pg.reload()
     pg.wait_for_selector('.mkp', state='attached'); pg.wait_for_timeout(300)
     s0 = pg.evaluate("""([W,H])=>{
       document.getElementById('app').style.display='none';
@@ -40,7 +41,7 @@ x0, y0, x1, y1 = im.getbbox()
 x0, y0 = max(0, x0 - 2), max(0, y0 - 2); x1, y1 = min(im.width, x1 + 2), min(im.height, y1 + 2)
 im = im.crop((x0, y0, x1, y1))
 q = im.quantize(colors=256, method=Image.Quantize.FASTOCTREE, dither=Image.Dither.NONE)
-out = os.path.join(RAIZ, 'acceso-planta.png'); q.save(out, optimize=True)
+out = os.path.join(RAIZ, NOM); q.save(out, optimize=True)
 MKI = {'x': round(x0 / DPR, 2), 'y': round(y0 / DPR, 2), 'w': round(im.width / DPR, 2), 'h': round(im.height / DPR, 2), 'W': R0[0], 'H': R0[1], 's': round(s0, 6)}
-print('acceso-planta.png', os.path.getsize(out) // 1024, 'KB', im.size)
+print(NOM, os.path.getsize(out) // 1024, 'KB', im.size)
 print('const MKI=' + json.dumps(MKI, separators=(',', ':')) + ';')
