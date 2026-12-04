@@ -1197,3 +1197,9 @@ El usuario pidió quitar las tarjetas por talla (`.zrows`, `zCells`) y dejar la 
 - **Hecho:** tokens `--g-*` y cinco capas; solo lo flotante desenfoca; dock de pestañas y menú lateral con lente; oscuro `#0B1220`; botón principal sólido; hieleras y tinas siguen por debajo del teclado (`scShow` evita taparlas).
 - **Pruebas:** suite completa en TODO BIEN.
 
+### Ronda v1.64.1 · 3 de diciembre de 2026 · Modo piso con sus colores
+
+- **Aviso del usuario:** «modo piso is too light» (captura): «Empacar hieleras» y «Registrar recepción» se veían casi en blanco, con la letra blanca ilegible.
+- **Causa:** la regla de vidrio de tarjetas (`.pt`) pisaba el fondo de color de `.pt.p1` y `.pt.p2`.
+- **Hecho:** vuelven a su azul y azul marino sólidos con un brillo fino; claro y oscuro revisados en iPad y celular. Suite completa en TODO BIEN.
+
