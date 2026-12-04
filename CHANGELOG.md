@@ -1,5 +1,9 @@
 # Cambios
 
+## 1.64.4 · 4 de diciembre de 2026 · Modo piso: sin la pestaña de fólder
+
+- Pedido del usuario: «quita la forma de pestaña de folder». La franja de «Modo piso» y «Vista 3D» ya es un renglón recto a todo lo ancho, del color de la página, con la cápsula de iOS y una línea fina abajo. Lo demás de la 1.64.3 no cambia.
+
 ## 1.64.3 · 4 de diciembre de 2026 · Modo piso: «Modo piso» y «Vista 3D» al estilo iOS
 
 - Pedido del usuario (con captura): «redesign the modo piso 3d tab so it matches the ios theme». Se usó la skill de diseño instalada (impeccable) y las guías de las v1.63.0–v1.64.0.
