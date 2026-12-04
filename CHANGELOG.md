@@ -1,5 +1,15 @@
 # Cambios
 
+## 1.65.0 · 4 de diciembre de 2026 · Paleta PROPESA en el Centro de operaciones
+
+- Pedido del usuario (con captura): «se ve muy blanco, plano y estéril»; refinamiento visual, no rediseño. Mismo layout, textos, navegación y datos. Plugin de diseño usado: impeccable. Capa nueva al final del `<style>` («v1.65.0 · Paleta PROPESA», tokens `--px-*`, `docs/BRAND.md` §0c), encima de la capa iOS / Liquid Glass.
+- **Colores del usuario:** Deep Navy `#102C46` (títulos, menú lateral), Industrial Blue `#087FA8` (botones, lo elegido, lo que se toca), Cool Gray `#E9F0F5` (fondo), blanco (tarjetas y paneles), Industrial Yellow `#D6A72C` (pendiente) y Operational Teal `#168875` (completo y agua de los tanques).
+- **Menú lateral azul marino** con logo blanco; la sección elegida en Industrial Blue; los pendientes del menú («⚠ 0/1 cerrados») en amarillo.
+- **Los 4 números del Centro:** tarjetas blancas con sombra en capas (más profundidad), número grande en azul marino. «Hieleras empacadas» con faltantes: barra y etiqueta amarillas; completas: verde azulado. «Embarques abiertos» con alguno abierto: etiqueta amarilla.
+- **Planta 3D:** agua de los tanques en Operational Teal, barandales en Industrial Yellow, fondo gris frío con profundidad; botones de cámara blancos con sombra.
+- **Oscuro:** azul marino de la marca (`#0A1826`), tarjetas azul marino (`#13283D`), mismos acentos en tono claro. Texto amarillo y verde azulado en su tono oscuro sobre blanco (AA).
+- Como el fondo, las tarjetas y el menú son compartidos, el resto de las pantallas toma la misma paleta. Revisado en 390, 820 y 1440 px, claro y oscuro.
+
 ## 1.64.4 · 4 de diciembre de 2026 · Modo piso: sin la pestaña de fólder
 
 - Pedido del usuario: «quita la forma de pestaña de folder». La franja de «Modo piso» y «Vista 3D» ya es un renglón recto a todo lo ancho, del color de la página, con la cápsula de iOS y una línea fina abajo. Lo demás de la 1.64.3 no cambia.

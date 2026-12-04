@@ -1215,3 +1215,8 @@ El usuario pidió quitar las tarjetas por talla (`.zrows`, `zCells`) y dejar la 
 
 ### 4 de diciembre de 2026 · v1.64.4 · Modo piso: sin la pestaña de fólder
 - Pedido del usuario: «quita la forma de pestaña de folder». Se quitó el escalón (`.psx`) y la franja queda recta a todo lo ancho (`.phs` con `--g-base` y línea fina).
+
+### 4 de diciembre de 2026 · v1.65.0 · Paleta PROPESA en el Centro de operaciones
+- Pedido del usuario con captura del Centro: «se ve muy blanco, plano y estéril», con su paleta (Deep Navy, Industrial Blue, Cool Gray, White, Industrial Yellow, Operational Teal). Refinamiento visual, no rediseño. Plugin de diseño: impeccable.
+- Capa `--px-*` al final del `<style>`: fondo gris frío, tarjetas blancas con sombra en capas, títulos azul marino, menú lateral azul marino con lo elegido en Industrial Blue y pendientes en amarillo; números del Centro con estado (`ctw` amarillo, `cto` verde azulado); 3D con agua teal y barandales amarillos. Oscuro en azul marino.
+- Revisado en 390, 820 y 1440 px, claro y oscuro; pruebas de lo tocado.
