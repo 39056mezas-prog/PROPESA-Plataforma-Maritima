@@ -1,7 +1,7 @@
 # CLAUDE.md · PROPESA — Procesos y Operaciones
 
 Instrucciones para cualquier asistente de IA (Claude Code, Claude, Codex, Cursor…) que trabaje en este repositorio.
-Léelo completo antes de tocar código. Versión actual de la app: **1.64.0** (2 de diciembre de 2026). La versión también va en el distintivo de arriba del `README.md` (`pruebas/readme_version_t.py` revisa que coincida con el `CHANGELOG.md`).
+Léelo completo antes de tocar código. Versión actual de la app: **1.64.1** (3 de diciembre de 2026). La versión también va en el distintivo de arriba del `README.md` (`pruebas/readme_version_t.py` revisa que coincida con el `CHANGELOG.md`).
 
 **Liquid Glass (v1.64.0, pedido del usuario; plan `claude/PLAN_LIQUID_GLASS_v1.64.0.md`):** materiales en capas con tokens `--g-*` (fondo, tarjeta, pozo, flotante, aviso; `docs/BRAND.md` §0b), al final de la capa iOS. **Solo lo flotante desenfoca** (barra, dock, menú lateral, teclado, menús); las tarjetas no (detrás solo hay fondo liso y costaría en el iPad). En `lite` nada desenfoca. Oscuro = azul marino/carbón (`#0B1220`), no negro. Con el teclado abierto a un lado, el recuadro de hieleras/tinas sigue por debajo del teclado (`.kpw:not(.kpoff)>.kpmain>.scbox`, margen negativo) y `scShow` evita que la activa quede bajo el teclado: no vuelvas a dejar ese hueco vacío (pedido del usuario).
 

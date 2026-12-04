@@ -1,5 +1,9 @@
 # Cambios
 
+## 1.64.1 · 3 de diciembre de 2026 · Modo piso: tarjetas principales con su color
+
+- El usuario avisó «modo piso is too light»: con el vidrio de la v1.64.0, «Empacar hieleras» y «Registrar recepción» perdieron su fondo azul y su letra blanca casi no se veía. Vuelven a su azul (`#1E9BE0 → #087DBA`) y azul marino (`#2C4FA8 → #1B3680`), con el brillo fino arriba. En claro y oscuro.
+
 ## 1.64.0 · 2 de diciembre de 2026 · Liquid Glass
 
 Pedidos del usuario: «quiero más liquid glass; se siente muy plano» y después «Liquid Glass Refinement» (materiales más reales, dock flotante, oscuro azul marino y carbón, tokens compartidos, sin perder legibilidad ni rendimiento). Plan `claude/PLAN_LIQUID_GLASS_v1.64.0.md`. No cambia la lógica ni el orden de las pantallas.
