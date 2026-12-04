@@ -1,5 +1,13 @@
 # Cambios
 
+## 1.64.3 · 4 de diciembre de 2026 · Modo piso: «Modo piso» y «Vista 3D» al estilo iOS
+
+- Pedido del usuario (con captura): «redesign the modo piso 3d tab so it matches the ios theme». Se usó la skill de diseño instalada (impeccable) y las guías de las v1.63.0–v1.64.0.
+- **La pestaña** (dibujo del usuario, v1.58.0) se queda con su forma, pero del mismo color que el fondo de la página (antes se veía una franja más oscura) y con una línea fina abajo, como la barra de navegación de iOS.
+- **Adentro, un grupo de barra de herramientas de iOS:** una cápsula de vidrio con «Modo piso» y su interruptor verde, una línea fina y «Vista 3D» con letra azul y el ícono del cubo sin el círculo azul (antes era círculo + píldora).
+- **En Tanques,** «Vista 3D» se ve elegido como en iOS: cápsula azul llena con letra blanca (antes un anillo alrededor del círculo).
+- Se encoge un poco al tocarlo; sin animación con «Reducir movimiento»; con «Más contraste», borde gris. Mismos textos, mismo lugar, 44 px de toque. Revisado en 390, 768, 820 y 1440 px, claro y oscuro.
+
 ## 1.64.1 · 3 de diciembre de 2026 · Modo piso: tarjetas principales con su color
 
 - El usuario avisó «modo piso is too light»: con el vidrio de la v1.64.0, «Empacar hieleras» y «Registrar recepción» perdieron su fondo azul y su letra blanca casi no se veía. Vuelven a su azul (`#1E9BE0 → #087DBA`) y azul marino (`#2C4FA8 → #1B3680`), con el brillo fino arriba. En claro y oscuro.

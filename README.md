@@ -1,12 +1,12 @@
 # PROPESA — Procesos y Operaciones
 
 <p>
-  <a href="CHANGELOG.md"><img alt="Versión 1.64.1" src="https://img.shields.io/badge/versi%C3%B3n-1.64.1-0B1D59?style=for-the-badge"></a>
+  <a href="CHANGELOG.md"><img alt="Versión 1.64.3" src="https://img.shields.io/badge/versi%C3%B3n-1.64.3-0B1D59?style=for-the-badge"></a>
   <a href="CHANGELOG.md"><img alt="27 de noviembre de 2026" src="https://img.shields.io/badge/27_nov_2026-16A6D1?style=for-the-badge"></a>
   <a href="https://app.propesa.org"><img alt="En línea: app.propesa.org" src="https://img.shields.io/badge/en_l%C3%ADnea-app.propesa.org-15803D?style=for-the-badge"></a>
 </p>
 
-> **Versión actual: 1.64.1** · 3 de diciembre de 2026 · Modo piso: las dos tarjetas principales vuelven a su color; Liquid Glass en capas, dock de pestañas, oscuro azul marino y hieleras también debajo del teclado; diseño iOS (1.63.0); en las otras maquilas, «débil en planta» es pérdida del cliente; débil de PROPESA en Mortalidad final (1.62.1); débiles en tinas (1.62.0); correos solo con la versión final y con la marca (1.61.0) · [Ver todos los cambios](CHANGELOG.md)
+> **Versión actual: 1.64.3** · 4 de diciembre de 2026 · Modo piso: «Modo piso» y «Vista 3D» al estilo iOS; Modo piso: las dos tarjetas principales vuelven a su color; Liquid Glass en capas, dock de pestañas, oscuro azul marino y hieleras también debajo del teclado; diseño iOS (1.63.0); en las otras maquilas, «débil en planta» es pérdida del cliente; débil de PROPESA en Mortalidad final (1.62.1); débiles en tinas (1.62.0); correos solo con la versión final y con la marca (1.61.0) · [Ver todos los cambios](CHANGELOG.md)
 
 Sitio estático de una sola página (HTML + CSS + JavaScript, sin dependencias ni paso de compilación).
 Incluye recepción de lotes, captura de hieleras, hoja de empaque (Formato 06), embarques, cierre y mortalidad, temperatura, y fotos y notas por sección.
