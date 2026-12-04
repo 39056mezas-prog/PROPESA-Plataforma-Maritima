@@ -6,7 +6,7 @@
   <a href="https://app.propesa.org"><img alt="En línea: app.propesa.org" src="https://img.shields.io/badge/en_l%C3%ADnea-app.propesa.org-15803D?style=for-the-badge"></a>
 </p>
 
-> **Versión actual: 1.64.4** · 4 de diciembre de 2026 · Modo piso: «Modo piso» y «Vista 3D» al estilo iOS, sin la pestaña de fólder; Modo piso: las dos tarjetas principales vuelven a su color; Liquid Glass en capas, dock de pestañas, oscuro azul marino y hieleras también debajo del teclado; diseño iOS (1.63.0); en las otras maquilas, «débil en planta» es pérdida del cliente; débil de PROPESA en Mortalidad final (1.62.1); débiles en tinas (1.62.0); correos solo con la versión final y con la marca (1.61.0) · [Ver todos los cambios](CHANGELOG.md)
+> **Versión actual: 1.64.4** · 4 de diciembre de 2026 · Modo piso: «Modo piso» y «Vista 3D» al estilo iOS, sin la pestaña de fólder; Acceso: vista previa al estilo iOS y Enter para entrar (1.64.2); Modo piso: las dos tarjetas principales vuelven a su color; Liquid Glass en capas, dock de pestañas, oscuro azul marino y hieleras también debajo del teclado; diseño iOS (1.63.0); en las otras maquilas, «débil en planta» es pérdida del cliente; débil de PROPESA en Mortalidad final (1.62.1); débiles en tinas (1.62.0); correos solo con la versión final y con la marca (1.61.0) · [Ver todos los cambios](CHANGELOG.md)
 
 Sitio estático de una sola página (HTML + CSS + JavaScript, sin dependencias ni paso de compilación).
 Incluye recepción de lotes, captura de hieleras, hoja de empaque (Formato 06), embarques, cierre y mortalidad, temperatura, y fotos y notas por sección.

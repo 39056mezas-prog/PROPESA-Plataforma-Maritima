@@ -1197,6 +1197,11 @@ El usuario pidió quitar las tarjetas por talla (`.zrows`, `zCells`) y dejar la 
 - **Hecho:** tokens `--g-*` y cinco capas; solo lo flotante desenfoca; dock de pestañas y menú lateral con lente; oscuro `#0B1220`; botón principal sólido; hieleras y tinas siguen por debajo del teclado (`scShow` evita taparlas).
 - **Pruebas:** suite completa en TODO BIEN.
 
+### Ronda v1.64.2 · 4 de diciembre de 2026 · Acceso al estilo iOS y Enter para entrar
+
+- **Pedido del usuario:** «esta pantalla tiene que verse como el nuevo estilo iOS» (captura de la pantalla de acceso). Lo viejo era la vista previa dibujada del Centro de operaciones, no la app. Con el «aprobado»: «que pueda presionar Enter con el teclado de la computadora al llenar el acceso y entrar, sin usar el mouse». Pidió la vista previa en oscuro, lo canceló y al final: «oscuro solo si el sistema ya está en oscuro; si está en claro, que empiece en claro».
+- **Hecho:** bloque CSS `.mk*` nuevo (debajo de las reglas viejas) con los materiales de la v1.63.0–v1.64.0 en colores fijos, sin desenfoque (PR #1); en tema oscuro, sus colores oscuros y `acceso-planta-oscuro.png` (mkMount elige la imagen). Enter en el correo entra (o pasa a la contraseña si está vacía). Prueba `pruebas_versiones/v1642_t.py`.
+
 ### Ronda v1.64.1 · 3 de diciembre de 2026 · Modo piso con sus colores
 
 - **Aviso del usuario:** «modo piso is too light» (captura): «Empacar hieleras» y «Registrar recepción» se veían casi en blanco, con la letra blanca ilegible.
