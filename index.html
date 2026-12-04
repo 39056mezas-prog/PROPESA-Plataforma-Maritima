@@ -177,6 +177,33 @@ input:focus,select:focus{outline:2px solid var(--ac);outline-offset:1px}
  --t3flr:color-mix(in srgb,var(--ink) 20%,var(--bg));--t3zn:color-mix(in srgb,var(--ink) 26%,var(--bg));--t3wl:color-mix(in srgb,var(--ink) 7%,var(--bg));--t3wl2:color-mix(in srgb,var(--ink) 13%,var(--bg));background:linear-gradient(var(--bg),var(--cm-ink-12-bg));background:linear-gradient(var(--bg),color-mix(in srgb,var(--ink) 12%,var(--bg)));--cm-bg-94-t:rgba(242,244,246,0.94);--cm-brand-cyan-10-cd:#e8f6fa;--cm-brand-cyan-55-ln:#6ec0da;--cm-brand-cyan-8-cd:#ecf8fb;--cm-brand-cyan-9-cd:#eaf7fb;--cm-ink-10-t:rgba(28,39,51,0.1);--cm-ink-12-bg:#d8dbdf;--cm-ink-13-bg:#d6d9dd;--cm-ink-20-bg:#c7cbcf;--cm-ink-26-bg:#babfc3;--cm-ink-5-t:rgba(28,39,51,0.05);--cm-ink-7-bg:#e3e6e8;--cm-ok-12-cd:#e4efea;--cm-ok-14-cd:#e0ece6;--cm-okb-60-ln:#69a38a}@supports not (color:color-mix(in srgb,red,red)){.mkp{--t3flr:var(--cm-ink-20-bg);--t3zn:var(--cm-ink-26-bg);--t3wl:var(--cm-ink-7-bg);--t3wl2:var(--cm-ink-13-bg)}}
 .mk *,.mkp .t3c{pointer-events:none!important}.mkp .t3tag{font-size:1em;padding:.35em .8em;border-radius:.8em}.mkp .t3tag small{font-size:.85em}.mkp .t3sign{font-size:.62em;padding:.3em .5em}.mkp .t3sign b{font-size:1.6em}
 .mkx{position:absolute;right:1.2em;top:1.2em;display:flex;flex-direction:column;gap:.7em}.mkx i{width:3.4em;height:3.4em;border-radius:.8em;background:#fff;box-shadow:0 .2em .6em #0002;display:grid;place-items:center;font-style:normal;font-weight:700;color:#0a2147}
+/* v1.64.2 · la vista previa del acceso (mk*) al estilo iOS / Liquid Glass de la app (v1.63.0–v1.64.0), pedido del usuario:
+   «esta pantalla tiene que verse como el nuevo estilo iOS». Es un dibujo fijo y siempre claro: colores fijos (no var(--ios-*))
+   para que no cambie con el tema oscuro del equipo. Mismos textos, mismo lugar y tamaño; sin desenfoque (detrás no hay nada que se mueva). */
+.mk{background-color:#EDF1F6;background-image:radial-gradient(70% 50% at 0% 0%,rgba(8,125,186,.16),transparent 70%),radial-gradient(60% 50% at 100% 30%,rgba(22,166,209,.12),transparent 70%),radial-gradient(80% 60% at 50% 110%,rgba(11,29,89,.08),transparent 70%),linear-gradient(180deg,#F1F4F8,#E9EEF4);color:#000;border-radius:2em 0 0 0;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,"Segoe UI",Roboto,sans-serif;letter-spacing:-.01em;-webkit-font-smoothing:antialiased}
+.mks{background:rgba(248,250,252,.78);background-image:linear-gradient(180deg,rgba(255,255,255,.45),rgba(255,255,255,0) 42%);color:#000;margin:.7em 0 .7em .7em;border-radius:2em;padding:1.4em 0;box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 0 0 .5px rgba(255,255,255,.55),inset 0 -1px 0 rgba(16,32,64,.06),0 0 0 .5px rgba(16,32,64,.08),0 .2em .7em rgba(16,32,64,.06),0 1.2em 3.2em rgba(16,32,64,.14)}
+.mks .lg{margin:0 0 .8em 1.5em}.mks .lg.o path{fill:#0B1D59!important}.mks .lg.o .wm{stroke:#0B1D59!important}
+.mks h6{margin:1.3em 1.6em .35em;font-size:1.05em;letter-spacing:-.01em;color:#000;text-transform:none;font-weight:700}
+.mki{gap:.8em;padding:.5em .8em;margin:.1em .8em;border-radius:1em;border-left:0}
+.mki i{width:2.4em;height:2.4em;border-radius:.6em;background:transparent;color:#0472AB}
+.mki b{color:#000;font-weight:400;font-size:1.1em}.mki small{color:#6C6C70}
+.mki.on{background:rgba(255,255,255,.92);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 0 0 .5px rgba(16,32,64,.08),0 1px 3px rgba(16,32,64,.08)}
+.mki.on i{background:transparent;color:#0472AB}.mki.on b{font-weight:600}
+.mkh{background:transparent;border-bottom:0;padding:1em 1.6em .4em}
+.mkq{flex:0 0 24em;border:0;border-radius:99em;background:#E5E5EA url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238E8E93' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='6.5'/%3E%3Cpath d='M20 20l-4.2-4.2'/%3E%3C/svg%3E") no-repeat 1em 50%/1.4em;padding:.7em 1em .7em 3em;color:#636366}
+.mkti{color:#000;font-weight:600}.mkti i{display:none}
+.mku{gap:0;padding:.2em;border-radius:99em;background:rgba(248,250,252,.78);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 0 0 .5px rgba(255,255,255,.55),0 0 0 .5px rgba(16,32,64,.08),0 .2em .7em rgba(16,32,64,.06),0 1em 2.6em rgba(16,32,64,.12)}
+.mku i{background:transparent;border-radius:50%;color:#000}
+.mku i em{background:#FF3B30;border:.15em solid #fff;right:-.1em;top:-.1em}
+.mku u{width:2.7em;height:2.7em;margin:0 .25em;background:linear-gradient(180deg,#A2A2A7,#848489)}
+.mkw{padding:1em 1.6em 1.6em}
+.mkc,.mkp{border:0;border-radius:1.6em;background-color:rgba(255,255,255,.72);background-image:linear-gradient(180deg,rgba(255,255,255,.45),rgba(255,255,255,0) 42%);box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 0 0 .5px rgba(255,255,255,.7),inset 0 -1px 0 rgba(16,32,64,.05),0 0 0 .5px rgba(16,32,64,.06),0 1px 2px rgba(16,32,64,.04),0 .7em 2em rgba(16,32,64,.06)}
+.mkc h5{color:#000;font-weight:700;letter-spacing:-.025em;font-size:1.9em}.mkc>small,.mkr small,.mkk small,.mkk span{color:#6C6C70}
+.mkr b{font-weight:700;letter-spacing:-.015em}
+.mkk b{color:#000;font-family:ui-rounded,"SF Pro Rounded",-apple-system,BlinkMacSystemFont,system-ui,sans-serif;font-weight:700;letter-spacing:-.01em}
+.mkp{--mut:#6C6C70}
+.mkx i{border-radius:50%;background:rgba(248,250,252,.82);color:#000;font-weight:600;box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 0 0 .5px rgba(255,255,255,.55),0 0 0 .5px rgba(16,32,64,.08),0 .2em .6em rgba(16,32,64,.08)}
+.mkp .t3tag{border-radius:1em}
 /* v1.13.0 · pantalla de la cuenta Cliente (cliView) */
 div.cli{min-height:100%;box-sizing:border-box;padding:max(16px,env(safe-area-inset-top,0px)) 16px 24px;background:radial-gradient(circle at 50% 0,#087DBA,#0B1D59 55%,#07123a)}.cli .cd{max-width:560px;margin:0 auto}.cli h1{margin:4px 0}.cli h2{font-size:1.1rem;margin:18px 0 4px}
 .clih{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:6px}.clilg{width:150px;max-width:50%}
