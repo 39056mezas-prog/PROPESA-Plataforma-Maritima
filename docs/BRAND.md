@@ -45,7 +45,7 @@ Capa «v1.65.0 · Paleta PROPESA» al final del `<style>`, encima de §0 y §0b 
 
 | Color | Valor | Token | Para |
 |---|---|---|---|
-| Deep Navy | `#102C46` | `--px-navy`, `--px-head`, `--brand-navy` | Títulos (en oscuro, blanco), menú lateral, barra de Modo piso |
+| Deep Navy | `#102C46` | `--px-navy`, `--px-head`, `--brand-navy` | Títulos (en oscuro, blanco), logo y textos del menú lateral (claro), panel del menú lateral (solo oscuro; el usuario no lo quiere azul marino en claro), barra de Modo piso |
 | Industrial Blue | `#087FA8` | `--px-blue`, `--g-accent`, `--ios-tint`; texto `--px-blue-t` `#07739A` | Botón principal, lo elegido, enlaces |
 | Cool Gray | `#E9F0F5` | `--g-base`, `--bg` | Fondo |
 | White | `#FFFFFF` | `--g-card`, `--ios-cell` | Tarjetas, menús, paneles |
