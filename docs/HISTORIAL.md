@@ -1208,3 +1208,10 @@ El usuario pidió quitar las tarjetas por talla (`.zrows`, `zCells`) y dejar la 
 - **Causa:** la regla de vidrio de tarjetas (`.pt`) pisaba el fondo de color de `.pt.p1` y `.pt.p2`.
 - **Hecho:** vuelven a su azul y azul marino sólidos con un brillo fino; claro y oscuro revisados en iPad y celular. Suite completa en TODO BIEN.
 
+### 4 de diciembre de 2026 · v1.64.3 · Modo piso: franja «Modo piso / Vista 3D» al estilo iOS
+- Pedido del usuario con captura del Inicio de Modo piso: «redesign the modo piso 3d tab so it matches the ios theme and use the ios plugin i have too». Plugin de diseño usado: impeccable (pase de pulido).
+- La pestaña de fólder se queda (v1.58.0) pero rellena de `--g-base` con línea fina abajo; adentro, grupo `.pgrp` (cápsula de pozo) con el interruptor y «Vista 3D» en letra azul; en Tanques, lente azul llena.
+- Pruebas de lo tocado: interruptor_t, piso_t, ipad_viejo_t, cambio_modo_t, atras_t, titulo_t → TODO BIEN; CSP actualizada.
+
+### 4 de diciembre de 2026 · v1.64.4 · Modo piso: sin la pestaña de fólder
+- Pedido del usuario: «quita la forma de pestaña de folder». Se quitó el escalón (`.psx`) y la franja queda recta a todo lo ancho (`.phs` con `--g-base` y línea fina).

@@ -1,5 +1,17 @@
 # Cambios
 
+## 1.64.4 · 4 de diciembre de 2026 · Modo piso: sin la pestaña de fólder
+
+- Pedido del usuario: «quita la forma de pestaña de folder». La franja de «Modo piso» y «Vista 3D» ya es un renglón recto a todo lo ancho, del color de la página, con la cápsula de iOS y una línea fina abajo. Lo demás de la 1.64.3 no cambia.
+
+## 1.64.3 · 4 de diciembre de 2026 · Modo piso: «Modo piso» y «Vista 3D» al estilo iOS
+
+- Pedido del usuario (con captura): «redesign the modo piso 3d tab so it matches the ios theme». Se usó la skill de diseño instalada (impeccable) y las guías de las v1.63.0–v1.64.0.
+- **La pestaña** (dibujo del usuario, v1.58.0) se queda con su forma, pero del mismo color que el fondo de la página (antes se veía una franja más oscura) y con una línea fina abajo, como la barra de navegación de iOS.
+- **Adentro, un grupo de barra de herramientas de iOS:** una cápsula de vidrio con «Modo piso» y su interruptor verde, una línea fina y «Vista 3D» con letra azul y el ícono del cubo sin el círculo azul (antes era círculo + píldora).
+- **En Tanques,** «Vista 3D» se ve elegido como en iOS: cápsula azul llena con letra blanca (antes un anillo alrededor del círculo).
+- Se encoge un poco al tocarlo; sin animación con «Reducir movimiento»; con «Más contraste», borde gris. Mismos textos, mismo lugar, 44 px de toque. Revisado en 390, 768, 820 y 1440 px, claro y oscuro.
+
 ## 1.64.2 · 4 de diciembre de 2026 · Acceso: vista previa al estilo iOS y Enter para entrar
 
 - **Vista previa del acceso** (pedido del usuario: «esta pantalla tiene que verse como el nuevo estilo iOS»; entró con el PR #1): el dibujo del Centro de operaciones en la pantalla de acceso seguía con el diseño viejo (menú azul marino, línea azul bajo la barra, cuadrito azul marino junto a «Centro»). Ahora usa los materiales de la app: menú lateral de vidrio claro con íconos azules y el renglón elegido como lente; barra sin línea, buscador en cápsula gris, campana y perfil en una cápsula de vidrio; tarjetas de vidrio sin marco y números en letra redondeada. Mismos textos, lugar, tamaño e imagen de la planta. Sin desenfoque. La marca del acceso (fondo azul, logo, «Iniciar sesión») no cambia.
