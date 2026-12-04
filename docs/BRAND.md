@@ -39,6 +39,21 @@ Materiales compartidos (tokens `--g-*` al final de la capa iOS de `index.html`).
 
 Equipo viejo (`html.lite`): sin desenfoque, flotantes casi opacos. Sin resplandores ni degradados de color en botones.
 
+## 0c. Paleta PROPESA · desde la v1.65.0 (pedido del usuario)
+
+Capa «v1.65.0 · Paleta PROPESA» al final del `<style>`, encima de §0 y §0b (cambia sus tokens; no los quita).
+
+| Color | Valor | Token | Para |
+|---|---|---|---|
+| Deep Navy | `#102C46` | `--px-navy`, `--px-head`, `--brand-navy` | Títulos (en oscuro, blanco), logo y textos del menú lateral (claro), panel del menú lateral (solo oscuro; el usuario no lo quiere azul marino en claro), barra de Modo piso |
+| Industrial Blue | `#087FA8` | `--px-blue`, `--g-accent`, `--ios-tint`; texto `--px-blue-t` `#07739A` | Botón principal, lo elegido, enlaces |
+| Cool Gray | `#E9F0F5` | `--g-base`, `--bg` | Fondo |
+| White | `#FFFFFF` | `--g-card`, `--ios-cell` | Tarjetas, menús, paneles |
+| Industrial Yellow | `#D6A72C` | `--px-yel`; texto `--px-yel-ink` `#7A5A0E` sobre `--px-yel-bg` | Pendiente, atención (no es error: el rojo sigue siendo error) |
+| Operational Teal | `#168875` | `--px-teal`; texto `--px-teal-ink` `#0F6E5E` sobre `--px-teal-bg` | Completo, agua de los tanques (3D) |
+
+Oscuro: fondo `#0A1826`, tarjetas `#13283D`, texto de acento `#4FB8DC` / `#E6BE55` / `#3CC2A6`. El amarillo puro nunca va como texto sobre blanco (2.2:1). Estado de los números del Centro: clase `ctw` (pendiente) y `cto` (completo) en `.ctk`.
+
 ## 1. Logo
 
 | Cosa | Regla |

@@ -1960,6 +1960,153 @@ input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=range]):
 @media (prefers-contrast:more){.pgrp{box-shadow:inset 0 0 0 1px #8E8E93}}
 @media(max-width:430px){.pst{padding:6px 6px 6px 10px}.pst .pgrp .iosrow{padding-left:12px}.pgrp .p3d{padding:0 14px 0 10px}}
 /* ==== v1.63.0 · capa iOS (fin) ==== */
+/* ============================================================================================
+   v1.65.0 · Paleta PROPESA (pedido del usuario: «se ve muy blanco, plano y estéril»). Refinamiento visual, no rediseño:
+   mismo layout, mismos textos, misma navegación. Encima de la capa iOS / Liquid Glass (v1.63.0–v1.64.4), solo cambia colores,
+   profundidad y jerarquía. Colores del usuario:
+     Deep Navy #102C46 (títulos, identidad del menú lateral) · Industrial Blue #087FA8 (botones, lo elegido, lo que se toca)
+     Cool Gray #E9F0F5 (fondo) · White #FFFFFF (tarjetas, menús, paneles)
+     Industrial Yellow #D6A72C (pendiente, atención) · Operational Teal #168875 (completo, agua de los tanques)
+   Texto en amarillo o verde azulado usa su tono oscuro (AA sobre blanco); el color puro va en rellenos, barras y el 3D.
+   Oscuro: azul marino de la marca (#0A1826), tarjetas azul marino, mismos acentos más claros.
+   ============================================================================================ */
+:root{
+ --px-navy:#102C46;--px-blue:#087FA8;--px-blue-t:#07739A;--px-gray:#E9F0F5;--px-yel:#D6A72C;--px-teal:#168875;
+ --px-yel-ink:#7A5A0E;--px-yel-bg:#FBF3DC;--px-teal-ink:#0F6E5E;--px-teal-bg:#E3F3EF;--px-head:#102C46;
+ --brand-navy:#102C46;--brand-blue:#087FA8;--nav:#102C46;--ac:#087FA8;--fr:#102C46;
+ --bg:#E9F0F5;--in:#EEF3F7;--ln:#D6E0E8;--mut:#4F6376;
+ --ios-tint:#087FA8;--ios-tintx:#07739A;--g-accent:#087FA8;
+ --g-bg:radial-gradient(70% 55% at 0% 0%,rgba(8,127,168,.10),transparent 70%),radial-gradient(55% 45% at 100% 0%,rgba(16,44,70,.07),transparent 70%),linear-gradient(180deg,#EDF2F6,#E5EDF3);
+ --g-base:#E9F0F5;
+ --g-card:#FFFFFF;
+ --g-card-rim:inset 0 1px 0 #FFFFFF,inset 0 0 0 1px rgba(16,44,70,.06);
+ --g-card-drop:0 1px 2px rgba(16,44,70,.06),0 4px 10px -2px rgba(16,44,70,.06),0 16px 32px -12px rgba(16,44,70,.16);
+ --g-sheen:none;
+ --g-well:#F3F7FA;
+ --g-well-rim:inset 0 0 0 1px rgba(16,44,70,.07);
+ --g-float:rgba(255,255,255,.86);
+ --g-lens:#FFFFFF;
+ --ios-cell:#FFFFFF;
+ --px-sb:linear-gradient(180deg,rgba(16,44,70,.98),rgba(12,34,54,.98));
+ --px-sb-drop:0 1px 2px rgba(16,44,70,.20),0 18px 40px -10px rgba(16,44,70,.40);
+ --px-3d:linear-gradient(180deg,#F5F8FB,#DFE8EF)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+ --px-head:#FFFFFF;--px-blue-t:#4FB8DC;--px-yel-ink:#E6BE55;--px-yel-bg:rgba(214,167,44,.16);--px-teal-ink:#3CC2A6;--px-teal-bg:rgba(22,136,117,.22);
+ --bg:#0A1826;--cd:#13283D;--in:#1B3550;--ln:#24425F;--mut:#9FB3C6;--ink:#EEF3F8;--ios-bg:#0A1826;
+ --ios-tintx:#4FB8DC;--fr:#4FB8DC;
+ --g-bg:radial-gradient(70% 55% at 0% 0%,rgba(8,127,168,.22),transparent 70%),radial-gradient(60% 50% at 100% 20%,rgba(16,44,70,.75),transparent 70%),linear-gradient(180deg,#0A1826,#0C1D2E);
+ --g-base:#0A1826;
+ --g-card:#13283D;
+ --g-card-rim:inset 0 1px 0 rgba(255,255,255,.07),inset 0 0 0 1px rgba(255,255,255,.04);
+ --g-card-drop:0 1px 2px rgba(0,0,0,.30),0 16px 32px -12px rgba(0,0,0,.55);
+ --g-well:rgba(255,255,255,.05);--g-well-rim:inset 0 0 0 1px rgba(255,255,255,.07);
+ --g-float:rgba(19,40,61,.72);--g-lens:rgba(255,255,255,.14);--ios-cell:#183049;
+ --px-sb:linear-gradient(180deg,rgba(16,44,70,.92),rgba(13,36,58,.92));
+ --px-sb-drop:inset 0 0 0 1px rgba(255,255,255,.06),0 18px 40px -10px rgba(0,0,0,.6);
+ --px-3d:linear-gradient(180deg,#10243A,#0B1B2C)}}
+:root[data-theme="dark"]{
+ --px-head:#FFFFFF;--px-blue-t:#4FB8DC;--px-yel-ink:#E6BE55;--px-yel-bg:rgba(214,167,44,.16);--px-teal-ink:#3CC2A6;--px-teal-bg:rgba(22,136,117,.22);
+ --bg:#0A1826;--cd:#13283D;--in:#1B3550;--ln:#24425F;--mut:#9FB3C6;--ink:#EEF3F8;--ios-bg:#0A1826;
+ --ios-tintx:#4FB8DC;--fr:#4FB8DC;
+ --g-bg:radial-gradient(70% 55% at 0% 0%,rgba(8,127,168,.22),transparent 70%),radial-gradient(60% 50% at 100% 20%,rgba(16,44,70,.75),transparent 70%),linear-gradient(180deg,#0A1826,#0C1D2E);
+ --g-base:#0A1826;
+ --g-card:#13283D;
+ --g-card-rim:inset 0 1px 0 rgba(255,255,255,.07),inset 0 0 0 1px rgba(255,255,255,.04);
+ --g-card-drop:0 1px 2px rgba(0,0,0,.30),0 16px 32px -12px rgba(0,0,0,.55);
+ --g-well:rgba(255,255,255,.05);--g-well-rim:inset 0 0 0 1px rgba(255,255,255,.07);
+ --g-float:rgba(19,40,61,.72);--g-lens:rgba(255,255,255,.14);--ios-cell:#183049;
+ --px-sb:linear-gradient(180deg,rgba(16,44,70,.92),rgba(13,36,58,.92));
+ --px-sb-drop:inset 0 0 0 1px rgba(255,255,255,.06),0 18px 40px -10px rgba(0,0,0,.6);
+ --px-3d:linear-gradient(180deg,#10243A,#0B1B2C)}
+
+/* ---------- Títulos en azul marino (en oscuro, blanco) ---------- */
+.pgh h1{color:var(--px-head);letter-spacing:-.02em}
+.hdtt b,.fsum b,.t3bar .h3,.t3bar h2,.kc h3{color:var(--px-head)}
+.fchev{border-color:var(--px-blue-t)}
+
+/* ---------- Los 4 números del Centro: tarjeta blanca con sombra, número grande en azul marino, estado con su color ---------- */
+.ctg4 .ctk{transition:transform .18s cubic-bezier(.2,.8,.2,1),box-shadow .18s cubic-bezier(.2,.8,.2,1)}
+.ctk>span.mut:first-child{font-size:.8rem;font-weight:600;letter-spacing:.02em;color:var(--mut)}
+.ctk b{color:var(--px-head);letter-spacing:-.02em}
+@media(min-width:1100px){.ctg4 .ctk{padding:16px 18px;gap:4px}.ctg4 .ctk b{font-size:1.8rem}}
+.ctk .pb{height:6px;background:var(--in)}
+.ctk .pb i{background:var(--px-blue)}
+.ctk.cto .pb i{background:var(--px-teal)}
+.ctk.ctw .pb i{background:var(--px-yel)}
+.ctk.cto>span.mut:last-child,.ctk.ctw>span.mut:last-child{align-self:flex-start;margin-top:2px;padding:2px 10px;border-radius:999px;font-weight:700;font-size:.8rem}
+.ctk.cto>span.mut:last-child{background:var(--px-teal-bg);color:var(--px-teal-ink)}
+.ctk.ctw>span.mut:last-child{background:var(--px-yel-bg);color:var(--px-yel-ink)}
+@media (hover:hover){.ctk:hover{transform:translateY(-2px);box-shadow:var(--g-card-rim),0 2px 4px rgba(16,44,70,.06),0 22px 40px -14px rgba(16,44,70,.24)}}
+.ctk:focus-visible{outline:3px solid var(--px-blue);outline-offset:2px}
+
+/* ---------- Botones: Industrial Blue ---------- */
+.btn{background:var(--px-blue);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 1px 2px rgba(16,44,70,.15),0 6px 14px -4px rgba(8,127,168,.45)}
+.btn.thumb{box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 12px 26px -6px rgba(8,127,168,.50),0 2px 6px rgba(16,44,70,.15)}
+.btn.s,.btn.q,.lnk,.dtb,.tqfil .chipb:not(.on){background:var(--g-card)!important;box-shadow:inset 0 0 0 1px rgba(16,44,70,.08),0 1px 2px rgba(16,44,70,.06),0 4px 10px -4px rgba(16,44,70,.12)!important;color:var(--px-blue-t)!important}
+:root[data-theme="dark"] .btn.s,:root[data-theme="dark"] .btn.q,:root[data-theme="dark"] .lnk,:root[data-theme="dark"] .dtb,:root[data-theme="dark"] .tqfil .chipb:not(.on){background:rgba(255,255,255,.06)!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)!important}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .btn.s,:root:not([data-theme="light"]) .btn.q,:root:not([data-theme="light"]) .lnk,:root:not([data-theme="light"]) .dtb,:root:not([data-theme="light"]) .tqfil .chipb:not(.on){background:rgba(255,255,255,.06)!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)!important}}
+.btn.dq{background:transparent!important;box-shadow:none!important}
+.tqfil .chipb.on{background:var(--px-blue)!important}
+.pgrp .p3d.on,.tnhd.act{background:var(--px-blue)}
+
+/* ---------- Menú lateral. Claro (v1.65.0, el usuario: «no me gustó el side menu navy blue en el tema light»): panel blanco
+   flotante; el azul marino va en el logo y los textos, lo elegido en Industrial Blue, pendientes en amarillo oscuro.
+   Oscuro: panel azul marino (identidad). ---------- */
+.sb{background-color:var(--g-float);background-image:none;color:var(--ink);box-shadow:inset 0 0 0 1px rgba(16,44,70,.06),0 1px 2px rgba(16,44,70,.06),0 16px 36px -12px rgba(16,44,70,.18);border:0}
+.sb.mqa{box-shadow:inset 0 0 0 1px rgba(16,44,70,.06),0 16px 36px -12px rgba(16,44,70,.18),inset 0 4px 0 var(--mq)}
+.sb .lg.o path{fill:#102C46!important}.sb .lg.o .wm{stroke:#102C46!important}
+.sb h4{color:#5B7186;font-size:.8rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.sb .fs{color:#102C46}
+.sb .fs b{color:#102C46}
+.sb .fs small{color:#5B7186}
+.sb .fs i,.sb .fs i:not(:empty){color:#087FA8}
+.sb .fs:hover{background:rgba(8,127,168,.07)}
+.sb .fs.on{background:var(--px-blue);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 6px 16px -6px rgba(8,127,168,.55)}
+.sb .fs.on b,.sb .fs.on i{color:#fff}
+.sb .fs.on b{font-weight:600}
+.sb .fs.on small{color:rgba(255,255,255,.86)}
+.sb .fs.pn small{color:#7A5A0E;font-weight:700}
+.sb .fs.on.pn small{color:#FBE3A0}
+.sb .fs em{background:#FF3B30;color:#fff}
+.sb .fs.on i em{background:#fff;color:var(--px-blue)}
+.sb .mqw b{color:#102C46!important}
+.sb .mqn,.sb .iosrow{background-color:var(--g-well)!important;box-shadow:inset 0 0 0 1px rgba(16,44,70,.08)!important;color:#102C46!important}
+.sb .mqsw,.sb .mqb2{color:#102C46}
+.sb .iosrow small{color:#5B7186}
+.sb .iosic{background:var(--px-blue)}
+:root[data-theme="dark"] .sb{background-color:#102C46;background-image:var(--px-sb);color:#fff;box-shadow:var(--px-sb-drop);border:0;scrollbar-color:rgba(255,255,255,.3) transparent}
+:root[data-theme="dark"] .sb.mqa{box-shadow:var(--px-sb-drop),inset 0 4px 0 var(--mq)}
+:root[data-theme="dark"] .sb .lg.o path{fill:#fff!important}
+:root[data-theme="dark"] .sb .lg.o .wm{stroke:#fff!important}
+:root[data-theme="dark"] .sb h4{color:#8FB3CC}
+:root[data-theme="dark"] .sb .fs{color:#E8F0F6}
+:root[data-theme="dark"] .sb .fs b{color:#fff}
+:root[data-theme="dark"] .sb .fs small{color:#A9BCCD}
+:root[data-theme="dark"] .sb .fs i,:root[data-theme="dark"] .sb .fs i:not(:empty){color:#7CC6E2}
+:root[data-theme="dark"] .sb .fs:hover{background:rgba(255,255,255,.08)}
+:root[data-theme="dark"] .sb .fs.pn small,:root[data-theme="dark"] .sb .fs.on.pn small{color:#F0C75A}
+:root[data-theme="dark"] .sb .mqw b{color:#fff!important}
+:root[data-theme="dark"] .sb .mqn,:root[data-theme="dark"] .sb .iosrow{background-color:rgba(255,255,255,.08)!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.10)!important;color:#fff!important}
+:root[data-theme="dark"] .sb .mqsw,:root[data-theme="dark"] .sb .mqb2{color:#fff}
+:root[data-theme="dark"] .sb .iosrow small{color:#A9BCCD}
+:root[data-theme="dark"] .sb :focus-visible{outline-color:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .sb{background-color:#102C46;background-image:var(--px-sb);color:#fff;box-shadow:var(--px-sb-drop);border:0;scrollbar-color:rgba(255,255,255,.3) transparent}:root:not([data-theme="light"]) .sb.mqa{box-shadow:var(--px-sb-drop),inset 0 4px 0 var(--mq)}:root:not([data-theme="light"]) .sb .lg.o path{fill:#fff!important}:root:not([data-theme="light"]) .sb .lg.o .wm{stroke:#fff!important}:root:not([data-theme="light"]) .sb h4{color:#8FB3CC}:root:not([data-theme="light"]) .sb .fs{color:#E8F0F6}:root:not([data-theme="light"]) .sb .fs b{color:#fff}:root:not([data-theme="light"]) .sb .fs small{color:#A9BCCD}:root:not([data-theme="light"]) .sb .fs i,:root:not([data-theme="light"]) .sb .fs i:not(:empty){color:#7CC6E2}:root:not([data-theme="light"]) .sb .fs:hover{background:rgba(255,255,255,.08)}:root:not([data-theme="light"]) .sb .fs.pn small,:root:not([data-theme="light"]) .sb .fs.on.pn small{color:#F0C75A}:root:not([data-theme="light"]) .sb .mqw b{color:#fff!important}:root:not([data-theme="light"]) .sb .mqn,:root:not([data-theme="light"]) .sb .iosrow{background-color:rgba(255,255,255,.08)!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.10)!important;color:#fff!important}:root:not([data-theme="light"]) .sb .mqsw,:root:not([data-theme="light"]) .sb .mqb2{color:#fff}:root:not([data-theme="light"]) .sb .iosrow small{color:#A9BCCD}:root:not([data-theme="light"]) .sb :focus-visible{outline-color:#fff}}
+.lite .sb{background-color:rgba(255,255,255,.97)}
+/* ---------- Barra de arriba ---------- */
+.hd .usr{background-color:var(--g-float)}
+
+/* ---------- Planta y tanques: plegable blanco; el 3D sobre un fondo gris frío con profundidad ---------- */
+.tqfd details.fold{background-color:var(--g-card)}
+.t3v{background:var(--px-3d);border-color:var(--ln);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),inset 0 -24px 48px -24px rgba(16,44,70,.10)}
+.t3ctl button{background:var(--g-card);border:0;color:var(--px-head);box-shadow:inset 0 0 0 1px rgba(16,44,70,.08),0 1px 2px rgba(16,44,70,.08),0 6px 14px -4px rgba(16,44,70,.20)}
+.t3back{background:var(--px-navy)}
+
+/* ---------- Equipo viejo y accesibilidad ---------- */
+.lite{--g-float:rgba(255,255,255,.97)}
+:root.lite[data-theme="dark"]{--g-float:rgba(19,40,61,.97)}
+@media (prefers-color-scheme:dark){:root.lite:not([data-theme="light"]){--g-float:rgba(19,40,61,.97)}}
+@media (prefers-reduced-motion:reduce){.ctg4 .ctk{transition:none}.ctk:hover{transform:none}}
+@media (prefers-contrast:more){.ctk{box-shadow:inset 0 0 0 1px #8E8E93}}
 </style>
 <script>/* v1.37.0 · iPad viejo (iPad mini 2/3 con iOS 12 en adelante). Todo esto solo trabaja si el navegador NO conoce algo;
    en uno nuevo (Chrome, Safari 16.4+) solo mide y se apaga. Ver docs/ARQUITECTURA.md → «iPad viejo».
@@ -2245,7 +2392,7 @@ const E=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','
 const H15=15000,h15=g=>{g=Math.max(0,Math.round(g));const n=Math.floor(g/H15),r=g-n*H15;return{n,r}},h15t=g=>{const{n,r}=h15(g);return `${n} ${n==1?'hielera':'hieleras'}${r>0?' + '+(r/1000).toFixed(1)+' kg':''}`};
 const f=(m,d=2)=>(m/1000).toFixed(d),cj=m=>(m/16000).toFixed(1),now=()=>new Date().toLocaleString('es-MX',DTS);
 const DTS={day:'2-digit',month:'2-digit',year:'2-digit',hour:'numeric',minute:'2-digit'};/* = dateStyle/timeStyle short; Safari de iOS 12-14 no conoce dateStyle */
-const TK=['T1','T2','T3','T4','T5','T6'],APPV='1.64.4';/* versión de la app: menú del perfil y Administración */
+const TK=['T1','T2','T3','T4','T5','T6'],APPV='1.65.0';/* versión de la app: menú del perfil y Administración */
 const LGP=[['M37 232C300 440 650 510 1000 497C1150 490 1260 455 1342 424L1272 411C900 480 500 450 195 323C140 290 80 262 37 232ZM195 323C450 380 750 385 1100 357C750 405 450 400 195 323Z','#0a2373'],['M1272 411L1250 400C1215 385 1205 370 1212 335C1218 315 1245 308 1290 288C1360 268 1430 262 1470 265C1480 270 1478 295 1470 330C1462 400 1450 470 1420 495C1395 525 1355 545 1327 555C1365 520 1390 495 1405 435C1415 380 1420 340 1420 302C1360 310 1305 325 1268 347C1258 355 1262 380 1270 388C1290 400 1320 412 1342 424Z','#0a2373'],['M160 405C450 600 900 620 1235 523C1000 565 700 570 480 535C330 505 230 465 160 405Z','#0583c3'],['M758 634C950 640 1150 600 1282 561C1250 590 1200 600 1100 618C1000 640 900 650 758 634Z','#0583c3']],LGW='M240 700Q255 700 266 704Q277 707 283 714Q289 720 291 727Q294 733 294 740Q294 749 291 758Q289 767 283 777Q278 787 270 794Q262 802 249 807Q236 812 221 812H173L159 875H120L160 700ZM220 782Q230 782 237 779Q245 776 248 771Q252 765 253 760Q255 754 255 749Q255 740 249 735Q242 730 232 730H192L180 782ZM411 865Q411 857 416 840Q421 822 421 819Q421 806 399 806H355L339 875H300L340 700H438Q451 700 460 703Q469 707 474 713Q479 719 481 725Q483 730 483 736Q483 746 479 754Q476 763 471 768Q467 774 460 779Q453 784 449 786Q445 788 439 790Q460 797 460 810Q460 818 456 837Q452 856 452 860Q452 865 456 869L455 875H414Q411 869 411 865ZM444 747Q444 730 416 730H372L362 775H409Q419 775 426 772Q434 769 437 765Q441 760 443 755Q444 751 444 747ZM612 697Q648 697 667 715Q687 733 687 766Q687 781 683 796Q679 812 669 827Q660 842 647 854Q634 866 616 873Q597 881 575 881Q540 881 520 862Q500 844 500 812Q500 798 505 782Q509 767 518 752Q527 736 540 724Q553 712 572 704Q591 697 612 697ZM581 850Q595 850 606 845Q617 840 624 833Q631 825 636 816Q641 807 644 798Q646 788 647 781Q649 775 649 770Q649 750 638 739Q627 728 607 728Q594 728 582 732Q571 737 564 745Q557 752 552 761Q547 770 544 779Q541 789 540 796Q539 802 539 807Q539 827 550 838Q562 850 581 850ZM820 700Q835 700 847 704Q858 707 863 714Q869 720 872 727Q874 733 874 740Q874 749 872 758Q869 767 864 777Q858 787 850 794Q842 802 829 807Q817 812 802 812H753L739 875H700L740 700ZM800 782Q810 782 817 779Q825 776 828 771Q832 765 834 760Q835 754 835 749Q835 740 829 735Q823 730 812 730H772L760 782ZM936 800 926 845H1028L1021 875H880L920 700H1057L1050 730H952L943 769H1033L1027 800ZM1078 762Q1078 734 1101 715Q1124 697 1161 697Q1192 697 1209 708Q1227 719 1227 738Q1227 744 1225 753H1188Q1189 749 1189 748Q1189 728 1155 728Q1137 728 1127 734Q1117 741 1117 753Q1117 759 1123 763Q1130 767 1148 770L1176 775Q1196 779 1206 788Q1217 797 1217 811Q1217 820 1214 829Q1212 837 1206 847Q1200 856 1190 864Q1180 871 1164 876Q1148 881 1128 881Q1108 881 1094 876Q1080 872 1072 864Q1065 857 1062 849Q1059 842 1059 833Q1059 829 1060 823H1097Q1097 827 1097 828Q1097 838 1107 844Q1116 850 1134 850Q1154 850 1166 842Q1178 835 1178 823Q1178 815 1171 810Q1165 806 1147 803L1122 798Q1099 794 1088 785Q1078 776 1078 762ZM1356 840H1285L1264 875H1225L1330 700H1375L1400 875H1360ZM1352 810 1343 742 1303 810Z';
 const LG=(o)=>{return `<svg class="lg${o?' o':''}" viewBox="0 205 1500 690" role="img" aria-label="PROPESA">${LGP.map(([d,c])=>`<path d="${d}" fill="${c}"/>`).join('')}<path class="wm" d="${LGW}" fill="#0a2373" stroke="#0a2373" stroke-width="10" stroke-linejoin="round"/></svg>`};
 const IC={tq:'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="8" height="16" rx="1.5"/><rect x="13" y="4" width="8" height="16" rx="1.5"/><path d="M3 12c1.5-1 3-1 4 0s2.5 1 4 0M13 12c1.5-1 3-1 4 0s2.5 1 4 0"/></svg>',sem:'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M7 14h4M7 17.5h7"/></svg>',ord:'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>',warn:'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9L1.8 18a2 2 0 001.7 3h17a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0zM12 9v4M12 17h.01"/></svg>',cam:'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h4l2-3h6l2 3h4v12H3z"/><circle cx="12" cy="13.5" r="3.5"/></svg>',img:'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.8"/><path d="M21 16l-5-5-8 9"/></svg>',note:'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h10l4 4v14H5zM14 3v5h5M8 13h8M8 17h5"/></svg>',inicio:'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>',recepcion:'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 6h12v10h-12zM13.5 9h4l3 3v4h-7"/><circle cx="6" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg>',cajas:'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8l-9-5-9 5v8l9 5 9-5zM3 8l9 5 9-5M12 13v8"/></svg>',embarques:'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13h18l-2 5H5zM6 13V8h12v5M12 8V3M2 21c2 0 2-1 5-1s3 1 5 1 3-1 5-1 3 1 5 1"/></svg>',cierre:'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 3h6v3H9zM9 14l2 2 4-4"/></svg>',temperatura:'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 14.8V5a2 2 0 10-4 0v9.8a4 4 0 104 0z"/></svg>',admin:'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-4 3-6 7-6s7 2 7 6M17 4.5a3.5 3.5 0 010 7M19.5 14c1.5.8 2.5 2.6 2.5 6"/></svg>'};
@@ -2745,9 +2892,9 @@ function nxt(){if(!ST.R.length)return['Registra la primera recepción.','recepci
    Los avisos NO van aquí (usuario: «no quiero que me inundes con notificaciones»): están en la campana. No obliga un orden (v1.33.0). La ruta sigue siendo 'inicio'; 'formatos' llega aquí. */
 function inicio(pz){const T=orderedAll(),A=packedAll(),tot=openLots().reduce((a,l)=>a+S.filter(z=>z!=='desp').reduce((b,z)=>b+Math.max(0,bal(l,z)),0),0),/* v1.45.4: la despatada va aparte, sin tina; no cuenta como kg en tanques */wk=dLoc(new Date(Date.now()-6*864e5)),
  rec=ST.R.filter(r=>!r.ne&&r.rdate>=wk).reduce((a,r)=>a+rcv(r.lot),0),op=ST.P.filter(p=>!p.closed).length,ad=me.role=='admin',
- kp=(t,v,s2,g,x)=>`<button type="button" class="cd kp ctk" data-go="${pz?({recepcion:'rtin',empaque:'pemp',embarques:'pcer'}[g]||g):g}"><span class="mut">${t}</span><b>${v}</b>${x||''}<span class="mut">${s2}</span></button>`;
+ kp=(t,v,s2,g,x,c)=>`<button type="button" class="cd kp ctk${c?' '+c:''}" data-go="${pz?({recepcion:'rtin',empaque:'pemp',embarques:'pcer'}[g]||g):g}"><span class="mut">${t}</span><b>${v}</b>${x||''}<span class="mut">${s2}</span></button>`;
  return `<div class="wrap">${guide(0,pz?'Tanques':'Centro de operaciones',`${E(mqName(MQ))} · ${fd(dLoc())}`,'','',ad&&!pz?'<button class="btn q" data-mqgo="general">Todas las maquilas ›</button>':'')}
- <!-- v1.45.3: los cuatro números arriba; la planta 3D debajo --><div class="g4 ctg4">${kp('En tanques',f(tot,1)+' kg',cj(tot)+' hieleras equivalentes','recepcion')}${kp('Recibido en 7 días',f(rec,0)+' kg','recepciones de la semana','recepcion')}${kp('Hieleras empacadas',T?A+' de '+T:'0',T?(A<T?'Faltan '+(T-A):'✔ Completas'):'Sin órdenes','empaque',T?`<span class="pb" aria-hidden="true"><i style="width:${Math.round(Math.min(1,A/T)*100)}%"></i></span>`:'')}${kp('Embarques abiertos',String(op),ST.P.filter(p=>p.closed).length+' cerrados','embarques')}</div>
+ <!-- v1.45.3: los cuatro números arriba; la planta 3D debajo --><div class="g4 ctg4">${kp('En tanques',f(tot,1)+' kg',cj(tot)+' hieleras equivalentes','recepcion')}${kp('Recibido en 7 días',f(rec,0)+' kg','recepciones de la semana','recepcion')}${kp('Hieleras empacadas',T?A+' de '+T:'0',T?(A<T?'Faltan '+(T-A):'✔ Completas'):'Sin órdenes','empaque',T?`<span class="pb" aria-hidden="true"><i style="width:${Math.round(Math.min(1,A/T)*100)}%"></i></span>`:'',T?(A<T?'ctw':'cto'):'')}${kp('Embarques abiertos',String(op),ST.P.filter(p=>p.closed).length+' cerrados','embarques','',op?'ctw':'')}</div>
  ${tqFold('ct-planta',1)}
  ${(x=>fold('ct-inv',`<b>Inventario</b><span class="mut">Disponible en tanques · ${f(x.all,1)} kg</span>`,x.html,0))(invPage(true))}
  ${fold('ct-ord',`<b>Órdenes de empaque</b><span class="mut">${ST.OR.length} ${ST.OR.length==1?'orden':'órdenes'}</span>`,()=>(ordCard()||'<p class="mut">Sin órdenes.</p>').replace('<h2>Órdenes de empaque</h2>',''),0,1)}
@@ -6057,7 +6204,7 @@ function t3Order(O,sa,ca){const dep=o=>(o.fp[0]+o.fp[2])/2*sa+(o.fp[1]+o.fp[3])/
 const t3Hex=s=>{s=String(s||'').trim();if(s[0]=='#'){if(s.length==4)s='#'+s[1]+s[1]+s[2]+s[2]+s[3]+s[3];return [1,3,5].map(i=>parseInt(s.slice(i,i+2),16)||0)}const m=s.match(/[\d.]+/g)||[0,0,0];return [+m[0]||0,+m[1]||0,+m[2]||0]};
 function t3Pal(){const cs=getComputedStyle(document.documentElement),ink=t3Hex(cs.getPropertyValue('--ink')||'#1c2733'),bg=t3Hex(cs.getPropertyValue('--bg')||'#f2f4f6'),
  mx=p=>'rgb('+[0,1,2].map(i=>Math.round(ink[i]*p+bg[i]*(1-p))).join(',')+')',dk=ink[0]+ink[1]+ink[2]>382;
- return{flr:mx(.2),zn:mx(.26),wl:mx(.07),wl2:mx(.13),wat:dk?'#2f5c54':'#5f9088',watl:dk?'#3d6d64':'#73a199'}}
+ return{flr:mx(.2),zn:mx(.26),wl:mx(.07),wl2:mx(.13),wat:dk?'#11695B':'#2A8A79',watl:dk?'#168875':'#42A090'}/* v1.65.0: agua en Operational Teal */}
 /* Dibuja la escena en el lienzo con la cámara actual. Guarda en T3.H lo que se puede tocar (ya en pantalla). */
 function t3Draw(){const v=document.querySelector('.t3v'),cv=v&&v.querySelector('canvas.t3cv');T3.H=[];if(!cv||!T3.M)return;
  const w=v.clientWidth,h=v.clientHeight;if(!w||!h)return;
@@ -6090,7 +6237,7 @@ function t3Draw(){const v=document.querySelector('.t3v'),cv=v&&v.querySelector('
  /* tanques y plataformas de filtro */
  const H=[],thin=lw(1.5,.5);
  t3Order(T3.M.O,sa,ca).forEach(o=>{g.globalAlpha=o.dim?.28:1;
-  if(o.pl){const{px,py,pw,pd,pz}=o.pl,rail=(pts)=>{g.beginPath();pts.forEach((p,i)=>{const q=pr(p[0],p[1],p[2]);if(i)g.lineTo(q[0],q[1]);else g.moveTo(q[0],q[1])});g.strokeStyle='#F2C200';g.lineWidth=lw(5,1);g.stroke()},
+  if(o.pl){const{px,py,pw,pd,pz}=o.pl,rail=(pts)=>{g.beginPath();pts.forEach((p,i)=>{const q=pr(p[0],p[1],p[2]);if(i)g.lineTo(q[0],q[1]);else g.moveTo(q[0],q[1])});g.strokeStyle='#D6A72C';g.lineWidth=lw(5,1);g.stroke()},
     rX=(y,z)=>rail([[px,y,z],[px,y,z+70],[px+pw,y,z+70],[px+pw,y,z]]),rY=(x,z)=>rail([[x,py,z],[x,py,z+70],[x,py+pd,z+70],[x,py+pd,z]]),z1=pz+12;
    [[px,py],[px+pw-16,py],[px,py+pd-16],[px+pw-16,py+pd-16]].sort((A,B)=>(A[0]*sa+A[1]*ca)-(B[0]*sa+B[1]*ca)).forEach(([X,Y])=>box(X,Y,0,16,16,pz,['#E8EAED','#DADDE1','#CDD1D6']));
    box(px,py,pz,pw,pd,12,['#EEF0F2','#D5D9DE','#D5D9DE'],'#cfd3d8',lw(2,.5));
@@ -6105,7 +6252,7 @@ function t3Draw(){const v=document.querySelector('.t3v'),cv=v&&v.querySelector('
      v1.60.0 (usuario: «cada tina tenga 2 marcadores: su proveedor y su talla», foto del tanque 4): la tina es la canasta gris y lleva
      dos listones, el del proveedor y el de la talla (la Chica va sin listón de talla, como en el letrero). Otra maquila: gris oscuro, sin listones. */
   o.C.slice().sort((A,B)=>(A.x*sa+A.y*ca)-(B.x*sa+B.y*ca)).forEach(c=>{const W=c.w||P.TW0,Dd=c.d||P.TCD,f=Dd/P.TCD,z=ZW+P.CH,q=c.o,fill=q?(c.mine?'#D3D8DE':'#8F98A2'):'#EEF1F4',
-    line=c.pk?'#0B1D59':c.hl?'#16A6D1':q?(q.u&&q.u.st=='v'?'#c23a26':'rgba(0,0,0,.45)'):'#A7ADB4',lp=c.pk?lw(5,2):c.hl?lw(4,1.6):q&&q.u&&q.u.st=='v'?lw(3,1.2):thin;
+    line=c.pk?'#102C46':c.hl?'#087FA8':q?(q.u&&q.u.st=='v'?'#c23a26':'rgba(0,0,0,.45)'):'#A7ADB4',lp=c.pk?lw(5,2):c.hl?lw(4,1.6):q&&q.u&&q.u.st=='v'?lw(3,1.2):thin;
    poly(top(c.x,c.y,z,W,Dd),fill,line,lp,q?null:[4,3]);
    if(q&&S*W>=16){g.beginPath();for(let j=1;j<4;j++){const a1=pr(c.x+3,c.y+Dd*j/4,z),b1=pr(c.x+W-3,c.y+Dd*j/4,z);g.moveTo(a1[0],a1[1]);g.lineTo(b1[0],b1[1])}const a2=pr(c.x+W/2,c.y+3,z),b2=pr(c.x+W/2,c.y+Dd-3,z);g.moveTo(a2[0],a2[1]);g.lineTo(b2[0],b2[1]);g.strokeStyle='rgba(0,0,0,.13)';g.lineWidth=thin;g.stroke()}
    if(q&&c.mine){const rb=Math.max(7,Dd*.12),y1=c.y+Dd*.36,rl='rgba(0,0,0,.35)';if(q.pvc)poly(top(c.x-3,y1,z+1,W+6,rb),q.pvc,rl,thin);if(t3Rib(q.col))poly(top(c.x-3,y1+(q.pvc?rb+Dd*.05:0),z+1,W+6,rb),q.col,rl,thin);if(q.deb===2)poly(top(c.x-3,y1+(q.pvc?2:1)*(rb+Dd*.05),z+1,W+6,rb),q.col,rl,thin)/* v1.62.0: débil de PROPESA = doble morado */}
