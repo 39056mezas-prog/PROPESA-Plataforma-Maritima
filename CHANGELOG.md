@@ -1,5 +1,10 @@
 # Cambios
 
+## 1.64.2 · 4 de diciembre de 2026 · Acceso: vista previa al estilo iOS y Enter para entrar
+
+- **Vista previa del acceso** (pedido del usuario: «esta pantalla tiene que verse como el nuevo estilo iOS»): el dibujo del Centro de operaciones en la pantalla de acceso seguía con el diseño viejo (menú azul marino, línea azul bajo la barra, cuadrito azul marino junto a «Centro»). Ahora usa los materiales de la app en su **tema oscuro** (pedido del usuario: «que la vista previa sea oscura, no clara»): menú lateral de vidrio con íconos azules y el renglón elegido como lente; barra sin línea, buscador en cápsula gris, campana y perfil en una cápsula de vidrio; tarjetas de vidrio sin marco y números en letra redondeada. Mismos textos, lugar y tamaño; la planta (`acceso-planta.png`) se volvió a dibujar en oscuro (`generar_planta_acceso.py` ahora dibuja en oscuro). Siempre oscuro (es un dibujo fijo) y sin desenfoque. La marca del acceso (fondo azul, logo, «Iniciar sesión») no cambia.
+- **Enter para entrar** (pedido del usuario: «quiero presionar Enter y entrar, sin el mouse»): Enter en el correo también entra; si la contraseña está vacía, pasa a la contraseña. Enter en la contraseña sigue entrando.
+
 ## 1.64.1 · 3 de diciembre de 2026 · Modo piso: tarjetas principales con su color
 
 - El usuario avisó «modo piso is too light»: con el vidrio de la v1.64.0, «Empacar hieleras» y «Registrar recepción» perdieron su fondo azul y su letra blanca casi no se veía. Vuelven a su azul (`#1E9BE0 → #087DBA`) y azul marino (`#2C4FA8 → #1B3680`), con el brillo fino arriba. En claro y oscuro.

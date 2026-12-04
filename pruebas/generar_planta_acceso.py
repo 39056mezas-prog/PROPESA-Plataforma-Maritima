@@ -13,7 +13,9 @@ R0 = (1000, 560); DPR = 2
 with sync_playwright() as p:
     b = p.chromium.launch()
     pg = b.new_page(viewport={'width': 1400, 'height': 900}, device_scale_factor=DPR)
-    pg.goto(BASE); pg.wait_for_selector('.mkp', state='attached'); pg.wait_for_timeout(300)
+    # v1.64.2: la vista previa del acceso va en tema oscuro (pedido del usuario), así que la planta se dibuja en oscuro
+    pg.goto(BASE); pg.evaluate('localStorage.setItem("propesa-theme","dark")'); pg.reload()
+    pg.wait_for_selector('.mkp', state='attached'); pg.wait_for_timeout(300)
     s0 = pg.evaluate("""([W,H])=>{
       document.getElementById('app').style.display='none';
       document.documentElement.style.background=document.body.style.background='transparent';
