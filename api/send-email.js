@@ -41,7 +41,7 @@ const pdfName = n => {
 // Va también la versión en texto. Todo lo que manda la app se escapa aquí; el logo es una imagen pública de la app
 // (Gmail no enseña SVG ni imágenes incrustadas en el HTML).
 const APP = 'https://app.propesa.org';
-const NAVY = '#0B1D59', BLUE = '#087DBA', CYAN = '#16A6D1', INK = '#14213D', MUT = '#5B6782', LINE = '#E3E8F2', BG = '#EEF2F8', SOFT = '#F5F8FC';
+const NAVY = '#102C46', BLUE = '#087FA8', CYAN = '#16A6D1', INK = '#14213D', MUT = '#5B6782', LINE = '#E3E8F2', BG = '#EEF2F8', SOFT = '#F5F8FC';
 const FONT = "-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif";
 const esc = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const cut = (v, n) => String(v == null ? '' : v).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, '').slice(0, n);
