@@ -5090,7 +5090,7 @@ function PdfRep(o){const MQN=String(mqName(MQ)||'').toUpperCase();const W=o.land
 const ymd=()=>dLoc(),pdfSlug=s=>String(s).normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^A-Za-z0-9]+/g,'_').replace(/^_+|_+$/g,''),pdfName=(k,x)=>`PROPESA_${k}${MQ!==1?'_'+pdfSlug(mqName(MQ)):''}${x?'_'+pdfSlug(x):''}_${ymd()}.pdf`;
 const kgs=g=>(g/1000).toFixed(2),dash=v=>v==null||v===''?'—':v;
 const lineOf=k=>{const[oid,lid]=String(k).split('.').map(Number),o=ST.OR.find(x=>x.id===oid);return{o,l:o&&o.lines.find(x=>x.id===lid)}};
-async function pdfEntrada(){const R=PdfRep({title:'Registro de recepción',sub:'Paso 1 · Recepción de producto (por tinas)',land:true,logo:await pdfLogo()}),rs=ST.R.filter(r=>!r.ne),rec=rs.reduce((a,r)=>a+rcv(r.lot),0),
+async function pdfEntrada(){const R=PdfRep({title:'Registro de recepción',sub:'Recepción de producto (por tinas)',land:true,logo:await pdfLogo()}),rs=ST.R.filter(r=>!r.ne),rec=rs.reduce((a,r)=>a+rcv(r.lot),0),
  ap=k=>rs.reduce((a,r)=>a+(+r[k]||0),0),tk=r=>recTk(r).split('/').filter(Boolean).map(t=>'T'+t).join('/'),nt=rs.reduce((a,r)=>a+(r.tn||[]).length,0);
  R.tallas();R.stats([['Lotes recibidos',rs.length],['Tinas',nt],['Kg recibidos',kgs(rec)],['Kg muerta (se regresó)',n2(ap('mu'))],['Kg en tanques hoy',kgs(rs.reduce((a,r)=>a+bal(r.lot),0))]]);
  R.h2('Lotes recibidos');
@@ -5121,7 +5121,7 @@ async function pdfRecepcion(l){const r=R_(l);if(!r)throw new Error('lote');const
  R.notes('lote:'+l,'Observaciones');return{u8:R.build(),name:pdfName('Recepcion',l),title:'Formato de recepción '+l}}
 /* v1.66.0: el consignatario va como en el packing list (bloque con encabezado azul marino y recuadro de notas) */
 function consBlock(R,city,cons,nt){const c=CONS[cons];R.ship('Consignatario',[['Nombre',c.n],['Dirección',c.a],['Contacto',c.c||'—'],['ID fiscal',c.u||'—'],['Destino',`${city}${PORTS[city]?' · '+PORTS[city]:''}`]],'Notas:',nt||'Al referirse a este embarque, mencione la orden y la fecha de empaque.')}
-async function pdfOrdenes(id){const os=(id?ST.OR.filter(o=>o.id==id):ST.OR.slice().sort((a,b)=>a.etd<b.etd?1:-1)),R=PdfRep({title:'Órdenes de empaque',sub:id&&os[0]?'Empaque '+fd(os[0].etd):'Paso 2 · Órdenes',logo:await pdfLogo()}),T_=os.reduce((a,o)=>a+ordTot(o),0);
+async function pdfOrdenes(id){const os=(id?ST.OR.filter(o=>o.id==id):ST.OR.slice().sort((a,b)=>a.etd<b.etd?1:-1)),R=PdfRep({title:'Órdenes de empaque',sub:id&&os[0]?'Empaque '+fd(os[0].etd):'',logo:await pdfLogo()}),T_=os.reduce((a,o)=>a+ordTot(o),0);
  R.tallas();R.stats([['Órdenes',os.length],['Hieleras pedidas',T_],['Kg neto',Math.round(os.reduce((a,o)=>a+ordN(o),0)*10)/10],['Peso bruto kg',os.reduce((a,o)=>a+ordG(o),0).toFixed(1)]]);
  if(!os.length)R.p('Sin órdenes.',{c:MUT});
  const pbt=(c,t)=>R.table([{h:t||'PESO BRUTO',w:2},{h:'Kg c/u',w:1,al:'r'},{h:'Cantidad',w:1,al:'r'},{h:'Kg',w:1,al:'r'}],c.map(x=>[String(x[0]).toUpperCase(),x[1],x[2],(Math.round(x[1]*10)*x[2]/10).toFixed(1)]),{foot:['Total','','',cG(c).toFixed(1)]});
@@ -5183,7 +5183,7 @@ function pkOrd(R,o,id){const v=f6(o),a=ordAsg(o),t=ordTot(o),bs=ordBoxes(o),m=a?
  pdfHie(R,bs.map(x=>({l:x.l,b:x.b,cn:lnName(x.l2)+' ('+x.l2.city+')'})),1);if(id)pdfTin(R,bs.map(x=>x.l),1);
  R.sign('Comentarios:',[`Evaluación del empaque: ${v.ev?EVK[v.ev]+' · '+EVL[v.ev]:'—'}`,`Observaciones: ${v.ob||'Sin observaciones'}`],'Empacado por:',v.re||'','CONNOTACIONES: S = Satisfactorio, NS = No satisfactorio, N/D = No disponible, N/A = No aplica');
  ls.forEach(l=>R.notes('emp:'+lkey(o,l),`Notas · ${lnName(l)}`))}
-async function pdfEmpaque(id){const os=(id?ST.OR.filter(o=>o.id==id):ST.OR.slice().sort((a,b)=>a.etd<b.etd?1:-1)),R=PdfRep({pk:1,title:'Packing list',sub:id&&os[0]?'Formato 06 · Orden de empaque '+fd(os[0].etd):'Formato 06 · Paso 3 · Empaque',logo:await pdfLogo()});
+async function pdfEmpaque(id){const os=(id?ST.OR.filter(o=>o.id==id):ST.OR.slice().sort((a,b)=>a.etd<b.etd?1:-1)),R=PdfRep({pk:1,title:'Packing list',sub:id&&os[0]?'Formato 06 · Orden de empaque '+fd(os[0].etd):'Formato 06',logo:await pdfLogo()});
  if(!os.length)R.p('Sin órdenes.',{c:MUT});
  os.forEach((o,i)=>{if(i)R.page();pkOrd(R,o,id)});
  return{u8:R.build(),name:pdfName('Empaque',id&&os[0]?os[0].etd:''),title:'Packing list'}}
@@ -5208,7 +5208,7 @@ async function pdfEmbarque(i){const p=ST.P[i];if(!p)throw new Error('ese embarqu
  R.notes('emb:'+i,'Notas del embarque');return{u8:R.build(),name:pdfName('Embarque',p.n),title:'Informe de embarque '+p.n}}
 /* v1.26.0 · Con dos camiones o más, un PDF por camión (el de la pestaña): su plan de carga y sus embarques abiertos. Con uno, como antes. */
 async function pdfEmbarques(a){const ts=trucks(),mt=ts.length>1,T=ts.includes(a)?a:ts[0],n=ts.indexOf(T)+1,ix=ST.P.map((p,i)=>i).filter(i=>!mt||!ST.P[i].closed&&(ST.P[i].tk||'')===T),PS=ix.map(i=>ST.P[i]),
- R=PdfRep({title:mt?'Plan de carga · Camión '+n:'Plan de embarques',sub:'Paso 4 · Embarque',logo:await pdfLogo()}),tot=PS.reduce((a,p)=>a+gross(p),0);
+ R=PdfRep({title:mt?'Plan de carga · Camión '+n:'Plan de embarques',logo:await pdfLogo()}),tot=PS.reduce((a,p)=>a+gross(p),0);
  R.stats([['Embarques',PS.length],['Hieleras',PS.reduce((a,p)=>a+p.h,0)],['Peso bruto kg',tot.toFixed(1)],mt?['Camión',`${n} de ${ts.length}`]:['Cerrados',`${PS.filter(p=>p.closed).length} de ${PS.length}`]]);
  PS.filter(p=>!p.closed&&shipObs(p)).forEach(p=>obsPdf(R,'INDICACIONES PARA LA CARGA · '+p.n,shipObs(p)));
  (mt?[T]:ts).forEach(tk=>{const pl=truckPlan(tk),OP=pl.TP,is=tIss(pl);
