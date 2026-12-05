@@ -1220,3 +1220,12 @@ El usuario pidió quitar las tarjetas por talla (`.zrows`, `zCells`) y dejar la 
 - Pedido del usuario con captura del Centro: «se ve muy blanco, plano y estéril», con su paleta (Deep Navy, Industrial Blue, Cool Gray, White, Industrial Yellow, Operational Teal). Refinamiento visual, no rediseño. Plugin de diseño: impeccable.
 - Capa `--px-*` al final del `<style>`: fondo gris frío, tarjetas blancas con sombra en capas, títulos azul marino, menú lateral blanco con logo y textos azul marino en claro (el usuario rechazó el panel azul marino en claro) y azul marino en oscuro, con lo elegido en Industrial Blue y pendientes en amarillo; números del Centro con estado (`ctw` amarillo, `cto` verde azulado); 3D con agua teal y barandales amarillos. Oscuro en azul marino.
 - Revisado en 390, 820 y 1440 px, claro y oscuro; pruebas de lo tocado.
+
+---
+
+## Ronda v1.66.0 · 5/dic/2026 · Packing list con formato de exportación
+
+- **Pedido:** el usuario compartió el PDF de empaque y la imagen de un «Export Packing List» (barras azul marino, Order#/Date, Shipped To con Notes, renglones de datos, tabla No/Description/Qty/Shipped/Unit weight/Total weight, Comments y Packed by): «make the final pdf look more like this example. and also go over it with the apple design plugin».
+- **Hecho:** `pdfEmpaque` → `pkOrd` con el formato del ejemplo, adaptado a los datos reales y en español (ver `CHANGELOG.md` 1.66.0). Bloques nuevos en `PdfRep`: `bar`, `grid`, `ship`, `sign`, `tallasL`, `sec`, `page`; opción `pk` para el encabezado y el marco. `pdfHie(R,it,pk)` y `pdfTin(…,cmp)` con títulos de sección. Las demás hojas no cambian.
+- **Revisión Apple (apple-design: `typography.md`, `layout.md`, `color.md`, `branding.md`):** jerarquía de tres niveles, alineación a una sola orilla, un color = un significado, contraste del rango en cursiva a 4.5:1.
+- **Muestra:** orden de 28 hieleras (YANTAI, XMN) y 23 tinas: 1 hoja.
