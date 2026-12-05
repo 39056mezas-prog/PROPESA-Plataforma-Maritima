@@ -65,8 +65,8 @@ with sync_playwright() as p:
         s = pdf(pg, k, a)
         if s.startswith('ERR'): chk(False, f'Abel: PDF {k} ({s[:80]})'); continue
         open(os.path.join(OUT, f'tallas_abel_{k}.pdf'), 'wb').write(s.encode('latin-1'))
-        chk('MAQUILA ABEL' in s and '(26-32 piezas)' in s and '(600-900 g)' in s and '(Caf' in s and brown in s and '(0-650 g)' not in s, f'Abel {k}: leyenda y colores de Abel (café, 26-32 piezas, 600-900 g)')
-    s = pdf(pg, 'emb', 0); chk('(MAQUILA)' in s and '(ABEL)' in s and '(MAQUILA ABEL)' in s, 'v1.23.0: el nombre de la maquila va en grande arriba (ABEL) y en el encabezado de las demás páginas (MAQUILA ABEL)')
+        chk('(MAQUILA)' in s and '(ABEL)' in s and '(26-32 piezas)' in s and '(600-900 g)' in s and '(Caf' in s and brown in s and '(0-650 g)' not in s, f'Abel {k}: leyenda y colores de Abel (café, 26-32 piezas, 600-900 g)')
+    s = pdf(pg, 'emb', 0); chk('(MAQUILA)' in s and '(ABEL)' in s and '(MAQUILA ABEL)' in s, 'v1.23.0 · v1.66.0: la maquila va en la cápsula de arriba (MAQUILA · ABEL) y en el encabezado de las demás páginas (MAQUILA ABEL)')
     pg.evaluate("mqSet(1);render()"); s = pdf(pg, 'ent', None)
     chk('(0-650 g)' in s and brown not in s, 'PROPESA sigue con sus tallas y colores')
     chk('(MAQUILA)' in s and '(PROPESA)' in s, 'v1.23.0: en PROPESA también dice la maquila en grande')
