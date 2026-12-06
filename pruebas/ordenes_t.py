@@ -66,7 +66,7 @@ with sync_playwright() as p:
         s2 = pg.evaluate(f"ST.OR.find(o=>o.id=={o2}).sh['HKG|0']"); iss = pg.evaluate(f"shipIssues({s2}).map(x=>x.t+'|'+(x.go||''))")
         chk(any('tallas no cuadran' in x and f'empacar:{o2}.1' in x for x in iss), f'{vw} el embarque avisa en rojo y lleva a la línea: {iss}')
         tx = pdf_text(pg, 'ord', oid)
-        for s in ['PESO BRUTO', '2138.4', '959.7', 'MEDIANA', 'TARIMAS', 'CAJA DE CART', 'PESO BRUTO DE TODA LA ORDEN']:
+        for s in ['PESO BRUTO', '2138.4', '959.7', 'Mediana', 'TARIMAS', 'CAJA DE CART', 'PESO BRUTO DE TODA LA ORDEN']:
             chk(s in tx, f'{vw} el PDF de la orden trae «{s}»')
         # 3. temperatura
         pg.evaluate("go('temperatura')")

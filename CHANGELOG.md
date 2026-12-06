@@ -1,5 +1,19 @@
 # Cambios
 
+## 1.66.0 · 5 de diciembre de 2026 · Packing list con formato de exportación
+
+- Pedido del usuario (con la imagen de un «Export Packing List»): «make the final pdf look more like this example. and also go over it with the apple design plugin». Solo cambia el PDF del packing list (`pdfEmpaque`); los datos, los correos y las demás hojas no cambian.
+- **Encabezado:** «Packing list» grande a la izquierda con la maquila en una cápsula azul marino, la razón social, dirección, teléfono y correo debajo, y el logo a la derecha con «Formato 06 · Orden de empaque …» y «Generado: …». Marco azul marino alrededor de la hoja, como el ejemplo.
+- **Orden y embarque** en un renglón «Etiqueta: valor»; **Consignatario** (nombre, dirección, contacto, ID fiscal, destino) con el recuadro **Notas** a la derecha («Al referirse a este embarque, mencione la orden y la fecha de empaque.»). Con varios consignatarios, un renglón por cada uno.
+- **Datos de la hoja de empaque** en dos renglones con encabezado azul marino: fecha de empaque, horas, temperatura del producto, tanque y temperatura; placas, chofer, teléfono, tanques de origen y especie.
+- **Tabla de lo que se embarca** (en lugar de los recuadros de colores): No., descripción (talla · color con su rango), hieleras pedidas y empacadas, piezas vivas, kg por hielera y peso bruto; luego tarimas y cartón. El total es el peso bruto de la orden. La leyenda de tallas (color y gramaje) queda en un renglón encima.
+- Detalle por hielera (3 columnas hasta 30 hieleras, sin bloques vacíos) y tinas de origen con títulos de sección; al final **Comentarios** (evaluación y observaciones) y **Empacado por** con su línea de firma.
+- **Revisión con la guía de diseño de Apple (apple-design):** jerarquía de letra en tres niveles (título 24, secciones 10, datos 8.5–9.5), todas las orillas en la misma línea, el azul marino solo para la estructura y el rojo solo para lo que falta, el rango en cursiva más oscuro (contraste 4.5:1 sobre el rosa de Mediana, antes 2.9:1) y «Notas» al nivel de los demás títulos.
+- Sigue cabiendo en una hoja con un consignatario (probado con 28 hieleras y 23 tinas).
+- **Todos los PDF con el mismo formato** (usuario, al aprobar: «aprobado. también quiero que el de empaque de hieleras y recepción y todos los demás tengan el mismo estilo o formato»): recepción (Formato 02), registro de recepción, órdenes, informe de embarque, camión, temperatura, mortalidad y las hojas de control llevan el mismo encabezado (título grande, cápsula de maquila, logo a la derecha), el marco azul marino, los números generales y los datos en renglones con encabezado azul marino (`R.stats` y `R.kv` ahora usan `R.grid`), la leyenda de tallas en un renglón (con nombre del color) y el consignatario como en el packing list (`consBlock` = `R.ship`). En Órdenes, la tabla de tallas ya no pinta la celda completa del color: va pálida con «Mediana · Rojo 651-850», como el packing list. Mismos datos y mismas hojas por PDF.
+- Sin «Paso N» en los PDF (usuario: «remove Paso 4 from the final pdf»): el subtítulo del encabezado ya no dice «Paso 1/2/3/4 · …» (Registro de recepción: «Recepción de producto (por tinas)»; Órdenes y Plan de embarques: sin subtítulo; Packing list de todas las órdenes: «Formato 06»).
+- Pruebas: `sh pruebas/correr_todo.sh` → TODO BIEN (101 grupos). `pdf_tallas_t` y `ordenes_t` se ajustaron al formato nuevo (la maquila va en la cápsula «MAQUILA · ABEL»; la talla se escribe «Mediana» en vez de «MEDIANA»).
+
 ## 1.65.0 · 4 de diciembre de 2026 · Paleta PROPESA en el Centro de operaciones
 
 - Pedido del usuario (con captura): «se ve muy blanco, plano y estéril»; refinamiento visual, no rediseño. Mismo layout, textos, navegación y datos. Plugin de diseño usado: impeccable. Capa nueva al final del `<style>` («v1.65.0 · Paleta PROPESA», tokens `--px-*`, `docs/BRAND.md` §0c), encima de la capa iOS / Liquid Glass.

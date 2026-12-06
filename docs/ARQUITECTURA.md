@@ -115,6 +115,8 @@ Probado con un año de datos (500 lotes, 37,400 cajas, 250 órdenes y embarques)
 
 ## 8. PDF
 
+**Packing list (v1.66.0):** `PdfRep({pk:1})` da el encabezado de exportación y el marco; `pkOrd(R,o,id)` arma cada orden con `R.bar`, `R.ship`, `R.grid`, `R.tallasL`, la tabla de lo que se embarca, `pdfHie(R,it,1)`, `pdfTin(R,lots,1)` y `R.sign`.
+
 Escritor propio `PdfRep` (sin librerías): Helvetica con codificación WinAnsi y métricas reales, logo en JPEG, tablas con encabezado repetido, paginación. Cada paso tiene su barra (`pdfBar`, desde la v1.34.0 dos botones discretos `.btn.q` en el encabezado, sin tarjeta) con **Descargar PDF** y **Enviar por correo**: Web Share con archivo en tablet/celular; si no existe, descarga + `mailto:` a los usuarios con «Recibe informes».
 
 ## 9. Claves en `localStorage`
