@@ -1,12 +1,12 @@
 # PROPESA — Procesos y Operaciones
 
 <p>
-  <a href="CHANGELOG.md"><img alt="Versión 1.66.0" src="https://img.shields.io/badge/versi%C3%B3n-1.66.0-0B1D59?style=for-the-badge"></a>
+  <a href="CHANGELOG.md"><img alt="Versión 1.67.0" src="https://img.shields.io/badge/versi%C3%B3n-1.67.0-0B1D59?style=for-the-badge"></a>
   <a href="CHANGELOG.md"><img alt="27 de noviembre de 2026" src="https://img.shields.io/badge/27_nov_2026-16A6D1?style=for-the-badge"></a>
   <a href="https://app.propesa.org"><img alt="En línea: app.propesa.org" src="https://img.shields.io/badge/en_l%C3%ADnea-app.propesa.org-15803D?style=for-the-badge"></a>
 </p>
 
-> **Versión actual: 1.66.0** · 5 de diciembre de 2026 · Packing list con formato de exportación (orden y embarque, consignatario con notas, renglones de datos, tabla de lo que se embarca, firma «Empacado por»); Paleta PROPESA en el Centro de operaciones (azul marino, azul industrial, gris frío, amarillo de pendiente y verde azulado de completo); Modo piso: «Modo piso» y «Vista 3D» al estilo iOS, sin la pestaña de fólder; Acceso: vista previa al estilo iOS y Enter para entrar (1.64.2); Modo piso: las dos tarjetas principales vuelven a su color; Liquid Glass en capas, dock de pestañas, oscuro azul marino y hieleras también debajo del teclado; diseño iOS (1.63.0); en las otras maquilas, «débil en planta» es pérdida del cliente; débil de PROPESA en Mortalidad final (1.62.1); débiles en tinas (1.62.0); correos solo con la versión final y con la marca (1.61.0) · [Ver todos los cambios](CHANGELOG.md)
+> **Versión actual: 1.67.0** · 10 de diciembre de 2026 · Acceso en celular con el teléfono inclinado (pantalla de inicio de Modo piso, saludo, «Iniciar sesión» con enlace al lado y el flujo con íconos); Packing list con formato de exportación (orden y embarque, consignatario con notas, renglones de datos, tabla de lo que se embarca, firma «Empacado por»); Paleta PROPESA en el Centro de operaciones (azul marino, azul industrial, gris frío, amarillo de pendiente y verde azulado de completo); Modo piso: «Modo piso» y «Vista 3D» al estilo iOS, sin la pestaña de fólder; Acceso: vista previa al estilo iOS y Enter para entrar (1.64.2); Modo piso: las dos tarjetas principales vuelven a su color; Liquid Glass en capas, dock de pestañas, oscuro azul marino y hieleras también debajo del teclado; diseño iOS (1.63.0); en las otras maquilas, «débil en planta» es pérdida del cliente; débil de PROPESA en Mortalidad final (1.62.1); débiles en tinas (1.62.0); correos solo con la versión final y con la marca (1.61.0) · [Ver todos los cambios](CHANGELOG.md)
 
 Sitio estático de una sola página (HTML + CSS + JavaScript, sin dependencias ni paso de compilación).
 Incluye recepción de lotes, captura de hieleras, hoja de empaque (Formato 06), embarques, cierre y mortalidad, temperatura, y fotos y notas por sección.

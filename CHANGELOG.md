@@ -1,5 +1,15 @@
 # Cambios
 
+## 1.67.0 · 10 de diciembre de 2026 · Acceso en celular con el teléfono inclinado
+
+- Pedido del usuario (con la captura de la pantalla de entrada de la app de un banco, como guía de acomodo): «I want my propesa app mobile login screen to look like this one. I like the angled phone mockup showing the app inside with the login buttons under it». Solo en celular (≤640 px); tablet y computadora siguen igual. Colores, textos y marca de PROPESA (nada del banco).
+- **Arriba:** logo, la línea «Procesos y Operaciones» en cian con letras espaciadas, el título de siempre y su línea.
+- **En medio:** un teléfono inclinado (marco oscuro con grosor y botones de lado) con la **pantalla de inicio de Modo piso** adentro: barra azul marino con logo, «Inicio · PROPESA ▾», campana, Ajustes y perfil; «Vista 3D»; «¿Qué vas a hacer?» con «Empacar hieleras», «Registrar recepción», «Cerrar embarque», «Conteo final»… Se desvanece abajo, como en la referencia. Es un dibujo fijo (no usa datos de nadie) y sigue el tema claro u oscuro.
+- **Abajo:** saludo según la hora del equipo («Hola, buenos días / buenas tardes / buenas noches»), «Iniciar sesión» en cápsula blanca con un enlace al lado («Instalar la app» si no está instalada; si ya lo está, «¿Olvidaste tu contraseña?», que avisa que la pide al Administrador) y el flujo Recepción → Órdenes → Empaque → Embarque con sus íconos (no se tocan).
+- El cajón con el correo y la contraseña no cambia. En pantallas bajas (menos de 700 px) se quitan la línea de abajo del título y el flujo para que todo quepa sin desplazarse.
+- Un solo elemento inclinado (sin capas 3D) para no repetir el problema de la pantalla gris de la v1.38.3. Al abrir entra con un movimiento corto, que se apaga con «menos movimiento».
+- Pruebas: `pruebas_versiones/v167_t.py` (nueva) y las del acceso (`acceso_t`, `vista_previa_t`, `v1642_t`, `hick_t`, `ipad_viejo_t`, `csp_t`).
+
 ## 1.66.0 · 5 de diciembre de 2026 · Packing list con formato de exportación
 
 - Pedido del usuario (con la imagen de un «Export Packing List»): «make the final pdf look more like this example. and also go over it with the apple design plugin». Solo cambia el PDF del packing list (`pdfEmpaque`); los datos, los correos y las demás hojas no cambian.
