@@ -1223,6 +1223,12 @@ El usuario pidió quitar las tarjetas por talla (`.zrows`, `zCells`) y dejar la 
 
 ---
 
+## Ronda v1.67.0 · 10/dic/2026 · Acceso en celular con el teléfono inclinado
+
+- **Pedido:** «I want my propesa app mobile login screen to look like this one. I like the angled phone mockup showing the app inside with the login buttons under it» (captura de la entrada de la app de un banco: línea pequeña y título arriba, teléfono inclinado con la app adentro, saludo, botón principal con un enlace al lado y una fila de íconos abajo).
+- **Hecho:** solo en celular (≤640 px). Mismo acomodo que la referencia con la marca, los colores y los textos de PROPESA: «Procesos y Operaciones» + título; teléfono inclinado con la pantalla de inicio de Modo piso (dibujo fijo, claro u oscuro según el tema); «Hola, buenos días»; «Iniciar sesión» + «Instalar la app» / «¿Olvidaste tu contraseña?»; el flujo con íconos. Tablet y computadora no cambian. Prueba nueva `v167_t`.
+- **Pendiente:** el «aprobado» de Sam en la vista previa del PR.
+
 ## Ronda v1.66.0 · 5/dic/2026 · Packing list con formato de exportación
 
 - **Pedido:** el usuario compartió el PDF de empaque y la imagen de un «Export Packing List» (barras azul marino, Order#/Date, Shipped To con Notes, renglones de datos, tabla No/Description/Qty/Shipped/Unit weight/Total weight, Comments y Packed by): «make the final pdf look more like this example. and also go over it with the apple design plugin».
