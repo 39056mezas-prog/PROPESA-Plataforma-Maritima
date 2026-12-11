@@ -1223,6 +1223,12 @@ El usuario pidió quitar las tarjetas por talla (`.zrows`, `zCells`) y dejar la 
 
 ---
 
+## Ronda v1.67.1 · 11/dic/2026 · El teléfono inclinado también en computadora
+
+- **Pedido:** «aprobado. porfavor tambien incluye el phone mockup en desktoop».
+- **Hecho:** el teléfono de la 1.67.0 va delante de la vista previa de computadora (abajo a la izquierda) y de tablet (arriba a la derecha). Sin tapar el título ni el botón. `v167_t` revisa 768–1920 px.
+- **Pendiente:** el «aprobado» de Sam en la vista previa del PR.
+
 ## Ronda v1.67.0 · 10/dic/2026 · Acceso en celular con el teléfono inclinado
 
 - **Pedido:** «I want my propesa app mobile login screen to look like this one. I like the angled phone mockup showing the app inside with the login buttons under it» (captura de la entrada de la app de un banco: línea pequeña y título arriba, teléfono inclinado con la app adentro, saludo, botón principal con un enlace al lado y una fila de íconos abajo).

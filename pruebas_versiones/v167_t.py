@@ -1,5 +1,5 @@
 """v1.67.0 · Acceso en celular con el teléfono inclinado (pantalla de inicio de Modo piso), saludo, «Iniciar sesión» con enlace al
-lado y el flujo con íconos. Tablet y computadora no cambian. Uso: python3 -I pruebas_versiones/v167_t.py"""
+lado y el flujo con íconos. v1.67.1: el teléfono también en tablet y computadora, delante de la vista previa. Uso: python3 -I pruebas_versiones/v167_t.py"""
 import os, json
 from playwright.sync_api import sync_playwright
 BASE = os.environ.get('BASE', 'http://localhost:8765/index.html?modo=local'); fails = []; errs = []
@@ -43,9 +43,14 @@ with sync_playwright() as p:
     lab = pg.inner_text('.aus'); chk(lab in ('Instalar la app', '¿Olvidaste tu contraseña?'), f'enlace al lado del botón: {lab!r}')
     pg.evaluate("document.querySelector('.aus').outerHTML='<button type=\"button\" class=\"aus\" data-a=\"auolv\">¿Olvidaste tu contraseña?</button>'")
     pg.click('.aus'); pg.wait_for_timeout(200); chk('Administrador' in pg.inner_text('#toast'), '«¿Olvidaste tu contraseña?» dice que la pide al Administrador'); pg.close()
-    for w, h in [(820, 1180), (1440, 900)]:
-        pg = abrir(b, w, h)
-        chk(vis(pg, '.aum .mk') and not vis(pg, '.aph') and not vis(pg, '.aug') and not vis(pg, '.aus') and not vis(pg, '.auq') and not vis(pg, '.aue2'), f'{w}: tablet/computadora sin cambios (vista previa de siempre, sin teléfono ni saludo)')
+    # v1.67.1 (usuario: «también incluye el phone mockup en desktop»): en tablet y computadora el teléfono va delante de la vista previa de siempre
+    for w, h, cs in [(768, 1024, 'light'), (820, 1180, 'dark'), (1180, 820, 'light'), (1440, 900, 'dark'), (1920, 1080, 'light')]:
+        pg = abrir(b, w, h, cs)
+        chk(vis(pg, '.aum .mk') and vis(pg, '.aum .aph') and not vis(pg, '.aug') and not vis(pg, '.aus') and not vis(pg, '.auq') and not vis(pg, '.aue2'), f'{w}: vista previa de siempre y el teléfono delante (sin saludo ni enlace de celular)')
+        r = pg.evaluate("(()=>{const p=document.querySelector('.aph').getBoundingClientRect(),t=document.querySelector('.aut h2').getBoundingClientRect(),o=document.querySelector('.auo').getBoundingClientRect();const ov=(a,b)=>a.left<b.right&&b.left<a.right&&a.top<b.bottom&&b.top<a.bottom;return {w:Math.round(p.width),in:p.left>=0&&p.right<=innerWidth&&p.top>=0&&p.bottom<=innerHeight+2,tx:ov(p,t)||ov(p,o)}})()")
+        chk(r['w'] >= 150 and r['in'] and not r['tx'], f'{w}: el teléfono se ve completo y no tapa el título ni «Iniciar sesión» {r}')
+        chk(pg.evaluate("document.documentElement.scrollHeight<=innerHeight+1"), f'{w}: sin desplazarse')
+        pg.click('.auo'); pg.wait_for_timeout(700); chk(pg.locator('.au.op').count() == 1 and pg.evaluate("document.activeElement.id") == 'le', f'{w}: «Iniciar sesión» abre el cajón igual que antes')
         pg.close()
     b.close()
 print('ERRS', errs); print('RESULTADO:', 'TODO BIEN' if not fails and not errs else f'{len(fails)} fallas')

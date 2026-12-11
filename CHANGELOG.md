@@ -1,5 +1,12 @@
 # Cambios
 
+## 1.67.1 · 11 de diciembre de 2026 · El teléfono inclinado también en computadora y tablet
+
+- Pedido del usuario al aprobar la 1.67.0: «porfavor también incluye el phone mockup en desktop». El mismo teléfono inclinado del celular (pantalla de inicio de Modo piso, claro u oscuro según el tema) va ahora **delante de la vista previa de siempre**.
+- **Computadora (≥900 px):** abajo a la izquierda de la vista previa, entre el texto y la planta 3D: tapa parte del menú de la vista previa y deja ver la planta y los números. No toca el título ni «Iniciar sesión».
+- **Tablet (641–899 px):** arriba a la derecha, en el espacio libre junto al título.
+- Lo demás del acceso no cambia (textos, botón, cajón del correo y la contraseña). Revisado en 768, 820, 1180, 1440 y 1920 px, claro y oscuro, y en el iPad viejo (`ipad_viejo_t`).
+
 ## 1.67.0 · 10 de diciembre de 2026 · Acceso en celular con el teléfono inclinado
 
 - Pedido del usuario (con la captura de la pantalla de entrada de la app de un banco, como guía de acomodo): «I want my propesa app mobile login screen to look like this one. I like the angled phone mockup showing the app inside with the login buttons under it». Solo en celular (≤640 px); tablet y computadora siguen igual. Colores, textos y marca de PROPESA (nada del banco).
